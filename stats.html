@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Celulion · jocuri pe zi</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root { --hartie: #f3eee4; --hartie-2: #e6dfd0; --cerneala: #1e1a2e; --cerneala-2: #5d5672; --hema: #3b3486; --eozina: #c8466b; --gri: #b9b2c4;
+  --umbra: 3px 3px 0 rgba(30,26,46,.45); --px: 'Pixelify Sans', 'Courier New', monospace; --sans: 'IBM Plex Sans', system-ui, sans-serif; --mono: 'IBM Plex Mono', Consolas, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #e9dcd6; color: var(--cerneala); font-family: var(--sans); font-size: 14px; padding: 24px 16px 48px; }
+main { max-width: 720px; margin: 0 auto; display: grid; gap: 18px; }
+.panou { background: var(--hartie); border: 2px solid var(--cerneala); box-shadow: var(--umbra); padding: 16px 18px; }
+h1 { margin: 0; font-family: var(--px); font-size: 34px; letter-spacing: .04em; }
+.sub { color: var(--cerneala-2); margin: 2px 0 0; }
+.cifre { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.cifra small { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: var(--cerneala-2); text-transform: uppercase; }
+.cifra b { font-family: var(--px); font-size: 34px; font-variant-numeric: tabular-nums; }
+.legenda { display: flex; gap: 14px; flex-wrap: wrap; font-family: var(--mono); font-size: 11px; color: var(--cerneala-2); margin-bottom: 10px; }
+.legenda i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; border: 1px solid var(--cerneala); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+td, th { padding: 5px 4px; text-align: left; border-bottom: 1px dashed rgba(30,26,46,.2); }
+th { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: var(--cerneala-2); font-weight: 600; text-transform: uppercase; }
+td.n { text-align: right; width: 3.5em; font-family: var(--mono); }
+td.zi { white-space: nowrap; font-family: var(--mono); font-size: 12px; width: 7.5em; }
+td.bara { width: 55%; }
+.b { display: flex; height: 14px; }
+.b span { display: block; height: 100%; border: 1px solid var(--cerneala); border-left-width: 0; }
+.b span:first-child { border-left-width: 1px; }
+.azi td { font-weight: 600; }
+button { font-family: var(--px); font-size: 16px; font-weight: 600; padding: 8px 16px; background: var(--hartie); color: var(--cerneala); border: 2px solid var(--cerneala); box-shadow: var(--umbra); cursor: pointer; }
+button:active { transform: translate(3px,3px); box-shadow: none; }
+.nota { font-size: 12px; color: var(--cerneala-2); line-height: 1.45; }
+.incarc { font-family: var(--mono); font-size: 11px; color: var(--eozina); }
+</style>
+</head>
+<body>
+<main>
+  <section class="panou">
+    <h1>CELULION</h1>
+    <p class="sub">Jocuri pe zi, ora României. Se numără doar pe celulion.top.</p>
+  </section>
+  <section class="panou cifre" id="sus">
+    <div class="cifra"><small>Azi · începute</small><b id="aziStart">–</b></div>
+    <div class="cifra"><small>Azi · terminate</small><b id="aziGata">–</b></div>
+    <div class="cifra"><small>Total în listă</small><b id="total">–</b></div>
+  </section>
+  <section class="panou">
+    <div class="legenda"><span><i style="background:var(--hema)"></i>Ziua</span><span><i style="background:var(--eozina)"></i>Joc liber</span><span>terminate = jocuri duse până la rezultat</span></div>
+    <table>
+      <thead><tr><th>Zi</th><th></th><th style="text-align:right">Ziua</th><th style="text-align:right">Liber</th><th style="text-align:right">Gata</th></tr></thead>
+      <tbody id="rand"></tbody>
+    </table>
+    <p class="incarc" id="stare">se încarcă…</p>
+    <button id="maiMult">Încă 14 zile</button>
+  </section>
+  <p class="nota">Numărătoarea e anonimă: la fiecare joc se adaugă doar +1 la ziua respectivă. Cifrele se citesc rar (câteva pe secundă) ca să nu depășim limita serviciului, de aceea tabelul se umple treptat.</p>
+</main>
+<script>
+var BAZA = 'https://abacus.jasoncameron.dev/get/celulion-top/';
+var date = [], arata = 0, coada = Promise.resolve(), maxim = 1, total = 0;
+function zi(offset) {
+  var d = new Date(Date.now() - offset * 864e5);
+  try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Bucharest' }).format(d); } catch (e) { return d.toISOString().slice(0, 10); }
+}
+function frumos(z, i) {
+  if (i === 0) return 'azi';
+  if (i === 1) return 'ieri';
+  var p = z.split('-'); return p[2] + '.' + p[1];
+}
+function ia(cheie) {
+  return fetch(BAZA + cheie).then(function (r) { return r.json(); }).then(function (j) { return j.value || 0; }).catch(function () { return 0; });
+}
+function pauza(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function desen() {
+  var tb = document.getElementById('rand'); tb.innerHTML = '';
+  date.forEach(function (d, i) {
+    var tr = document.createElement('tr'); if (i === 0) tr.className = 'azi';
+    var w = function (v) { return (v / maxim * 100).toFixed(1) + '%'; };
+    var bar = d.gata == null ? '' : '<div class="b"><span style="width:' + w(d.zi) + ';background:var(--hema)' + (d.zi ? '' : ';display:none') + '"></span><span style="width:' + w(d.liber) + ';background:var(--eozina)' + (d.liber ? '' : ';display:none') + '"></span></div>';
+    var n = function (v) { return v == null ? '·' : v; };
+    tr.innerHTML = '<td class="zi">' + frumos(d.z, i) + '</td><td class="bara">' + bar + '</td><td class="n">' + n(d.zi) + '</td><td class="n">' + n(d.liber) + '</td><td class="n">' + n(d.gata) + '</td>';
+    tb.appendChild(tr);
+  });
+  var a = date[0];
+  if (a && a.gata != null) { document.getElementById('aziStart').textContent = a.zi + a.liber; document.getElementById('aziGata').textContent = a.gata; }
+  document.getElementById('total').textContent = total;
+}
+function incarca(cate) {
+  var start = date.length;
+  for (var i = 0; i < cate; i++) date.push({ z: zi(start + i), zi: null, liber: null, gata: null });
+  desen(); document.getElementById('stare').textContent = 'se încarcă…';
+  date.slice(start).forEach(function (d) {
+    coada = coada.then(function () {
+      return ia(d.z + '.zi').then(function (v) { d.zi = v; return pauza(380); })
+        .then(function () { return ia(d.z + '.liber'); }).then(function (v) { d.liber = v; return pauza(380); })
+        .then(function () { return ia(d.z + '.gata'); }).then(function (v) { d.gata = v; maxim = Math.max(maxim, d.zi + d.liber); total += d.zi + d.liber; desen(); return pauza(380); });
+    });
+  });
+  coada = coada.then(function () { document.getElementById('stare').textContent = ''; });
+}
+document.getElementById('maiMult').onclick = function () { incarca(14); };
+incarca(14);
+</script>
+</body>
+</html>

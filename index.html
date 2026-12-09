@@ -1031,7 +1031,15 @@ function ecranStart() {
   $('sunetBtn').textContent = 'Sunet: ' + (S.sunet ? 'da' : 'nu');
 }
 
+/* ---------- numărătoarea jocurilor (anonimă: doar +1 pe zi, fără date despre jucător) ---------- */
+function ziRo() { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Bucharest' }).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } }
+function numara(ce) {
+  if (location.hostname !== 'celulion.top') return;           // testele de pe PC nu se numără
+  try { fetch('https://abacus.jasoncameron.dev/hit/celulion-top/' + ziRo() + '.' + ce, { mode: 'cors', keepalive: true }).catch(function () {}); } catch (e) {}
+}
+
 function incepe(tip) {
+  numara(tip === 'zi' ? 'zi' : 'liber');
   sunet.porneste(); sunet.start();
   G.tip = tip; G.i = 0; G.total = 0; G.afisat = 0; G.runde = [];
   G.cats = tip === 'zi' ? alege(mulberry(hashStr(cheieZi()))) : alegeLiber();
@@ -1225,6 +1233,7 @@ function termina() {
   if (rez.record) S.record = G.total;
   if (G.tip === 'zi') S.zile[cheieZi()] = rez;
   salveaza();
+  numara('gata');
   ecranFinal(rez, G.tip);
 }
 

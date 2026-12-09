@@ -179,6 +179,23 @@ body.linie::after { content: ''; position: fixed; inset: 0; background: rgba(200
 .partaj { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
 .partaj .buton { margin: 0; width: 100%; }
 #lume { transform-origin: 50% 42%; }
+/* ===== ANIMAȚII NOI (se pornesc/opresc din obiectul ANIM din script) ===== */
+/* A: pornire ca la microscop: cerc de obiectiv care se deschide + focus */
+#obiectiv { position: fixed; left: 50%; top: 42%; width: 0; height: 0; border-radius: 50%; transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 200vmax var(--cerneala); pointer-events: none; display: none; }
+body.microscop #obiectiv { display: block; animation: obiectiv 1.5s cubic-bezier(.5,0,.2,1) forwards; }
+body.microscop #lume { animation: focus 1.9s ease-out; }
+@keyframes obiectiv { 0% { width: 0; height: 0; } 15% { width: 4vmin; height: 4vmin; } 100% { width: 260vmax; height: 260vmax; } }
+@keyframes focus { 0% { filter: blur(7px); transform: scale(1.22); } 55% { filter: blur(5px); } 100% { filter: none; transform: scale(1); } }
+/* 2: ultimele 5 secunde: marginea pulsează în ritm de inimă */
+body.urgent::before { content: ''; position: fixed; inset: 0; pointer-events: none; animation: margineInima .8s infinite; }
+body.urgent #ceas { animation: ceasInima .8s infinite; }
+@keyframes margineInima { 0%,100% { box-shadow: inset 0 0 0 3px rgba(200,70,107,.5); } 12% { box-shadow: inset 0 0 0 9px rgba(200,70,107,.85), inset 0 0 30px 12px rgba(200,70,107,.3); } 30% { box-shadow: inset 0 0 0 4px rgba(200,70,107,.55); } 42% { box-shadow: inset 0 0 0 7px rgba(200,70,107,.75); } }
+@keyframes ceasInima { 0%,100% { transform: scale(1); } 12% { transform: scale(1.16); } 42% { transform: scale(1.07); } }
+/* 3: răspuns greșit: eticheta se zgâlțâie */
+#intrebare.zgaltaie { animation: zgInt .42s; }
+@keyframes zgInt { 0%,100% { transform: translateX(-50%); } 15% { transform: translateX(calc(-50% - 9px)) rotate(-1deg); } 35% { transform: translateX(calc(-50% + 8px)) rotate(1deg); } 55% { transform: translateX(calc(-50% - 5px)); } 75% { transform: translateX(calc(-50% + 3px)); } }
+/* ===== sfârșit animații noi ===== */
 #lume.zoomZona { animation: zoomZona .75s cubic-bezier(.2,.7,.3,1); }
 @keyframes zoomZona { 0% { transform: scale(1); filter: none; } 28% { transform: scale(1.16); filter: blur(2px) brightness(1.18); } 100% { transform: scale(1); filter: none; } }
 .captura details { border-top: 1px solid rgba(30,26,46,.12); }
@@ -227,6 +244,7 @@ body.linie::after { content: ''; position: fixed; inset: 0; background: rgba(200
 </head>
 <body>
 <canvas id="lume"></canvas>
+<div id="obiectiv"></div>
 
 <div id="titlu">
   <h1>CELULION</h1>
@@ -395,7 +413,13 @@ var SPR = {
     '.obbbbbbbbbbbbbbo.', '..oo.oo..oo..oo...', '..bb.bb..bb..bb...', '..kk.kk..kk..kk...'] },
   T1: { p: { o: '#7d5c46', b: '#efd6b4', s: '#d9b48c', e: '#241812', k: '#4e3426' }, a: [
     '....oooooooooo....', '..oobbbbbbbbbboo..', '.obbbbbsbbbsbbbbo.', 'obebbbbbbbbbbbbbbo', 'obbbbsbbbsbbbsbbbo',
-    '.obbbbbbbbbbbbbbo.', '...oo.oo..oo..oo..', '...bb.bb..bb..bb..', '...kk.kk..kk..kk..'] }
+    '.obbbbbbbbbbbbbbo.', '...oo.oo..oo..oo..', '...bb.bb..bb..bb..', '...kk.kk..kk..kk..'] },
+  TC: { p: { o: '#7d5c46', b: '#efd6b4', s: '#d9b48c', e: '#241812', k: '#4e3426' }, a: [
+    '....oooooooooo....', '..oobbbbbbbbbboo..', '.obbbbbsbbbsbbbbo.', 'obobbbbbbbbbbbbbbo', 'obbbbsbbbsbbbsbbbo',
+    '.obbbbbbbbbbbbbbo.', '..oo.oo..oo..oo...', '..bb.bb..bb..bb...', '..kk.kk..kk..kk...'] },
+  TF: { p: { o: '#7d5c46', b: '#efd6b4', s: '#d9b48c', e: '#241812', k: '#4e3426', w: '#ffffff' }, a: [
+    '....oooooooooo....', '..oobbbbbbbbbboo..', '.oeebbbsbbbsbbbbo.', 'oeweebbbbbbbbbbbbo', 'obeebsbbbsbbbsbbbo',
+    '.obbbbbbbbbbbbbbo.', '..oo.oo..oo..oo...', '..bb.bb..bb..bb...', '..kk.kk..kk..kk...'] }
 };
 function faSprite(def) {
   var h = def.a.length, w = def.a[0].length, c = document.createElement('canvas');
@@ -582,6 +606,14 @@ function construiesteLumea() {
 }
 
 
+/* ---------- ANIMAȚII NOI: pune false ca să scoți una din joc ---------- */
+var ANIM = {
+  pornireMicroscop: true,   // A: pornirea ca la microscop (false = vechea săritură în apă)
+  pulsFinal: true,          // 2: marginea pulsează în ultimele 5 secunde
+  gresitClatina: true,      // 3: la greșit, tardigradul clatină din cap și eticheta se zgâlțâie
+  bucurie: true             // 4: la corect sare; la rar face salt cu răsucire; la treapta de sus dansează
+};
+
 /* ---------- starea animației ---------- */
 var A = {
   cam: -170, scafY: -26, scafTinta: -26, t: 0,
@@ -619,7 +651,7 @@ function fmtZoom(z) {
 function deseneaza(ts) {
   var dt = Math.min(.05, (ts - (A.ultim || ts)) / 1000); A.ultim = ts; A.t += dt;
   // scafandrul urmărește ținta; camera urmărește scafandrul sau capsula
-  A.scafY += (A.scafTinta - A.scafY) * Math.min(1, dt * 3.2);
+  A.scafY += (A.scafTinta - A.scafY) * Math.min(1, dt * (A.bucurie && A.bucurie.asteapta ? 9 : 3.2));
   var unghi = 0;
   if (A.salt) {                 // săritura de la start
     var ps = (ts - A.salt.t0) / A.salt.dur;
@@ -714,8 +746,27 @@ function deseneaza(ts) {
     cx.setTransform(SC * DPR, 0, 0, SC * DPR, 0, 0);
   }
   var cadru = Math.floor(A.t * 4) % 2, bob = Math.round(Math.sin(A.t * 2.4) * 1.2);
-  if (unghi) { cx.save(); cx.translate(sx + 18, sy - 3); cx.rotate(unghi); cx.drawImage(SP.T0, -18, -9, 36, 18); cx.restore(); }
-  else cx.drawImage(cadru ? SP.T1 : SP.T0, sx, sy + bob - 12, 36, 18);     // tardigradul, la dublă mărime
+  var sprT = cadru ? SP.T1 : SP.T0, rot = unghi, dx = 0, dy = 0;
+  if (A.clatina) {                                   // 3: clatină din cap
+    var pc = (ts - A.clatina) / 800;
+    if (pc < 1) { rot = Math.sin(pc * Math.PI * 6) * .3 * (1 - pc); sprT = pc < .85 ? SP.TC : SP.T0; } else A.clatina = 0;
+  }
+  var B = A.bucurie;                                 // 4: bucuria după aterizare
+  if (B && B.asteapta && (Math.abs(A.scafY - A.scafTinta) < 3 || ts - B.tCad > 1200)) { B.asteapta = false; B.t0 = ts; }
+  if (B && !B.asteapta) {
+    var pb = (ts - B.t0) / B.dur;
+    if (pb >= 1) { A.bucurie = null; B.gata(); }
+    else if (B.fel === 'c') { dy = -Math.sin(pb * Math.PI) * 12; sprT = pb < .5 ? SP.T1 : SP.T0; }
+    else if (B.fel === 'r') { var kb = (pb * 2) % 1; dy = -Math.sin(kb * Math.PI) * 15; if (pb > .5) rot = (pb - .5) * 4 * Math.PI; sprT = SP.T1; }
+    else {
+      dy = -Math.abs(Math.sin(pb * Math.PI * 8)) * 9; rot = Math.sin(pb * Math.PI * 8) * .35; dx = Math.sin(pb * Math.PI * 4) * 20;
+      sprT = Math.floor(pb * 16) % 2 ? SP.T1 : SP.TF;
+      if (Math.random() < .4) A.part.push({ x: W / 2 + dx + (Math.random() - .5) * 24, y: A.scafY - 8, vx: (Math.random() - .5) * 30, vy: -28 - Math.random() * 22,
+        t: 0, v: 1 + Math.random() * .6, cul: ['#3b3486', '#c8466b', '#c9970f'][Math.floor(Math.random() * 3)], m: 2 });
+    }
+  }
+  if (rot) { cx.save(); cx.translate(sx + 18 + dx, sy - 3 + dy); cx.rotate(rot); cx.drawImage(unghi ? SP.T0 : sprT, -18, -9, 36, 18); cx.restore(); }
+  else cx.drawImage(sprT, sx + dx, sy + bob - 12 + dy, 36, 18);     // tardigradul, la dublă mărime
   // particule (explozia de la aterizare)
   A.part = A.part.filter(function (q) { q.t += dt; return q.t < q.v; });
   A.part.forEach(function (q) {
@@ -973,7 +1024,12 @@ function incepe(tip) {
   ['start', 'titlu', 'final', 'atlasM'].forEach(function (id) { arata(id, false); });
   arata('hud', true);
   A.scafY = -26; A.scafTinta = -26; A.cam = -170; A.intrat = false; A.zona = -1;
-  A.salt = { t0: performance.now(), dur: 1100 };
+  A.bucurie = null; A.clatina = 0;
+  if (ANIM.pornireMicroscop) {
+    A.salt = null; A.scafY = 4; A.scafTinta = 4; A.cam = 4 - H * .42;
+    document.body.classList.remove('microscop'); void document.body.offsetWidth; document.body.classList.add('microscop');
+    setTimeout(function () { document.body.classList.remove('microscop'); }, 2000);
+  } else A.salt = { t0: performance.now(), dur: 1100 };
   $('hScor').lastChild.textContent = '0';
   desenRunde();
   runda();
@@ -1031,6 +1087,7 @@ function bucla() {
   arc.style.strokeDasharray = Lc; arc.style.strokeDashoffset = Lc * (1 - Math.max(0, ramas) / SECUNDE);
   var sec = Math.max(0, Math.ceil(ramas));
   $('ceasN').textContent = sec; $('ceas').classList.toggle('putin', ramas <= 5);
+  if (ANIM.pulsFinal) document.body.classList.toggle('urgent', ramas <= 5 && ramas > 0);
   if (sec < G.ultimTic && sec <= 5 && sec > 0) sunet.tic(true);
   G.ultimTic = sec;
   // inima bate tot mai repede pe măsură ce se scurge timpul
@@ -1062,6 +1119,10 @@ function trimite() {
   if (r.motiv.tip === 'necunoscut') noteaza(c.id, text);
   sunet.nu(); mesaj('„' + esc(text) + '” nu e pe listă');
   inp.classList.remove('scutura'); void inp.offsetWidth; inp.classList.add('scutura'); inp.select();
+  if (ANIM.gresitClatina) {
+    A.clatina = performance.now();
+    var qi = $('intrebare'); qi.classList.remove('intra', 'zgaltaie'); void qi.offsetWidth; qi.classList.add('zgaltaie');
+  }
 }
 
 function accepta(ans) {
@@ -1072,7 +1133,7 @@ function accepta(ans) {
   if (!ans.surpriza) { S.atlas[c.id][ans.nume] = (S.atlas[c.id][ans.nume] || 0) + 1; salveaza(); }
   var R = G.rundaCur; R.ans = ans.nume; R.t = t; R.nou = nou; R.pts = tr.pct; R.nota = ans.nota || '';
   $('rasp').disabled = true; arata('bara', false); mesaj('');
-  sunet.urgenta(0);
+  sunet.urgenta(0); document.body.classList.remove('urgent');
   A.liniiY = A.scafY; A.linii = 0; A.flash = {};
   var fade = setInterval(function () { A.linii = Math.min(1, A.linii + .08); if (A.linii >= 1) clearInterval(fade); }, 30);
   var dur = 900 + tr.pct * 16, y1 = A.scafY + tr.pct * K;
@@ -1087,14 +1148,19 @@ function accepta(ans) {
       vibreaza({ D: [40, 70, 40], L: [90, 60, 90, 60, 260] }[t]);
       explozie(y1, culLume(t, y1), { C: 16, X: 20, R: 28, D: 40, L: 80 }[t], { C: 30, X: 36, R: 44, D: 56, L: 75 }[t]);
       A.shake = { C: 0, X: 0, R: 1, D: 2.5, L: 5 }[t];
-      setTimeout(function () { cardRunda(); }, t === 'L' ? 700 : 400);
+      if (ANIM.bucurie) {
+        var facut = false, gata = function () { if (facut) return; facut = true; cardRunda(); };
+        var fel = { C: 'c', X: 'c', R: 'r', D: 'r', L: 'l' }[t];
+        A.bucurie = { asteapta: true, tCad: performance.now(), fel: fel, dur: { c: 600, r: 1000, l: 1800 }[fel], gata: function () { setTimeout(gata, 150); } };
+        setTimeout(gata, 4500);                      // plasă de siguranță
+      } else setTimeout(function () { cardRunda(); }, t === 'L' ? 700 : 400);
     } };
 }
 
 function expirat() {
   G.faza = 'cade';
   $('rasp').disabled = true; arata('bara', false); mesaj('');
-  sunet.urgenta(0); sunet.expirat();
+  sunet.urgenta(0); sunet.expirat(); document.body.classList.remove('urgent');
   document.body.classList.add('linie'); setTimeout(function () { document.body.classList.remove('linie'); }, 900);
   setTimeout(cardRunda, 600);
 }

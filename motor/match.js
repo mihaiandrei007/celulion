@@ -17,8 +17,8 @@
 
   // ---------- normalizare ----------
   var STOP = { de: 1, al: 1, ale: 1, lui: 1, si: 1, din: 1, la: 1, pe: 1, un: 1, o: 1, una: 1,
-    cel: 1, cea: 1, cei: 1, cele: 1, numit: 1, numita: 1, sau: 1, cu: 1, in: 1 };
-  var SUF = ['urilor', 'iilor', 'ilor', 'elor', 'ului', 'urile', 'iile', 'ele', 'uri', 'iul',
+    cel: 1, cea: 1, cei: 1, cele: 1, numit: 1, numita: 1, sau: 1, cu: 1, in: 1, ul: 1, urile: 1 };
+  var SUF = ['urilor', 'iilor', 'ilor', 'elor', 'ului', 'urile', 'iile', 'ele', 'ile', 'uri', 'iul',
     'ii', 'ul', 'ei', 'ua', 'ia', 'a', 'e', 'i', 'u'];
   var VOC = ['a', 'e', 'i', 'u'];
   var ROMAN = { i: 1, ii: 1, iii: 1, iv: 1, v: 1, vi: 1, vii: 1, viii: 1, ix: 1, x: 1, xi: 1, xii: 1, xiii: 1 };

@@ -231,6 +231,26 @@ body.urgent #ceas { animation: ceasInima .8s infinite; }
 .jos .buton { margin-top: 0; }
 .linkmic { background: none; border: 0; color: var(--cerneala); font-size: 12px; text-decoration: underline; padding: 4px; }
 
+/* ---------- provocări (duel prin link) ---------- */
+.partaj .lat { grid-column: 1 / -1; }
+.duelSus { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; text-align: center; }
+.duelSus small { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--cerneala-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.duelSus b { font-family: var(--px); font-size: 40px; font-variant-numeric: tabular-nums; }
+.duelSus .verdict { font-family: var(--px); font-size: 17px; max-width: 12em; }
+.duelSus .castiga b { color: var(--hema); }
+.duelRunde { margin-top: 10px; display: grid; gap: 2px; }
+.duelR { border-top: 1px solid rgba(30,26,46,.12); padding: 7px 0 5px; }
+.duelR .q { font-size: 11px; color: var(--cerneala-2); margin-bottom: 4px; }
+.duelR .doi { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.duelR .doi div { display: flex; justify-content: space-between; gap: 6px; padding: 3px 6px; font-size: 13px; min-width: 0; }
+.duelR .doi div span:first-child { overflow-wrap: anywhere; }
+.duelR .doi div b { font-family: var(--px); font-variant-numeric: tabular-nums; }
+.duelR .doi div.castiga { background: var(--hartie-2); font-weight: 600; outline: 1.5px solid var(--cerneala); }
+.duelR .doi div.gol span:first-child { color: var(--cerneala-2); font-style: italic; }
+#provNume { width: 100%; font: inherit; font-size: 16px; padding: 9px 10px; border: 2px solid var(--cerneala); background: #fff; color: var(--cerneala); margin: 4px 0 12px; }
+#provLink { width: 100%; font-family: var(--mono); font-size: 11px; padding: 6px; border: 1px solid var(--cerneala); background: var(--hartie-2); color: var(--cerneala); margin-top: 10px; }
+.provMare { font-family: var(--px); font-size: 46px; color: var(--hema); line-height: 1; margin: 6px 0 4px; }
+
 /* ---------- ferestre ---------- */
 .modal { position: fixed; inset: 0; background: rgba(30,26,46,.45); display: grid; place-items: center; padding: 16px; z-index: 10; }
 .modal .panou { width: min(520px, 100%); max-height: 86%; overflow: auto; padding: 20px; }
@@ -333,8 +353,23 @@ body.urgent #ceas { animation: ceasInima .8s infinite; }
   </div>
 </div>
 
-<script src="motor/match.js?v=6"></script>
-<script src="date/categorii.js?v=6"></script>
+<div id="provM" class="modal" hidden>
+  <div class="panou">
+    <h3>Provoacă pe cineva</h3>
+    <p>Prietenul primește un link, joacă exact aceleași categorii, în aceeași ordine, și la final vede comparația cu tine, rundă cu rundă. Răspunsurile tale le vede abia la final.</p>
+    <label for="provNume" style="font-size:13px">Numele tău (apare în provocare)</label>
+    <input id="provNume" maxlength="20" autocomplete="off" placeholder="de exemplu Ana">
+    <div class="jos"><button class="buton plin" id="provTrimite">Trimite linkul</button><button class="buton" data-inchide>Închide</button></div>
+    <input id="provLink" readonly hidden>
+  </div>
+</div>
+
+<div id="provP" class="modal" hidden>
+  <div class="panou" id="provPIn"></div>
+</div>
+
+<script src="motor/match.js?v=7"></script>
+<script src="date/categorii.js?v=7"></script>
 <script>
 (function () {
 'use strict';
@@ -1048,10 +1083,10 @@ function numara(ce) {
 }
 
 function incepe(tip) {
-  numara(tip === 'zi' ? 'zi' : 'liber');
+  numara(tip === 'zi' ? 'zi' : tip === 'prov' ? 'prov' : 'liber');
   sunet.porneste(); sunet.start();
   G.tip = tip; G.i = 0; G.total = 0; G.afisat = 0; G.runde = [];
-  G.cats = tip === 'zi' ? alegeZi() : alegeLiber();
+  G.cats = tip === 'zi' ? alegeZi() : tip === 'prov' && PROV ? PROV.cats.slice() : alegeLiber();
   G.n = G.cats.length;
   ['start', 'titlu', 'final', 'atlasM'].forEach(function (id) { arata(id, false); });
   arata('hud', true);
@@ -1238,6 +1273,7 @@ function cardRunda() {
 function termina() {
   G.faza = 'final';
   var rez = { scor: G.total, runde: G.runde, nr: nrProba(), tip: G.tip };
+  if (G.tip === 'prov' && PROV) rez.z = PROV.z || '';
   rez.record = G.total > (S.record || 0);
   if (rez.record) S.record = G.total;
   if (G.tip === 'zi') S.zile[cheieZi()] = rez;
@@ -1256,12 +1292,13 @@ function ecranFinal(rez, tip) {
   if (tip !== 'vezi') sunet.final(zona);
   var praguri = ZONE.map(function (z, i) { var de = Math.ceil(z.y / K), pana = ZONE[i + 1] ? Math.ceil(ZONE[i + 1].y / K) - 1 : null; return pana === null ? de + '+' : de + '–' + pana; });
   praguri[0] = '0–' + (Math.ceil(ZONE[1].y / K) - 1);
-  var eticheta = rez.tip === 'liber' ? 'Scufundare liberă' : 'Proba #' + rez.nr;
+  var eticheta = rez.tip === 'liber' ? 'Scufundare liberă' : rez.tip === 'prov' ? 'Provocare' : 'Proba #' + rez.nr;
   var sr = serie(), h = '', n = rez.runde.length;
   h += '<div class="sus"><b>CELULION</b><span>' + eticheta + '</span></div>';
   h += '<div class="scorMare panou"><b>' + rez.scor + '</b><span class="z">' + ZONE[zona].nume + '</span><span class="unde">mărire ' + fmtZoom(zoomLa(y)) +
     (rez.record ? ' · <span class="rec">record nou</span>' : '') + '</span>' +
     (sr ? '<div class="mici"><span>serie <b>' + zileText(sr) + '</b></span></div>' : '') + '</div>';
+  if (PROV && (rez.tip === 'prov' || (rez.tip === 'zi' && PROV.z === cheieZi()))) h += htmlDuel(rez, PROV);
   if (rez.tip === 'zi') h += '<div class="maine panou"><span>Următoarea probă în</span><b id="maineN">--:--:--</b></div>';
   h += '<div class="sectiune panou"><h3>Rundele</h3><div class="jurnal" style="grid-template-columns:repeat(' + n + ',1fr)">' +
     rez.runde.map(function (r) {
@@ -1272,7 +1309,7 @@ function ecranFinal(rez, tip) {
   h += '<div class="sectiune panou diag"><h3>Unde ai ajuns</h3>' + ZONE.map(function (z, i) {
     return '<div class="' + (i === zona ? 'aici' : '') + '"><b>' + praguri[i] + '</b><span>' + z.nume + '</span></div>';
   }).join('') + '</div>';
-  h += '<div class="partaj"><button class="buton plin" id="story">Imagine pentru story</button><button class="buton" id="copiaza">Copiază ca text</button></div>';
+  h += '<div class="partaj"><button class="buton plin" id="story">Imagine pentru story</button><button class="buton" id="copiaza">Copiază ca text</button><button class="buton lat" id="provoaca">Provoacă pe cineva</button></div>';
   h += '<div class="sectiune panou captura"><h3>Toate răspunsurile</h3>' +
     rez.runde.map(function (r, i) {
       var c = D.categorii.filter(function (x) { return x.id === r.id; })[0]; if (!c) return '';
@@ -1307,10 +1344,93 @@ function ecranFinal(rez, tip) {
     try { navigator.clipboard.writeText(txt).then(ok, function () { window.prompt('Copiază:', txt); }); } catch (e) { window.prompt('Copiază:', txt); }
   };
   $('story').onclick = function () { sunet.click(); imagineStory(rez, zona, y, eticheta); };
-  $('dinNou').onclick = function () { incepe('liber'); };
-  $('acasa').onclick = function () { sunet.click(); ecranStart(); };
+  $('provoaca').onclick = function () { sunet.click(); deschideProvoaca(rez); };
+  $('dinNou').onclick = function () { PROV = null; incepe('liber'); };
+  $('acasa').onclick = function () { sunet.click(); PROV = null; ecranStart(); };
   $('nepBtn').onclick = deschideNep;
 }
+
+/* ---------- provocări prin link (fără server: totul stă în link, după #) ---------- */
+var PROV = null;                                  // provocarea primită, cât timp e activă
+function b64e(t) { return btoa(unescape(encodeURIComponent(t))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function b64d(t) { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; return decodeURIComponent(escape(atob(t))); }
+function linkProvocare(rez) {
+  var p = { v: 1, n: (S.nume || '').slice(0, 20), z: rez.tip === 'zi' ? cheieZi() : (rez.z || ''), s: rez.scor,
+    c: rez.runde.map(function (r) { return r.id; }),
+    a: rez.runde.map(function (r) { return r.ans || ''; }),
+    t: rez.runde.map(function (r) { return r.t || '-'; }).join('') };
+  return location.origin + location.pathname + '#p=' + b64e(JSON.stringify(p));
+}
+function citesteProvocare() {
+  var m = location.hash.match(/^#p=([\w-]+)$/); if (!m) return null;
+  var p; try { p = JSON.parse(b64d(m[1])); } catch (e) { return { eroare: true }; }
+  if (!p || !Array.isArray(p.c) || !p.c.length || p.c.length > 10 || !Array.isArray(p.a) || typeof p.t !== 'string') return { eroare: true };
+  var cats = p.c.map(function (id) { return D.categorii.filter(function (x) { return x.id === id; })[0]; });
+  if (cats.some(function (c) { return !c; })) return { eroare: true };
+  p.cats = cats; p.n = String(p.n || '').slice(0, 20); p.s = +p.s || 0;
+  return p;
+}
+function stergeHash() { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; } }
+function htmlDuel(rez, p) {
+  var cine = p.n || 'Celălalt', eu = 0, el = 0;
+  var randuri = rez.runde.map(function (r) {
+    var j = p.c.indexOf(r.id), t2 = j >= 0 ? p.t.charAt(j) : '-', a2 = j >= 0 ? p.a[j] : '';
+    var p1 = r.t ? TREPTE[r.t].pct : 0, p2 = TREPTE[t2] ? TREPTE[t2].pct : 0;
+    if (p1 > p2) eu++; else if (p2 > p1) el++;
+    var cel = function (ans, t, pts, bun) {
+      return '<div class="' + (bun ? 'castiga' : '') + (ans ? '' : ' gol') + '"><span>' + (ans ? esc(ans) : 'timp expirat') + '</span><b style="color:' + (TREPTE[t] ? TREPTE[t].cul : 'var(--cerneala-2)') + '">' + pts + '</b></div>';
+    };
+    return '<div class="duelR"><div class="q">' + esc(r.q.replace(/^Numește /, '')) + '</div><div class="doi">' +
+      cel(r.ans, r.t, p1, p1 > p2) + cel(a2, t2, p2, p2 > p1) + '</div></div>';
+  }).join('');
+  var dif = rez.scor - p.s;
+  var verdict = dif > 0 ? 'Ai câștigat cu ' + dif + (dif === 1 ? ' punct' : ' puncte') : dif < 0 ? esc(cine) + ' a câștigat cu ' + (-dif) + (dif === -1 ? ' punct' : ' puncte') : 'Egalitate';
+  return '<div class="sectiune panou duel"><h3>Provocarea · runde câștigate ' + eu + '–' + el + '</h3>' +
+    '<div class="duelSus"><div class="' + (dif >= 0 ? 'castiga' : '') + '"><small>tu</small><b>' + rez.scor + '</b></div><span class="verdict">' + verdict + '</span>' +
+    '<div class="' + (dif <= 0 ? 'castiga' : '') + '"><small>' + esc(cine) + '</small><b>' + p.s + '</b></div></div>' +
+    '<div class="duelRunde">' + randuri + '</div></div>';
+}
+function deschideProvoaca(rez) {
+  $('provNume').value = S.nume || '';
+  $('provLink').hidden = true;
+  $('provTrimite').textContent = 'Trimite linkul';
+  $('provTrimite').onclick = function () {
+    S.nume = $('provNume').value.trim().slice(0, 20); salveaza();
+    var url = linkProvocare(rez);
+    var txt = (S.nume ? S.nume + ' te provoacă' : 'Te provoc') + ' la Celulion: ' + rez.scor + ' puncte în ' + rez.runde.length + ' categorii de biologie. Poți mai adânc?';
+    var b = this;
+    var arataLink = function (mes) { var l = $('provLink'); l.value = url; l.hidden = false; l.select(); b.textContent = mes; };
+    if (navigator.share) {
+      navigator.share({ title: 'Celulion', text: txt, url: url }).catch(function () {});
+      return;
+    }
+    try { navigator.clipboard.writeText(txt + '\n' + url).then(function () { arataLink('Link copiat'); }, function () { arataLink('Copiază linkul de jos'); }); }
+    catch (e) { arataLink('Copiază linkul de jos'); }
+  };
+  arata('provM', true);
+}
+function provocarePrimita() {
+  var p = citesteProvocare(); if (!p) return;
+  var box = $('provPIn');
+  if (p.eroare) {
+    box.innerHTML = '<h3>Provocare</h3><p>Linkul nu mai merge: e incomplet sau e făcut cu o versiune mai veche a jocului. Cere-i celui care ți l-a trimis unul nou.</p><div class="jos"><button class="buton plin" id="provNu">Bine</button></div>';
+    $('provNu').onclick = function () { stergeHash(); arata('provP', false); };
+    arata('provP', true); return;
+  }
+  var cine = p.n ? esc(p.n) : 'Cineva', deAzi = p.z && p.z === cheieZi(), jucat = deAzi && rezZi();
+  box.innerHTML = '<h3>' + cine + ' te provoacă</h3>' +
+    '<div class="provMare">' + p.s + ' <span style="font-size:18px;color:var(--cerneala)">puncte</span></div>' +
+    '<p>' + (deAzi ? 'La proba de azi' : 'La o scufundare') + ', în ' + p.c.length + ' categorii. Joci aceleași categorii, în aceeași ordine. Răspunsurile ' + (p.n ? 'lui ' + cine : 'lor') + ' le vezi abia la final, lângă ale tale.</p>' +
+    (jucat ? '<p>Ai jucat deja proba de azi, așa că vezi direct comparația.</p>' : deAzi ? '<p>Contează și ca proba ta de azi.</p>' : '') +
+    '<div class="jos"><button class="buton plin" id="provDa">' + (jucat ? 'Vezi comparația' : 'Accept provocarea') + '</button><button class="buton" id="provNu">Nu acum</button></div>';
+  $('provNu').onclick = function () { sunet.click(); stergeHash(); arata('provP', false); };
+  $('provDa').onclick = function () {
+    PROV = p; stergeHash(); arata('provP', false); sunet.porneste();
+    if (jucat) ecranFinal(rezZi(), 'vezi'); else incepe(deAzi ? 'zi' : 'prov');
+  };
+  arata('provP', true);
+}
+window.addEventListener('hashchange', provocarePrimita);
 
 /* ---------- imaginea pentru story (1080×1920) ---------- */
 function imagineStory(rez, zona, y, eticheta) {
@@ -1439,6 +1559,7 @@ window.TG = { G: G, A: A, S: S, D: D, sunet: sunet, ecranFinal: ecranFinal, anun
 
 redim();
 ecranStart();
+provocarePrimita();
 requestAnimationFrame(deseneaza);
 })();
 </script>

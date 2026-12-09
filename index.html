@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Celulion</title>
+<meta name="theme-color" content="#e9dcd6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Identitatea: eticheta unei lame de microscop. Hârtie mată, cerneală, colorația H&E
+   (hematoxilină violet + eozină roz). Fără sticlă, fără neon: contur de cerneală și umbră dură, ca pixelii lumii. */
+:root {
+  --hartie: #f3eee4;
+  --hartie-2: #e6dfd0;
+  --cerneala: #1e1a2e;
+  --cerneala-2: #5d5672;
+  --hema: #3b3486;
+  --hema-2: #514aa6;
+  --eozina: #c8466b;
+  --umbra: 3px 3px 0 rgba(30, 26, 46, .45);
+  --px: 'Pixelify Sans', 'Courier New', monospace;
+  --sans: 'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #e9dcd6; color: var(--cerneala);
+  font-family: var(--sans); font-size: 14px; -webkit-tap-highlight-color: transparent; }
+canvas#lume { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+button { font: inherit; color: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+b { font-weight: 600; }
+
+/* eticheta: componenta de bază */
+.panou { background: var(--hartie); border: 2px solid var(--cerneala); box-shadow: var(--umbra); }
+.col { position: fixed; left: 50%; transform: translateX(-50%); width: min(560px, calc(100% - 32px)); }
+.eticheta-mica { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--cerneala-2); }
+
+/* butoane */
+.buton { display: inline-block; margin-top: 18px; padding: 11px 22px; background: var(--hartie); border: 2px solid var(--cerneala);
+  box-shadow: var(--umbra); font-family: var(--px); font-size: 17px; font-weight: 600; color: var(--cerneala); }
+.buton.plin { background: var(--hema); color: var(--hartie); }
+.buton:hover { background: var(--hartie-2); }
+.buton.plin:hover { background: var(--hema-2); }
+.buton:active, #incepe:active, #liber:active, #trimite:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(30,26,46,.45); }
+.buton:focus-visible, #rasp:focus-visible, button:focus-visible { outline: 2px dashed var(--eozina); outline-offset: 3px; }
+
+/* ---------- HUD ---------- */
+#hud { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 0; right: 0;
+  display: flex; justify-content: center; gap: 12px; align-items: flex-start; pointer-events: none; padding-inline: 16px; }
+.cutie { padding: 4px 10px 5px; min-width: 92px; }
+.cutie small { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: var(--cerneala-2); }
+.cutie b { font-family: var(--px); font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; }
+#hScor b { color: var(--hema); }
+#hRunde { display: flex; flex-direction: column; align-items: center; gap: 5px; padding-top: 6px; }
+#hRunde .patr { display: flex; gap: 4px; }
+#hRunde i { width: 12px; height: 12px; background: var(--hartie); border: 2px solid var(--cerneala); display: block; }
+#hRunde i.acum { animation: clip 1s steps(2) infinite; }
+#hRunde small { font-family: var(--mono); font-size: 10px; background: var(--hartie); border: 1px solid var(--cerneala); padding: 0 5px; }
+@keyframes clip { 50% { background: var(--cerneala); } }
+
+/* ---------- întrebarea ---------- */
+#intrebare { top: calc(env(safe-area-inset-top, 0px) + 74px); padding: 12px 16px 12px; }
+#intrebare small { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--eozina); font-weight: 600; }
+#intrebare h2 { margin: 4px 0 6px; font-family: var(--px); font-weight: 600; font-size: clamp(21px, 5vw, 28px); line-height: 1.15; text-wrap: balance; }
+#intrebare .sub { font-size: 12px; color: var(--cerneala-2); border-top: 1px dashed rgba(30,26,46,.3); padding-top: 6px; }
+
+/* ---------- bara de răspuns ---------- */
+#bara { bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; }
+#mesaj { position: absolute; bottom: calc(100% + 10px); left: 0; right: 0; text-align: center; font-size: 13px; }
+#mesaj:not(:empty) { background: var(--hartie); border: 2px solid var(--cerneala); box-shadow: var(--umbra); padding: 7px 12px; width: fit-content; margin: 0 auto; max-width: 100%; }
+#mesaj .sug { color: var(--hema); font-weight: 600; }
+#mesaj .mic { display: block; font-size: 11px; color: var(--cerneala-2); margin-top: 2px; }
+#ceas { width: 50px; height: 50px; position: relative; }
+#ceas svg { width: 50px; height: 50px; transform: rotate(-90deg); overflow: visible; }
+#ceas circle { fill: var(--hartie); stroke-width: 4; }
+#ceas .fond { stroke: var(--cerneala); stroke-width: 2; }
+#ceas .arc { fill: none; stroke: var(--hema); stroke-width: 5; stroke-linecap: butt; }
+#ceas.putin .arc { stroke: var(--eozina); }
+#ceas b { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--px); font-size: 18px; }
+#ceas.putin b { color: var(--eozina); }
+#rasp { width: 100%; min-width: 0; height: 50px; padding: 0 14px; background: var(--hartie); color: var(--cerneala);
+  border: 2px solid var(--cerneala); box-shadow: var(--umbra); font: 17px var(--sans); outline: none; border-radius: 0; }
+#rasp::placeholder { color: #9a93a8; }
+#rasp.scutura { animation: scut .3s; }
+@keyframes scut { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+#trimite { height: 50px; padding: 0 16px; background: var(--hema); color: var(--hartie); border: 2px solid var(--cerneala); box-shadow: var(--umbra);
+  font-family: var(--px); font-size: 16px; font-weight: 600; }
+#numar { bottom: calc(env(safe-area-inset-bottom, 0px) + 26px); width: auto; padding: 8px 16px; font-size: 13px; white-space: nowrap; }
+#numar b { color: var(--hema); font-family: var(--px); font-size: 18px; }
+
+/* ---------- cardul de după răspuns ---------- */
+#card .buton { display: table; margin: 18px auto 0; }
+#card { top: 50%; transform: translate(-50%, -50%); text-align: center; padding: 20px 20px 18px; max-height: calc(100% - 140px); overflow: auto; }
+#card canvas { width: 72px; height: 72px; image-rendering: pixelated; display: block; margin: 0 auto 6px; }
+#card .treapta { font-family: var(--px); font-weight: 700; font-size: 30px; line-height: 1.1; }
+#card .ras { font-family: var(--px); font-size: 19px; margin: 6px 0 2px; }
+#card .pct { font-size: 14px; color: var(--cerneala-2); }
+#card .pct b { color: var(--cerneala); }
+#card .fraza { font-size: 13px; color: var(--cerneala-2); margin-top: 6px; }
+#card .nota, #card .incercari { font-size: 13px; text-align: left; margin: 12px auto 0; max-width: 46ch; border-top: 1px dashed rgba(30,26,46,.3); padding-top: 10px; line-height: 1.45; }
+#card .incercari { color: var(--cerneala-2); }
+#card .incercari b { color: var(--cerneala); }
+#card .progres { font-family: var(--mono); font-size: 11px; color: var(--cerneala-2); margin-top: 10px; }
+/* ștampila „descoperire nouă” */
+.stampila { display: table; margin: 10px auto 0; padding: 3px 10px; border: 2px solid var(--eozina); color: var(--eozina);
+  font-family: var(--px); font-size: 14px; font-weight: 600; transform: rotate(-3deg); }
+#card .ekg svg { width: 160px; height: 32px; } #card .ekg polyline { fill: none; stroke: var(--eozina); stroke-width: 2; stroke-dasharray: 200; animation: ekg 1s linear forwards; }
+@keyframes ekg { from { stroke-dashoffset: 200; } to { stroke-dashoffset: 0; } }
+#card.aur { background: #f7ebc4; border-color: #6b4f05; }
+#card.intra { animation: pop .3s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes pop { from { transform: translate(-50%, -46%); opacity: 0; } to { transform: translate(-50%, -50%); opacity: 1; } }
+#intrebare.intra { animation: cobor .35s ease-out; }
+@keyframes cobor { from { transform: translate(-50%, -12px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+#ceas.puls { animation: puls .22s ease-out; }
+@keyframes puls { 30% { transform: scale(1.08); } }
+body.linie::after { content: ''; position: fixed; inset: 0; background: rgba(200,70,107,.2); pointer-events: none; animation: stinge .9s forwards; }
+@keyframes stinge { to { opacity: 0; } }
+
+/* anunțul de zonă: o etichetă care se lipește pe ecran */
+#anunt { position: fixed; left: 50%; top: 32%; transform: translateX(-50%); pointer-events: none; text-align: center;
+  background: var(--hartie); border: 2px solid var(--cerneala); box-shadow: var(--umbra); padding: 8px 18px 10px; opacity: 0; }
+#anunt span { display: block; font-family: var(--mono); font-size: 11px; color: var(--cerneala-2); letter-spacing: .06em; }
+#anunt b { font-family: var(--px); font-size: clamp(26px, 6vw, 38px); font-weight: 700; }
+#anunt.arata { animation: anunt 2.2s ease-out forwards; }
+@keyframes anunt { 0% { opacity: 0; transform: translate(-50%, 8px) rotate(-2deg); } 12% { opacity: 1; transform: translate(-50%, 0) rotate(-2deg); }
+  75% { opacity: 1; transform: translate(-50%, 0) rotate(-2deg); } 100% { opacity: 0; transform: translate(-50%, -6px) rotate(-2deg); } }
+
+/* ---------- start ---------- */
+#titlu { position: fixed; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + 8vh); text-align: center; pointer-events: none; padding-inline: 16px; }
+#titlu h1 { margin: 0; font-family: var(--px); font-weight: 700; font-size: clamp(52px, 14vw, 96px); line-height: 1; letter-spacing: .04em;
+  color: var(--cerneala); text-shadow: 4px 4px 0 var(--eozina); }
+#titlu p { margin: 10px 0 0; font-size: 15px; color: var(--cerneala); }
+#titlu p span { background: var(--hartie); border: 1px solid var(--cerneala); padding: 2px 8px; }
+#start { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  padding: 0 16px calc(env(safe-area-inset-bottom, 0px) + 22px); }
+.meniu { width: min(440px, 100%); display: flex; flex-direction: column; gap: 12px; }
+#incepe { padding: 14px 16px; background: var(--hema); color: var(--hartie); border: 2px solid var(--cerneala); box-shadow: var(--umbra);
+  font-family: var(--px); font-size: 23px; font-weight: 600; text-align: left; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; }
+#incepe small { grid-column: 1; font-family: var(--sans); font-size: 12px; font-weight: 400; opacity: .85; }
+#incepe .nr { grid-row: 1 / 3; grid-column: 2; font-family: var(--mono); font-size: 12px; font-weight: 400; border: 1px solid currentColor; padding: 3px 6px; opacity: .9; }
+#liber { padding: 12px 16px; text-align: left; font-family: var(--px); font-size: 19px; font-weight: 600; display: grid; gap: 2px; }
+#liber small { font-family: var(--sans); font-size: 12px; font-weight: 400; color: var(--cerneala-2); }
+.randuri { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+#infoZi { font-family: var(--mono); font-size: 11px; background: var(--hartie); border: 1px solid var(--cerneala); padding: 3px 7px; }
+#infoZi:empty { display: none; }
+.linkuri { display: flex; gap: 6px; }
+.linkuri button { background: var(--hartie); border: 1px solid var(--cerneala); padding: 4px 9px; font-size: 12px; }
+.linkuri button:hover { background: var(--hartie-2); }
+
+/* ---------- final ---------- */
+#final { position: fixed; inset: 0; overflow-y: auto; padding: calc(env(safe-area-inset-top, 0px) + 18px) 16px 40px; }
+#final .interior { width: min(560px, 100%); margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+#final .sus { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+#final .sus b { font-family: var(--px); font-size: 22px; background: var(--hartie); border: 2px solid var(--cerneala); padding: 0 8px; }
+#final .sus span { font-family: var(--mono); font-size: 11px; background: var(--hartie); border: 1px solid var(--cerneala); padding: 3px 7px; }
+.scorMare { padding: 16px 18px; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: end; }
+.scorMare > b { font-family: var(--px); font-size: 68px; line-height: .9; color: var(--hema); grid-row: 1 / 3; }
+.scorMare .z { font-family: var(--px); font-size: 20px; }
+.scorMare .unde { font-size: 13px; color: var(--cerneala-2); }
+.scorMare .mici { grid-column: 1 / -1; display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: 12px; color: var(--cerneala-2); border-top: 1px dashed rgba(30,26,46,.3); padding-top: 8px; margin-top: 8px; }
+.scorMare .mici b { color: var(--cerneala); }
+.scorMare .rec { color: var(--eozina); font-weight: 600; }
+.maine { padding: 9px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+.maine b { font-family: var(--px); font-size: 20px; font-variant-numeric: tabular-nums; }
+.sectiune { padding: 14px 16px; }
+.sectiune h3 { margin: 0 0 10px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--cerneala-2); font-weight: 600; text-transform: uppercase; }
+.jurnal { display: grid; gap: 8px; align-items: end; height: 120px; border-bottom: 2px solid var(--cerneala); }
+.jurnal div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 3px; }
+.jurnal i { display: block; width: 100%; max-width: 30px; background: currentColor; min-height: 2px; border: 2px solid var(--cerneala); border-bottom: 0; }
+.jurnal em { font-style: normal; font-family: var(--mono); font-size: 10px; color: var(--eozina); font-weight: 600; }
+.jurnal-nr { display: grid; gap: 8px; margin-top: 4px; }
+.jurnal-nr span { text-align: center; font-family: var(--mono); font-size: 10px; color: var(--cerneala-2); }
+.diag div { display: grid; grid-template-columns: 72px 1fr; gap: 10px; padding: 6px 0; font-size: 13px; color: var(--cerneala-2); border-top: 1px solid rgba(30,26,46,.12); }
+.diag div.aici { color: var(--cerneala); background: var(--hartie-2); margin-inline: -8px; padding-inline: 8px; }
+.diag div > b { font-family: var(--mono); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.partaj { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
+.partaj .buton { margin: 0; width: 100%; }
+#lume { transform-origin: 50% 42%; }
+#lume.zoomZona { animation: zoomZona .75s cubic-bezier(.2,.7,.3,1); }
+@keyframes zoomZona { 0% { transform: scale(1); filter: none; } 28% { transform: scale(1.16); filter: blur(2px) brightness(1.18); } 100% { transform: scale(1); filter: none; } }
+.captura details { border-top: 1px solid rgba(30,26,46,.12); }
+.captura summary { list-style: none; display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; padding: 10px 0; cursor: pointer; align-items: center; }
+.captura summary::-webkit-details-marker { display: none; }
+.captura summary .n { font-family: var(--mono); color: var(--cerneala-2); font-size: 11px; }
+.captura summary .q { font-size: 11px; color: var(--cerneala-2); display: block; }
+.captura summary .a { font-family: var(--px); font-size: 17px; }
+.captura summary .p { font-family: var(--px); font-size: 17px; font-variant-numeric: tabular-nums; }
+.captura .toate { padding: 0 0 12px 32px; font-size: 13px; }
+.captura .toate .r { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 3px 6px; }
+.captura .toate .r.al-tau { background: var(--hartie-2); font-weight: 600; }
+.captura .toate .r .nt { grid-column: 1 / -1; font-size: 12px; color: var(--cerneala-2); font-weight: 400; }
+.captura .gres { font-size: 13px; color: var(--cerneala-2); padding: 0 0 10px 32px; }
+.punct { display: inline-block; width: 9px; height: 9px; border: 1.5px solid var(--cerneala); margin-right: 6px; vertical-align: 0; }
+.nouMic { font-family: var(--mono); font-size: 11px; color: var(--eozina); font-weight: 600; }
+.jos { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.jos .buton { margin-top: 0; }
+.linkmic { background: none; border: 0; color: var(--cerneala); font-size: 12px; text-decoration: underline; padding: 4px; }
+
+/* ---------- ferestre ---------- */
+.modal { position: fixed; inset: 0; background: rgba(30,26,46,.45); display: grid; place-items: center; padding: 16px; z-index: 10; }
+.modal .panou { width: min(520px, 100%); max-height: 86%; overflow: auto; padding: 20px; }
+.modal .panou.mare { width: min(680px, 100%); max-height: 90%; }
+.modal h3 { margin: 0 0 12px; font-family: var(--px); font-size: 24px; }
+.modal p, .modal li { font-size: 14px; line-height: 1.55; }
+.modal ul { padding-left: 18px; }
+.modal textarea { width: 100%; height: 180px; background: #fff; color: var(--cerneala); border: 2px solid var(--cerneala); font: 12px var(--mono); padding: 8px; }
+.trepteLeg { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; align-items: center; font-size: 14px; margin: 12px 0; padding: 10px; background: var(--hartie-2); }
+.trepteLeg canvas { width: 26px; height: 26px; image-rendering: pixelated; }
+.trepteLeg span { font-family: var(--px); font-size: 16px; font-weight: 600; }
+.trepteLeg b { font-family: var(--mono); }
+.atlasTot { font-size: 14px; }
+.dom { border-top: 1px solid rgba(30,26,46,.15); }
+.dom summary { list-style: none; display: grid; grid-template-columns: 1fr 90px 70px; gap: 10px; align-items: center; padding: 10px 0; cursor: pointer; font-family: var(--px); font-size: 16px; font-weight: 600; }
+.dom summary::-webkit-details-marker { display: none; }
+.dom summary b { font-family: var(--mono); font-size: 12px; text-align: right; color: var(--cerneala-2); font-variant-numeric: tabular-nums; font-weight: 400; }
+.dom .bara { height: 8px; border: 1.5px solid var(--cerneala); background: var(--hartie); } .dom .bara i { display: block; height: 100%; background: var(--hema); }
+.dom .cat { padding: 6px 0 10px; }
+.dom .ct { display: flex; justify-content: space-between; font-size: 12px; color: var(--cerneala-2); margin-bottom: 5px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { font-size: 12px; padding: 1px 6px; border: 1.5px solid; background: #fff; }
+.ascuns { color: #a39cb0; background: transparent; }
+@media (max-width: 420px) { .dom summary { grid-template-columns: 1fr 60px 60px; } #incepe { font-size: 21px; } }
+</style>
+</head>
+<body>
+<canvas id="lume"></canvas>
+
+<div id="titlu">
+  <h1>CELULION</h1>
+</div>
+
+<div id="hud" hidden>
+  <div class="cutie panou" id="hZoom"><small>mărire</small><b>×10</b></div>
+  <div id="hRunde"><div class="patr"></div><small>1 din 7</small></div>
+  <div class="cutie panou" id="hScor"><small>scor</small><b>0</b></div>
+</div>
+
+<div id="start">
+  <div class="meniu">
+    <button id="incepe"><span>Proba zilei</span><span class="nr" id="incepeNr"></span></button>
+    <button id="liber" class="panou">Scufundare liberă</button>
+    <div class="randuri">
+      <span id="infoZi"></span>
+      <span class="linkuri"><button id="cumBtn">Cum se joacă</button><button id="atlasBtn">Atlas</button><button id="sunetBtn">Sunet</button></span>
+    </div>
+  </div>
+</div>
+
+<div id="intrebare" class="col panou" hidden>
+  <small id="iNr">Categoria 1 din 7</small>
+  <h2 id="iText"></h2>
+</div>
+
+<div id="numar" class="col panou" hidden>coborâm · ceasul pornește în <b id="numarN">3</b></div>
+
+<div id="bara" class="col" hidden>
+  <div id="mesaj" aria-live="polite"></div>
+  <div id="ceas"><svg viewBox="0 0 48 48"><circle class="fond" cx="24" cy="24" r="21"/><circle class="arc" cx="24" cy="24" r="21"/></svg><b id="ceasN">25</b></div>
+  <input id="rasp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="scrie un răspuns…" aria-label="Răspunsul tău">
+  <button id="trimite">Trimite</button>
+</div>
+
+<div id="card" class="col panou" hidden></div>
+<div id="anunt" hidden></div>
+
+<div id="final" hidden><div class="interior" id="finalIn"></div></div>
+
+<div id="cum" class="modal" hidden>
+  <div class="panou">
+    <h3>Cum se joacă</h3>
+    <ul>
+      <li>Primești <b>7 categorii</b>, de la cele largi („Numește un os”) la cele precise („Numește o parte a nefronului”). Ai <b>25 de secunde</b> pentru fiecare și dai un singur răspuns corect.</li>
+      <li>Cu cât răspunsul e mai rar, cu atât valorează mai mult și tardigradul coboară mai adânc: de la piele până la ADN.</li>
+      <li>Nu primești indicii și nu ai vieți. Un răspuns greșit te costă doar timp. Dacă scrii aproape bine, jocul pune forma corectă în căsuță: apasă <b>Enter</b> ca să confirmi sau modifică.</li>
+      <li>Tot ce găsești intră în <b>Atlas</b>, colecția ta.</li>
+    </ul>
+    <div class="trepteLeg" id="legenda"></div>
+    <p>Proba zilei e aceeași pentru toată lumea și se schimbă la miezul nopții.</p>
+    <button class="buton plin" data-inchide>Am înțeles</button>
+  </div>
+</div>
+
+<div id="atlasM" class="modal" hidden>
+  <div class="panou mare">
+    <h3>Atlasul corpului</h3>
+    <div id="atlasIn"></div>
+    <button class="buton plin" data-inchide>Închide</button>
+  </div>
+</div>
+
+<div id="nepM" class="modal" hidden>
+  <div class="panou">
+    <h3>Răspunsuri nerecunoscute</h3>
+    <p>Tot ce a scris cineva și jocul n-a recunoscut. Trimite lista ca să adăugăm ce e corect.</p>
+    <textarea id="nepT" readonly></textarea>
+    <div class="jos" style="margin-top:12px"><button class="buton plin" id="nepCopie">Copiază</button><button class="buton" id="nepGol">Golește</button><button class="buton" data-inchide>Închide</button></div>
+  </div>
+</div>
+
+<script src="motor/match.js?v=3"></script>
+<script src="date/categorii.js?v=3"></script>
+<script>
+(function () {
+'use strict';
+var M = window.BioMatch;
+var D = M.pregateste(window.BIO_DATE);
+var $ = function (id) { return document.getElementById(id); };
+
+/* ================= setări de joc ================= */
+var RUNDE = 7, SECUNDE = 25, K = 2.4;          // K = pixeli de lume per punct
+var LANSARE = new Date(2026, 11, 8);           // proba #1
+// treptele de raritate. cul = pe hârtie (UI, linii în zonele luminoase); lum = în zonele întunecate ale lumii
+var TREPTE = {
+  C: { nume: 'Banal', pct: 30, cul: '#b8323f', lum: '#ff8592', emoji: '🔴' },
+  X: { nume: 'Exotic', pct: 40, cul: '#4a6680', lum: '#a7c3dc', emoji: '🔵' },
+  R: { nume: 'Rar', pct: 60, cul: '#2a7d50', lum: '#74dd9e', emoji: '🟢' },
+  D: { nume: 'Foarte rar', pct: 85, cul: '#c05a17', lum: '#ffa866', emoji: '🟠' },
+  L: { nume: 'Una la un celulion', pct: 100, cul: '#a8780a', lum: '#ffd66b', emoji: '🟡' }
+};
+function culLume(t, y) { return y > 465 ? TREPTE[t].lum : TREPTE[t].cul; }
+var ORDINE_TR = ['L', 'D', 'R', 'X', 'C'];
+// zonele lumii (y în pixeli de lume); scorul final te lasă într-una dintre ele
+var ZONE = [
+  { y: 0, nume: 'Epiderm' },
+  { y: 170, nume: 'Derm' },
+  { y: 460, nume: 'Țesut' },
+  { y: 800, nume: 'Citoplasmă' },
+  { y: 1150, nume: 'Nucleu' },
+  { y: 1450, nume: 'ADN' }
+];
+var FUND = 1800;
+
+/* ================= salvare ================= */
+var CHEIE = 'tardigrad-v1';
+var S = { sunet: true, zile: {}, record: 0 };
+try { var s0 = JSON.parse(localStorage.getItem(CHEIE)); if (s0) for (var k0 in s0) S[k0] = s0[k0]; } catch (e) {}
+function salveaza() { try { localStorage.setItem(CHEIE, JSON.stringify(S)); } catch (e) {} }
+
+function cheieZi(d) { d = d || new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function nrProba() { var a = new Date(); a.setHours(0, 0, 0, 0); return Math.round((a - LANSARE) / 864e5) + 1; }
+function serie() {
+  var n = 0, d = new Date();
+  var areZi = function (dd) { var kz = cheieZi(dd); for (var x in S.zile) if (x.split('|')[0] === kz) return true; return false; };
+  if (!areZi(d)) d.setDate(d.getDate() - 1);
+  while (areZi(d)) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+/* ================= alegerea categoriilor ================= */
+function hashStr(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+var recente = [];
+// 3 categorii generale (multe răspunsuri) + 4 specifice, din domenii diferite; ordinea se amestecă
+var NR_GENERALE = 3;
+function amesteca(v, rnd) { for (var i = v.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = v[i]; v[i] = v[j]; v[j] = t; } return v; }
+function alege(rnd, evita) {
+  evita = evita || [];
+  var ok = function (c) { return c.raspunsuri.length >= 5 && evita.indexOf(c.id) < 0; };
+  var lit = rnd() < .6 ? amesteca(D.categorii.filter(function (c) { return c.domeniu === 'litere' && ok(c); }), rnd).slice(0, 1) : [];
+  var gen = lit.concat(amesteca(D.categorii.filter(function (c) { return c.domeniu === 'generale' && ok(c); }), rnd)).slice(0, NR_GENERALE);
+  var spec = amesteca(D.categorii.filter(function (c) { return c.domeniu !== 'generale' && c.domeniu !== 'litere' && ok(c); }), rnd);
+  var ales = [], dom = {};
+  spec.forEach(function (c) { if (ales.length < RUNDE - gen.length && !dom[c.domeniu]) { ales.push(c); dom[c.domeniu] = 1; } });
+  return amesteca(gen.concat(ales), rnd);
+}
+function alegeLiber() {
+  var r = alege(Math.random, recente);
+  if (r.length < RUNDE) r = alege(Math.random);
+  recente = recente.concat(r.map(function (c) { return c.id; })).slice(-60);
+  return r;
+}
+
+/* ================= sprite-uri (pixel art) ================= */
+var SPR = {
+  C: { p: { r: '#9e2533', R: '#d24c5b', c: '#f2a3ad' }, a: [
+    '...rrrrr...', '.rrRRRRRrr.', '.rRRrrrRRr.', 'rRRrcccrRRr', 'rRrcccccrRr', 'rRrcccccrRr',
+    'rRrcccccrRr', 'rRRrcccrRRr', '.rRRrrrRRr.', '.rrRRRRRrr.', '...rrrrr...'] },
+  R: { p: { g: '#2a7d50', G: '#a8e2bf' }, a: [
+    '.g.......g...', '..g.....g....', '...g...g.....', '....ggg......', 'gg.gGGGg..gg.', '..ggGGGgg....',
+    '...gGGGg.....', '....ggg......', '.....g.......', '.....g.......', '......g......', '.......g.g...', '........g.g..'] },
+  D: { p: { o: '#c05a17', i: '#f7cba3', c: '#8f3f0c' }, a: [
+    '...ooooooooo...', '.ooiiiiiiiiioo.', 'oiiciiciiciicio', 'oicicicicicicio', 'oiciiciiciiciio',
+    'oicicicicicicio', 'oiiciiciiciicio', '.ooiiiiiiiiioo.', '...ooooooooo...'] },
+  L: { p: { y: '#c9970f', b: '#3b3486', a: '#e9d8a6', c: '#c8466b' }, a: [
+    'y.......b', '.y.....b.', '..yaaab..', '...y.b...', '....y....', '...b.y...', '..bcccy..', '.b.....y.',
+    'b.......y', '.b.....y.', '..baaay..', '...b.y...', '....b....', '...y.b...', '..ycccb..'] },
+  X: { p: { v: '#4a6680', V: '#c9dbe8' }, a: [
+    '...vvv...', '..vVVVv..', '.vVVVVVv.', '.vVVVVVv.', '..vVVVv..', '...vvv...', '....v....', '....v....',
+    '....v....', '...vvv...', '..v.v.v..', '.v..v..v.', 'v...v...v'] },
+  T0: { p: { o: '#7d5c46', b: '#efd6b4', s: '#d9b48c', e: '#241812', k: '#4e3426' }, a: [
+    '....oooooooooo....', '..oobbbbbbbbbboo..', '.obbbbbsbbbsbbbbo.', 'obebbbbbbbbbbbbbbo', 'obbbbsbbbsbbbsbbbo',
+    '.obbbbbbbbbbbbbbo.', '..oo.oo..oo..oo...', '..bb.bb..bb..bb...', '..kk.kk..kk..kk...'] },
+  T1: { p: { o: '#7d5c46', b: '#efd6b4', s: '#d9b48c', e: '#241812', k: '#4e3426' }, a: [
+    '....oooooooooo....', '..oobbbbbbbbbboo..', '.obbbbbsbbbsbbbbo.', 'obebbbbbbbbbbbbbbo', 'obbbbsbbbsbbbsbbbo',
+    '.obbbbbbbbbbbbbbo.', '...oo.oo..oo..oo..', '...bb.bb..bb..bb..', '...kk.kk..kk..kk..'] }
+};
+function faSprite(def) {
+  var h = def.a.length, w = def.a[0].length, c = document.createElement('canvas');
+  c.width = w; c.height = h; var x = c.getContext('2d');
+  def.a.forEach(function (rand, y) { for (var i = 0; i < w; i++) { var ch = rand[i]; if (def.p[ch]) { x.fillStyle = def.p[ch]; x.fillRect(i, y, 1, 1); } } });
+  return c;
+}
+var SP = {}; for (var ks in SPR) SP[ks] = faSprite(SPR[ks]);
+function spriteCard(t, marime) {   // canvas pătrat, sprite-ul centrat, pentru carduri și legendă
+  var s = SP[t], n = Math.max(s.width, s.height) + 2, c = document.createElement('canvas');
+  c.width = n; c.height = n; var x = c.getContext('2d'); x.imageSmoothingEnabled = false;
+  x.drawImage(s, Math.floor((n - s.width) / 2), Math.floor((n - s.height) / 2));
+  if (marime) { c.style.width = c.style.height = marime + 'px'; }
+  return c;
+}
+
+/* ================= lumea (canvas) ================= */
+var cv = $('lume'), cx = cv.getContext('2d');
+var DPR = 1, SC = 2, W = 200, H = 300, lume = null;
+var SUS = -400, LH = FUND - SUS + 60;          // lumea pre-desenată: de la y=-400 la FUND+60
+
+function h2(x, y, s) {
+  var n = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 1442695041);
+  n = Math.imul(n ^ (n >>> 13), 1274126177); n ^= n >>> 16; return (n >>> 0) / 4294967296;
+}
+var STOP = [
+  [-400, [222, 208, 198]], [-2, [243, 236, 226]], [0, [205, 138, 128]], [10, [242, 196, 182]], [160, [228, 160, 168]],
+  [175, [214, 150, 170]], [300, [206, 128, 150]], [430, [150, 70, 110]], [470, [52, 14, 44]], [560, [30, 8, 34]],
+  [790, [16, 24, 40]], [820, [8, 32, 42]], [1140, [12, 22, 44]], [1170, [26, 12, 50]], [1440, [14, 8, 30]], [1470, [5, 5, 12]], [FUND + 60, [2, 2, 5]]
+];
+function culoareLa(y) {
+  for (var i = 1; i < STOP.length; i++) if (y <= STOP[i][0]) {
+    var a = STOP[i - 1], b = STOP[i], f = (y - a[0]) / (b[0] - a[0]);
+    return [a[1][0] + (b[1][0] - a[1][0]) * f, a[1][1] + (b[1][1] - a[1][1]) * f, a[1][2] + (b[1][2] - a[1][2]) * f];
+  }
+  return STOP[STOP.length - 1][1];
+}
+// capilarele din derm: y-ul de sus și grosimea
+var CAPILARE = [{ y: 226, g: 9, v: 9 }, { y: 318, g: 8, v: -7 }, { y: 404, g: 10, v: 6 }];
+
+function construiesteLumea() {
+  var c = document.createElement('canvas'); c.width = W; c.height = LH;
+  var g = c.getContext('2d'), img = g.createImageData(W, LH), d = img.data;
+  // centrele celulelor din țesut (Voronoi), pe o grilă de 26 px
+  var CEL = 26, celC = {};
+  function centru(ix, iy) {
+    var k = ix + ',' + iy; if (celC[k]) return celC[k];
+    return (celC[k] = [ix * CEL + 4 + h2(ix, iy, 7) * (CEL - 8), 470 + iy * CEL + 4 + h2(ix, iy, 8) * (CEL - 8), 4 + h2(ix, iy, 9) * 3.2]);
+  }
+  // epiderm: tot Voronoi, dar în coordonate „turtite” (v), ca celulele să fie plate sus și rotunde jos
+  var EX = 15, EV = 14, epC = {};
+  function vEp(y) { return 3.2 * y - 1.1 * y * y / 168; }
+  function centruEp(ix, iv) {
+    var k = ix + ',' + iv; if (epC[k]) return epC[k];
+    return (epC[k] = [ix * EX + 3 + h2(ix, iv, 17) * (EX - 6), iv * EV + 3 + h2(ix, iv, 18) * (EV - 6), h2(ix, iv, 19)]);
+  }
+
+  for (var y = 0; y < LH; y++) {
+    var wy = y + SUS, baza = culoareLa(wy), ve = (wy >= 12 && wy < 168) ? vEp(wy) : -1;
+    for (var x = 0; x < W; x++) {
+      var r = baza[0], gg = baza[1], b = baza[2], z = (h2(x, wy, 1) - .5) * 7;
+      r += z; gg += z; b += z;
+      if (wy < 0) {
+        // aer de laborator: raze de lumină oblice
+        if (((x + wy * .6) % 70 + 70) % 70 < 14 && wy > -260) { r += 6; gg += 6; b += 6; }
+      } else if (wy < 12) {
+        // stratul cornos: lamele subțiri
+        if ((wy + Math.floor(h2(Math.floor(x / 9), wy, 2) * 3)) % 3 === 0) { r -= 14; gg -= 22; b -= 16; }
+      } else if (ve >= 0) {
+        var eix = Math.floor(x / EX), eiv = Math.floor(ve / EV), e1 = 1e9, e2 = 1e9, ec = null;
+        for (var a2 = -1; a2 <= 1; a2++) for (var b2 = -1; b2 <= 1; b2++) {
+          var c2 = centruEp(eix + a2, eiv + b2), dd2 = Math.hypot(x - c2[0], ve - c2[1]);
+          if (dd2 < e1) { e2 = e1; e1 = dd2; ec = c2; } else if (dd2 < e2) e2 = dd2;
+        }
+        var nuance = (ec[2] - .5) * 16; r += nuance; gg += nuance * .6; b += nuance * .4;
+        if (e2 - e1 < 1.6) { r -= 34; gg -= 50; b -= 26; }                                 // membranele (eozină)
+        else if (wy > 30 && e1 < 2.2 + wy / 70) {                                          // nuclei (hematoxilină)
+          r = 104 + nuance; gg = 58; b = 146 + nuance; if (h2(x, wy, 15) > .75) { r += 20; b += 20; }
+        }
+        if (wy > 148 && ec[2] > .9 && e1 < 4) { r = 70; gg = 42; b = 34; }                // melanocite
+      } else if (wy >= 168 && wy < 172) {
+        r -= 40; gg -= 50; b -= 30;                                                     // membrana bazală
+      } else if (wy < 455) {
+        // derm: fibre de colagen ondulate + fibroblaste
+        var f = Math.sin((x + 9 * Math.sin(wy * .05 + Math.floor(wy / 9))) * .11 + Math.floor(wy / 6) * 1.7);
+        if (f > .9) { r += 14; gg -= 6; b += 4; } else if (f < -.95) { r -= 18; gg -= 26; b -= 14; }
+        var fx = Math.floor(x / 16), fy = Math.floor(wy / 7);
+        if (h2(fx, fy, 5) > .9) { var px_ = x - fx * 16 - 8, py_ = wy - fy * 7 - 3; if (px_ * px_ / 16 + py_ * py_ < 1.4) { r = 120; gg = 70; b = 156; } }
+        for (var q = 0; q < CAPILARE.length; q++) {
+          var C = CAPILARE[q], cy = C.y + Math.sin(x * .03 + q) * 3;
+          if (wy >= cy && wy < cy + C.g) {
+            var mar = wy - cy < 1.2 || wy - cy > C.g - 1.2;
+            if (mar) { r = 150; gg = 40; b = 70; } else { r = 244; gg = 186; b = 192; }
+          }
+        }
+      } else if (wy >= 470 && wy < 790) {
+        // țesut în fluorescență: membrane magenta, nuclei albaștri (DAPI)
+        var ix = Math.floor(x / CEL), iy = Math.floor((wy - 470) / CEL), d1 = 1e9, d2 = 1e9, cel = null;
+        for (var a1 = -1; a1 <= 1; a1++) for (var b1 = -1; b1 <= 1; b1++) {
+          var cc = centru(ix + a1, iy + b1), dd = Math.hypot(x - cc[0], wy - cc[1]);
+          if (dd < d1) { d2 = d1; d1 = dd; cel = cc; } else if (dd < d2) d2 = dd;
+        }
+        var fade = Math.min(1, (wy - 470) / 30, (790 - wy) / 30);
+        if (d2 - d1 < 1.7) { r += 170 * fade; gg += 30 * fade; b += 110 * fade; }
+        else if (d1 < cel[2]) { var spk = h2(x, wy, 6) > .7 ? 40 : 0; r += (30 + spk * .3) * fade; gg += (70 + spk) * fade; b += (190 + spk) * fade; }
+        else if (h2(x, wy, 11) > .985) { gg += 60 * fade; b += 20 * fade; }
+      } else if (wy >= 1150 && wy < 1450) {
+        // nucleu: cromatină
+        var ch = Math.sin(x * .21 + Math.sin(wy * .13) * 2) + Math.sin(wy * .17 + Math.sin(x * .09) * 2.4) + (h2(x >> 1, wy >> 1, 12) - .5) * .8;
+        var fadeN = Math.min(1, (wy - 1170) / 20, (1450 - wy) / 40);
+        if (wy > 1170 && ch > 1.15) { r += 70 * fadeN; gg += 30 * fadeN; b += 120 * fadeN; }
+        var nx = x - W * .72, ny = wy - 1330;
+        if (nx * nx + ny * ny < 520) { r += 60; gg += 10; b += 70; if (h2(x, wy, 13) > .6) { r += 30; b += 30; } }
+      } else if (wy >= 1450) {
+        if (h2(x, wy, 14) > .997) { r += 40; gg += 40; b += 60; }
+      }
+      var o = (y * W + x) * 4;
+      d[o] = r; d[o + 1] = gg; d[o + 2] = b; d[o + 3] = 255;
+    }
+  }
+  g.putImageData(img, 0, 0);
+  var Y = function (wy) { return wy - SUS; };
+
+  // suprafața pielii + lamela
+  g.fillStyle = 'rgba(160,215,230,.35)'; g.fillRect(0, Y(-16), W, 7);
+  g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(0, Y(-16), W, 1);
+  // fir de păr + folicul
+  var fx0 = Math.max(18, Math.floor(W * .12));
+  g.fillStyle = 'rgba(150,90,150,.4)'; g.fillRect(fx0 - 4, Y(4), 9, 352);
+  for (var py0 = -70; py0 < 352; py0++) {
+    var pxp = fx0 + Math.round(py0 < 0 ? Math.pow(-py0 / 70, 2) * 9 : 0);           // firul se apleacă deasupra pielii
+    g.fillStyle = '#5a3a28'; g.fillRect(pxp, Y(py0), 2, 1);
+    g.fillStyle = '#8a5a3e'; g.fillRect(pxp, Y(py0), 1, 1);
+  }
+  g.fillStyle = '#8a4aa0'; g.beginPath(); g.arc(fx0 + .5, Y(362), 9, 0, 7); g.fill();
+  g.fillStyle = '#b874c8'; g.beginPath(); g.arc(fx0 + .5, Y(360), 4, 0, 7); g.fill();
+  // glandă sudoripară (ghem) + canal
+  var gx = Math.floor(W * .84);
+  g.strokeStyle = '#7a3c8c'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(gx, Y(0)); for (var t = 0; t < 380; t += 4) g.lineTo(gx + Math.sin(t * .15) * 2, Y(t)); g.stroke();
+  for (var ll = 0; ll < 7; ll++) { g.beginPath(); g.ellipse(gx + Math.sin(ll * 1.7) * 7, Y(388 + ll * 4), 7, 4, ll, 0, 7); g.stroke(); }
+
+  // citoplasmă: reticul endoplasmatic, mitocondrii, ribozomi, Golgi
+  g.lineWidth = 1;
+  for (var e = 0; e < 9; e++) {
+    var ey = 840 + e * 34 + h2(e, 0, 20) * 10;
+    g.strokeStyle = 'rgba(80,200,170,.28)'; g.beginPath();
+    for (var ex = 0; ex <= W; ex += 2) { var vy = ey + Math.sin(ex * .07 + e) * 5 + Math.sin(ex * .023 + e * 2) * 6; ex ? g.lineTo(ex, Y(vy)) : g.moveTo(ex, Y(vy)); }
+    g.stroke();
+  }
+  // mitocondrii: ovale, cu membrana internă pliată în criste
+  for (var m = 0; m < Math.round(W / 24); m++) {
+    var mx = Math.round(h2(m, 1, 21) * W), my = Math.round(Y(850 + h2(m, 2, 21) * 280)), ung = (h2(m, 3, 21) - .5) * 1.4;
+    var ml = 11 + Math.round(h2(m, 4, 21) * 5), mg = 5;
+    g.save(); g.translate(mx, my); g.rotate(ung);
+    g.fillStyle = '#b8401a'; g.beginPath(); g.ellipse(0, 0, ml, mg, 0, 0, 7); g.fill();
+    g.fillStyle = '#ff9a55'; g.beginPath(); g.ellipse(0, 0, ml - 1.5, mg - 1.5, 0, 0, 7); g.fill();
+    g.strokeStyle = '#c4501a'; g.lineWidth = 1;
+    for (var cr = -ml + 4; cr < ml - 3; cr += 3) {
+      var sus = ((cr + ml) / 3) % 2 < 1, hh = Math.sqrt(Math.max(0, 1 - cr * cr / (ml * ml))) * (mg - 1.5);
+      g.beginPath(); g.moveTo(cr, sus ? -hh : hh); g.lineTo(cr, sus ? hh * .25 : -hh * .25); g.stroke();
+    }
+    g.restore();
+  }
+  for (var rb = 0; rb < W * 2.4; rb++) {
+    g.fillStyle = h2(rb, 4, 22) > .5 ? 'rgba(170,255,220,.7)' : 'rgba(120,220,255,.6)';
+    g.fillRect(Math.floor(h2(rb, 5, 22) * W), Y(830 + h2(rb, 6, 22) * 310), 1, 1);
+  }
+  var gox = W * .3, goy = 1060;
+  for (var gs = 0; gs < 5; gs++) { g.strokeStyle = 'rgba(255,220,90,' + (.55 - gs * .07) + ')'; g.lineWidth = 2; g.beginPath(); g.arc(gox, Y(goy + gs * 5), 22 - gs * 2, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); }
+
+  // anvelopa nucleară cu pori
+  for (var ax = 0; ax < W; ax++) {
+    var ay = 1156 + Math.sin(ax * .018) * 6;
+    if (ax % 26 < 3) { g.fillStyle = '#ffd36b'; g.fillRect(ax, Y(ay) + 1, 1, 2); continue; }
+    g.fillStyle = '#b48cff'; g.fillRect(ax, Y(ay), 1, 1); g.fillRect(ax, Y(ay) + 4, 1, 1);
+  }
+  // „mărgele pe sfoară”: cromatina se desface înainte de ADN
+  g.strokeStyle = 'rgba(190,160,255,.5)'; g.lineWidth = 1; g.beginPath();
+  for (var bx = 0; bx <= W; bx += 2) { var by = 1490 + Math.sin(bx * .05) * 14; bx ? g.lineTo(bx, Y(by)) : g.moveTo(bx, Y(by)); }
+  g.stroke();
+  for (var bb = 8; bb < W; bb += 22) { g.fillStyle = '#8a6ad8'; g.beginPath(); g.arc(bb, Y(1490 + Math.sin(bb * .05) * 14), 4, 0, 7); g.fill(); g.fillStyle = '#c9b4ff'; g.fillRect(bb - 1, Y(1490 + Math.sin(bb * .05) * 14) - 2, 2, 1); }
+  return c;
+}
+
+
+/* ---------- starea animației ---------- */
+var A = {
+  cam: -170, scafY: -26, scafTinta: -26, t: 0,
+  linii: 0,            // opacitatea liniilor de treaptă (0..1)
+  liniiY: 0,           // de unde se măsoară liniile
+  capsula: null,       // { text, cul, y0, y1, t0, dur }
+  stropi: [], part: [], flash: {}, shake: 0, zona: -1
+};
+function vibreaza(tipar) { try { if (tipar && navigator.vibrate) navigator.vibrate(tipar); } catch (e) {} }
+function explozie(y, cul, n, forta) {
+  for (var i = 0; i < n; i++) {
+    var u = Math.random() * Math.PI * 2, v = (.4 + Math.random()) * forta;
+    A.part.push({ x: W / 2 + (Math.random() - .5) * 20, y: y, vx: Math.cos(u) * v, vy: Math.sin(u) * v - forta * .4, t: 0, v: .7 + Math.random() * .9,
+      cul: Math.random() < .25 ? '#ffffff' : cul, m: Math.random() < .3 ? 2 : 1 });
+  }
+}
+
+function redim() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var lat = innerWidth, inalt = innerHeight;
+  SC = Math.max(2, Math.floor(inalt / 300));
+  W = Math.ceil(lat / SC); H = Math.ceil(inalt / SC);
+  cv.width = Math.round(lat * DPR); cv.height = Math.round(inalt * DPR);
+  lume = construiesteLumea();
+}
+var tRedim = 0;
+addEventListener('resize', function () { clearTimeout(tRedim); tRedim = setTimeout(redim, 150); });
+
+function zoomLa(y) { return y <= 0 ? 10 : Math.pow(10, 1 + 5 * Math.min(y, 1680) / 1680); }
+function fmtZoom(z) {
+  var p = Math.pow(10, Math.floor(Math.log10(z)) - 1), v = Math.round(z / p) * p;
+  return '×' + v.toLocaleString('ro-RO', { maximumFractionDigits: 0 });
+}
+
+function deseneaza(ts) {
+  var dt = Math.min(.05, (ts - (A.ultim || ts)) / 1000); A.ultim = ts; A.t += dt;
+  // scafandrul urmărește ținta; camera urmărește scafandrul sau capsula
+  A.scafY += (A.scafTinta - A.scafY) * Math.min(1, dt * 3.2);
+  var unghi = 0;
+  if (A.salt) {                 // săritura de la start
+    var ps = (ts - A.salt.t0) / A.salt.dur;
+    if (ps < .5) { A.scafY = -26 - 26 * Math.sin(Math.PI * ps / .5 * .5) * (1 - Math.pow(ps / .5, 3) * .15); unghi = -.25 * Math.sin(Math.PI * ps / .5 * .5); }
+    else if (ps < 1) { var pd = (ps - .5) / .5; A.scafY = -48 + 70 * pd * pd; unghi = -.25 + (-1.35) * Math.min(1, pd * 1.6); }
+    else { A.scafY = 22; A.salt = null; }
+    if (A.salt && ps > .55 && ps < .95) A.shake = 0;
+  }
+  var cap = A.capsula, capY = null;
+  if (cap) {
+    var f = Math.min(1, (ts - cap.t0) / cap.dur), e = f < .5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2;
+    capY = cap.y0 + (cap.y1 - cap.y0) * e;
+    // de fiecare linie de treaptă trecută: o notă tot mai sus + linia se aprinde
+    if (cap.linii) cap.linii.forEach(function (Li, i) { if (!Li.trecut && capY >= Li.y - .5) { Li.trecut = true; A.flash[Li.t] = 1; sunet.linie(i); } });
+    if (f >= 1 && !cap.gata) { cap.gata = true; cap.cand && cap.cand(); }
+  }
+  var urm = capY !== null ? capY : A.scafY;
+  var camT = urm - H * .42;
+  A.cam += (camT - A.cam) * Math.min(1, dt * (capY !== null ? 6 : 3));
+  // tremurat la răspunsurile rare
+  var sh = A.shake > .2 ? A.shake : 0; A.shake *= Math.pow(.015, dt);
+  var ox = sh ? Math.round((Math.random() - .5) * 2 * sh) : 0, oy = sh ? Math.round((Math.random() - .5) * 2 * sh) : 0;
+  var cam = Math.round(A.cam) + oy;
+
+  cx.setTransform(1, 0, 0, 1, 0, 0);
+  cx.imageSmoothingEnabled = false;
+  if (sh) { cx.fillStyle = '#000'; cx.fillRect(0, 0, cv.width, cv.height); }
+  var src = Math.max(0, Math.min(LH - H, cam - SUS));
+  cx.drawImage(lume, 0, src, W, H, ox * SC * DPR, (src - (cam - SUS)) * SC * DPR, W * SC * DPR, H * SC * DPR);
+
+  // stratul animat, în pixeli logici
+  cx.setTransform(SC * DPR, 0, 0, SC * DPR, ox * SC * DPR, 0);
+  var vy = function (wy) { return Math.round(wy - cam); };
+  // hematii prin capilare
+  CAPILARE.forEach(function (C, q) {
+    if (vy(C.y) < -20 || vy(C.y) > H + 20) return;
+    for (var i = 0; i < Math.ceil(W / 26) + 1; i++) {
+      var x = ((i * 26 + h2(i, q, 30) * 12 + A.t * C.v * 4) % (W + 26) + W + 26) % (W + 26) - 13;
+      var cy = C.y + Math.sin(x * .03 + q) * 3 + C.g / 2;
+      cx.fillStyle = '#b81f3c'; cx.fillRect(Math.round(x) - 2, vy(cy) - 1, 5, 3);
+      cx.fillStyle = '#e8536b'; cx.fillRect(Math.round(x) - 1, vy(cy) - 1, 3, 1);
+    }
+  });
+  // praf în aer
+  for (var p = 0; p < 18; p++) {
+    var py = -30 - h2(p, 0, 31) * 200 + Math.sin(A.t * .6 + p) * 4, px = (h2(p, 1, 31) * W + A.t * 3 * (p % 3 + 1)) % W;
+    if (vy(py) > -2 && vy(py) < H) { cx.fillStyle = 'rgba(255,255,255,.7)'; cx.fillRect(Math.round(px), vy(py), 1, 1); }
+  }
+  // vezicule care plutesc în citoplasmă
+  for (var vv = 0; vv < 10; vv++) {
+    var wy2 = 860 + h2(vv, 2, 32) * 270 + Math.sin(A.t * .5 + vv) * 6, wx = (h2(vv, 3, 32) * W + A.t * 4 * ((vv % 2) ? 1 : -1) + W * 4) % W;
+    if (vy(wy2) > -6 && vy(wy2) < H + 6) { cx.strokeStyle = 'rgba(140,255,210,.55)'; cx.lineWidth = 1; cx.beginPath(); cx.arc(Math.round(wx) + .5, vy(wy2) + .5, 3, 0, 7); cx.stroke(); }
+  }
+  // dublul helix
+  var hx = Math.round(W / 2);
+  for (var wy3 = 1540; wy3 < FUND; wy3++) {
+    var yv = vy(wy3); if (yv < -2 || yv > H + 2) continue;
+    var ph = wy3 * .085 + A.t * 1.3, x1 = hx + Math.sin(ph) * 15, x2 = hx + Math.sin(ph + Math.PI) * 15, fata = Math.cos(ph) > 0;
+    if (wy3 % 6 === 0) {
+      var per = Math.floor(wy3 / 6) % 4, cA = ['#6bffb0', '#ff6b9a', '#7aa0ff', '#ffd36b'][per], cB = ['#ff6b9a', '#6bffb0', '#ffd36b', '#7aa0ff'][per];
+      var mij = (x1 + x2) / 2, lo = Math.min(x1, x2), hi = Math.max(x1, x2);
+      cx.fillStyle = cA; cx.fillRect(Math.round(lo), yv, Math.max(1, Math.round(mij - lo)), 1);
+      cx.fillStyle = cB; cx.fillRect(Math.round(mij), yv, Math.max(1, Math.round(hi - mij)), 1);
+    }
+    cx.fillStyle = fata ? '#ffe39a' : '#8a6a2a'; cx.fillRect(Math.round(x1) - 1, yv, 2, 1);
+    cx.fillStyle = fata ? '#5a4a8a' : '#aab8ff'; cx.fillRect(Math.round(x2) - 1, yv, 2, 1);
+  }
+
+  // liniile de treaptă (în timpul căderii)
+  if (A.linii > 0.01) {
+    cx.globalAlpha = A.linii;
+    ['C', 'X', 'R', 'D', 'L'].forEach(function (t) {
+      var ly = vy(A.liniiY + TREPTE[t].pct * K);
+      if (ly < -2 || ly > H + 2) return;
+      var fl = A.flash[t] || 0;
+      cx.fillStyle = culLume(t, A.liniiY + TREPTE[t].pct * K);
+      for (var lx = 8; lx < W - 8; lx += 4) cx.fillRect(lx, ly - (fl > .3 ? 1 : 0), fl > .3 ? 3 : 2, fl > .3 ? 3 : 1);
+      if (fl > .02) { cx.globalAlpha = A.linii * fl * .35; cx.fillRect(0, ly - 3, W, 7); cx.globalAlpha = A.linii; }
+    });
+    for (var tf in A.flash) A.flash[tf] *= Math.pow(.05, dt);
+    cx.globalAlpha = 1;
+  }
+
+  // scafandrul: lumină de microscop în zonele întunecate + tardigradul
+  var sy = vy(A.scafY), sx = Math.round(W / 2 - 18);
+  var intuneric = Math.max(0, Math.min(1, (A.scafY - 420) / 120));
+  if (intuneric > 0) {
+    cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var gr = cx.createRadialGradient((sx + 9) * SC, (sy + 4) * SC, 2, (sx + 9) * SC, (sy + 4) * SC, 60 * SC);
+    gr.addColorStop(0, 'rgba(200,255,230,' + (.22 * intuneric) + ')'); gr.addColorStop(1, 'rgba(200,255,230,0)');
+    cx.globalCompositeOperation = 'lighter'; cx.fillStyle = gr; cx.fillRect(0, 0, cv.width, cv.height); cx.globalCompositeOperation = 'source-over';
+    cx.setTransform(SC * DPR, 0, 0, SC * DPR, 0, 0);
+  }
+  var cadru = Math.floor(A.t * 4) % 2, bob = Math.round(Math.sin(A.t * 2.4) * 1.2);
+  if (unghi) { cx.save(); cx.translate(sx + 18, sy - 3); cx.rotate(unghi); cx.drawImage(SP.T0, -18, -9, 36, 18); cx.restore(); }
+  else cx.drawImage(cadru ? SP.T1 : SP.T0, sx, sy + bob - 12, 36, 18);     // tardigradul, la dublă mărime
+  // particule (explozia de la aterizare)
+  A.part = A.part.filter(function (q) { q.t += dt; return q.t < q.v; });
+  A.part.forEach(function (q) {
+    q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 26 * dt; q.vx *= Math.pow(.4, dt);
+    cx.globalAlpha = 1 - q.t / q.v; cx.fillStyle = q.cul;
+    cx.fillRect(Math.round(q.x), vy(q.y), q.m, q.m);
+  });
+  cx.globalAlpha = 1;
+  // stropi la intrarea în piele
+  A.stropi = A.stropi.filter(function (s) { s.t += dt; return s.t < 1; });
+  A.stropi.forEach(function (s) {
+    cx.fillStyle = 'rgba(255,230,220,' + (1 - s.t) + ')';
+    cx.fillRect(Math.round(s.x + s.vx * s.t * 20), vy(s.y + s.vy * s.t * 20 + 30 * s.t * s.t), 1, 1);
+  });
+
+  // text clar (rezoluție completă): adnotări, etichetele liniilor, capsula
+  cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  cx.textBaseline = 'middle';
+  cx.font = '11px "IBM Plex Mono", monospace';
+  if (A.linii > 0.01) {
+    cx.globalAlpha = A.linii; cx.textAlign = 'left'; cx.font = '600 11px "IBM Plex Mono", monospace';
+    ['C', 'X', 'R', 'D', 'L'].forEach(function (t) {
+      var ty = vy(A.liniiY + TREPTE[t].pct * K) * SC; if (ty < -10 || ty > innerHeight + 10) return;
+      var et = TREPTE[t].nume + ' ' + TREPTE[t].pct, lw = cx.measureText(et).width + 24, lx = innerWidth - 14 - lw, aprins = (A.flash[t] || 0) > .3;
+      cx.fillStyle = aprins ? TREPTE[t].cul : '#f3eee4'; cx.fillRect(lx, ty - 21, lw, 18);
+      cx.strokeStyle = '#1e1a2e'; cx.lineWidth = 1.5; cx.strokeRect(lx + .75, ty - 20.25, lw - 1.5, 16.5);
+      cx.fillStyle = aprins ? '#f3eee4' : TREPTE[t].cul; cx.fillRect(lx + 6, ty - 15, 7, 7);
+      cx.fillStyle = aprins ? '#f3eee4' : '#1e1a2e'; cx.fillText(et, lx + 17, ty - 11.5);
+    });
+    cx.globalAlpha = 1;
+  }
+  if (cap && capY !== null) {     // răspunsul cade ca o etichetă de lamă
+    var ty2 = vy(capY) * SC, txt = cap.text;
+    cx.font = '600 17px "Pixelify Sans", monospace'; cx.textAlign = 'center';
+    var lw2 = cx.measureText(txt).width + 40, lx2 = innerWidth / 2;
+    cx.fillStyle = 'rgba(30,26,46,.45)'; cx.fillRect(lx2 - lw2 / 2 + 3, ty2 - 15, lw2, 32);
+    cx.fillStyle = '#f3eee4'; cx.fillRect(lx2 - lw2 / 2, ty2 - 18, lw2, 32);
+    cx.fillStyle = TREPTE[cap.t].cul; cx.fillRect(lx2 - lw2 / 2, ty2 - 18, 10, 32);
+    cx.strokeStyle = '#1e1a2e'; cx.lineWidth = 2; cx.strokeRect(lx2 - lw2 / 2 + 1, ty2 - 17, lw2 - 2, 30);
+    cx.fillStyle = '#1e1a2e'; cx.fillText(txt, lx2 + 5, ty2 - 1);
+  }
+
+  if (A.scafY > -2 && !A.intrat) {     // a intrat în piele: stropi
+    A.intrat = true;
+    var nst = A.salt ? 30 : 14;
+    for (var si = 0; si < nst; si++) A.stropi.push({ x: W / 2 + (Math.random() - .5) * 10, y: 0, vx: (Math.random() - .5) * (A.salt ? 4 : 2), vy: -1 - Math.random() * (A.salt ? 2.2 : 1), t: 0 });
+    sunet.stropi();
+  }
+  if (G.faza !== 'start' && G.faza !== 'final') $('hZoom').lastChild.textContent = fmtZoom(zoomLa(Math.max(0, A.scafY)));
+  // ai intrat într-o zonă nouă: anunț + sunet
+  var zi_ = -1; ZONE.forEach(function (z, i) { if (A.scafY >= z.y + 2) zi_ = i; });
+  if (zi_ > A.zona && G.faza !== 'start' && G.faza !== 'final') anuntZona(zi_);
+  A.zona = Math.max(A.zona, zi_);
+  sunet.adancime(A.scafY);
+  requestAnimationFrame(deseneaza);
+}
+
+/* ================= sunet (sintetizat, fără fișiere) =================
+ * Corpul se aude: o inimă bate tot timpul (mai repede și mai tare când se scurge timpul),
+ * iar ambianța se schimbă cu adâncimea: aer → sânge prin capilare → bule în celule →
+ * dronă în citoplasmă → cor grav în nucleu → sclipiri la ADN.
+ */
+var sunet = (function () {
+  var ac = null, out = null, rev = null, L = {}, nextBeat = 0, bpm = 60, vInima = .22, adanc = -30, urg = 0, ultimaBula = 0;
+  var TIER_NOTE = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];   // pentatonică, urcă pe măsură ce treci de linii
+
+  function init() {
+    if (ac) return ac;
+    try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; }
+    out = ac.createGain(); out.gain.value = S.sunet ? .9 : 0;
+    var comp = ac.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4;
+    out.connect(comp); comp.connect(ac.destination);
+    // reverb din zgomot care se stinge: dă „spațiu” fără fișiere audio
+    rev = ac.createConvolver();
+    var len = Math.floor(ac.sampleRate * 2.4), ib = ac.createBuffer(2, len, ac.sampleRate);
+    for (var ch = 0; ch < 2; ch++) { var d = ib.getChannelData(ch); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+    rev.buffer = ib; var rg = ac.createGain(); rg.gain.value = .32; rev.connect(rg); rg.connect(out);
+    construiesteAmbient();
+    nextBeat = ac.currentTime + .1;
+    setInterval(planifica, 40);
+    return ac;
+  }
+  function ctx() { var a = init(); if (a && a.state === 'suspended') a.resume(); return a; }
+  function canal(wet) {
+    var g = ac.createGain(); g.connect(out);
+    if (wet) { var s = ac.createGain(); s.gain.value = wet; g.connect(s); s.connect(rev); }
+    return g;
+  }
+  function ton(f, dur, o) {
+    o = o || {}; var a = ctx(); if (!a) return;
+    var t0 = a.currentTime + (o.cand || 0), os = a.createOscillator(), g = canal(o.wet == null ? .35 : o.wet);
+    os.type = o.tip || 'triangle'; os.frequency.setValueAtTime(f, t0);
+    if (o.glis) os.frequency.exponentialRampToValueAtTime(o.glis, t0 + dur);
+    if (o.det) os.detune.value = o.det;
+    var v = o.vol || .08;
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + (o.atac || .005));
+    if (o.tine) g.gain.setValueAtTime(v, t0 + o.tine);
+    g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+    os.connect(g); os.start(t0); os.stop(t0 + dur + .05);
+  }
+  var bufZg = null;
+  function zg() {
+    if (bufZg) return bufZg;
+    var n = ac.sampleRate * 2; bufZg = ac.createBuffer(1, n, ac.sampleRate); var d = bufZg.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    return bufZg;
+  }
+  function zgomot(dur, o) {
+    o = o || {}; var a = ctx(); if (!a) return;
+    var t0 = a.currentTime + (o.cand || 0), s = a.createBufferSource(), fl = a.createBiquadFilter(), g = canal(o.wet || .2);
+    s.buffer = zg(); fl.type = o.filtru || 'lowpass'; fl.frequency.setValueAtTime(o.f || 900, t0); fl.Q.value = o.q || .8;
+    if (o.f2) fl.frequency.exponentialRampToValueAtTime(o.f2, t0 + dur);
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(o.vol || .1, t0 + (o.atac || .01)); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+    s.connect(fl); fl.connect(g); s.start(t0, Math.random()); s.stop(t0 + dur + .05);
+  }
+
+  /* ---------- ambianța pe straturi ---------- */
+  function strat(nume, sursa, vol) { var g = ac.createGain(); g.gain.value = 0; sursa.connect(g); g.connect(out); L[nume] = { g: g, vol: vol }; return g; }
+  function construiesteAmbient() {
+    // aer: zgomot moale
+    var s1 = ac.createBufferSource(); s1.buffer = zg(); s1.loop = true;
+    var f1 = ac.createBiquadFilter(); f1.type = 'lowpass'; f1.frequency.value = 600; s1.connect(f1); strat('aer', f1, .05); s1.start();
+    // sânge: zgomot grav, „pompat” de fiecare bătaie
+    var s2 = ac.createBufferSource(); s2.buffer = zg(); s2.loop = true;
+    var f2 = ac.createBiquadFilter(); f2.type = 'bandpass'; f2.frequency.value = 160; f2.Q.value = .9;
+    var pomp = ac.createGain(); pomp.gain.value = .35; s2.connect(f2); f2.connect(pomp); strat('sange', pomp, .5); s2.start(); L.pomp = pomp;
+    // pad: trei dinți de fierăstrău dezacordați, filtrați — se schimbă acordul pe zone
+    var f3 = ac.createBiquadFilter(); f3.type = 'lowpass'; f3.frequency.value = 520; f3.Q.value = 2;
+    L.padOsc = [0, 1, 2].map(function (i) { var o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = [220, 261.6, 329.6][i]; o.detune.value = (i - 1) * 9; o.connect(f3); o.start(); return o; });
+    var lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = .08; lg.gain.value = 180; lfo.connect(lg); lg.connect(f3.frequency); lfo.start();
+    strat('pad', f3, .045);
+    // sub: dronă joasă pentru adâncuri
+    var o4 = ac.createOscillator(); o4.type = 'sine'; o4.frequency.value = 49; strat('sub', o4, .16); o4.start();
+  }
+  function neted(a, b, x) { var t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+  var ACORDURI = [[220, 261.6, 329.6], [196, 246.9, 293.7], [174.6, 220, 261.6], [164.8, 246.9, 329.6]];
+  var acordCur = -1;
+  function mixeaza() {
+    var y = adanc, t = ac.currentTime;
+    var w = {
+      aer: 1 - neted(-10, 60, y),
+      sange: neted(-20, 20, y) * (1 - neted(420, 520, y)),
+      pad: neted(380, 540, y),
+      sub: neted(700, 1250, y)
+    };
+    for (var k in w) L[k].g.gain.setTargetAtTime(w[k] * L[k].vol, t, .6);
+    var ac_ = y < 800 ? 0 : y < 1150 ? 1 : y < 1450 ? 2 : 3;
+    if (ac_ !== acordCur) { acordCur = ac_; L.padOsc.forEach(function (o, i) { o.frequency.setTargetAtTime(ACORDURI[ac_][i], t, 1.2); }); }
+  }
+
+  /* ---------- planificatorul: inimă, bule, sclipiri ---------- */
+  var laBataie = null;
+  function bataie(t0, v) {
+    // „lub” și „dub”: două bufnituri joase cu frecvența în cădere
+    [[0, 72, 44, .13, 1], [.17, 64, 40, .1, .7]].forEach(function (b) {
+      var o = ac.createOscillator(), g = canal(.05); o.type = 'sine';
+      o.frequency.setValueAtTime(b[1], t0 + b[0]); o.frequency.exponentialRampToValueAtTime(b[2], t0 + b[0] + b[3]);
+      g.gain.setValueAtTime(0, t0 + b[0]); g.gain.linearRampToValueAtTime(v * b[4], t0 + b[0] + .008); g.gain.exponentialRampToValueAtTime(.0001, t0 + b[0] + b[3] + .08);
+      o.connect(g); o.start(t0 + b[0]); o.stop(t0 + b[0] + b[3] + .12);
+    });
+    L.pomp.gain.setValueAtTime(.35, t0); L.pomp.gain.linearRampToValueAtTime(1, t0 + .05); L.pomp.gain.setTargetAtTime(.35, t0 + .08, .18);
+    if (laBataie) setTimeout(laBataie, Math.max(0, (t0 - ac.currentTime) * 1000));
+  }
+  function planifica() {
+    if (!ac || ac.state !== 'running') return;
+    var t = ac.currentTime;
+    bpm = 58 + urg * urg * 92;
+    var v = (S.sunet ? 1 : 0) * (vInima + urg * .5);
+    while (nextBeat < t + .12) { bataie(Math.max(nextBeat, t), v); nextBeat += 60 / bpm; }
+    if (nextBeat > t + 2) nextBeat = t + .1;
+    mixeaza();
+    // bule în celule
+    if (adanc > 460 && adanc < 1450 && t - ultimaBula > .35 && Math.random() < .12) {
+      ultimaBula = t; var f = 300 + Math.random() * 600;
+      ton(f, .09, { tip: 'sine', glis: f * 1.9, vol: .025, wet: .6 });
+    }
+    // sclipiri la ADN
+    if (adanc > 1430 && Math.random() < .1) {
+      var n = TIER_NOTE[Math.floor(Math.random() * TIER_NOTE.length)] * 2;
+      ton(n, .6, { tip: 'sine', vol: .018, wet: .9 });
+    }
+  }
+
+  return {
+    porneste: function () { ctx(); },
+    mut: function () { if (out) out.gain.setTargetAtTime(S.sunet ? .9 : 0, ac.currentTime, .05); },
+    adancime: function (y) { adanc = y; },
+    urgenta: function (u) { urg = Math.max(0, Math.min(1, u)); },
+    laBataie: function (fn) { laBataie = fn; },
+    click: function () { ton(1400, .03, { tip: 'square', vol: .02, wet: 0 }); },
+    tic: function (urgent) { ton(urgent ? 1180 : 880, .06, { tip: 'square', vol: urgent ? .04 : .03, wet: .1 }); },
+    start: function () { ton(330, .12, { vol: .06 }); ton(494, .12, { vol: .06, cand: .1 }); ton(659, .3, { vol: .07, cand: .2 }); },
+    nu: function () { ton(150, .18, { tip: 'sawtooth', vol: .05, glis: 95, wet: .1 }); zgomot(.08, { f: 400, vol: .05 }); },
+    sugestie: function () { ton(660, .08, { vol: .07 }); ton(990, .12, { vol: .07, cand: .08 }); },
+    trimis: function (dur) {   // bula pornește în jos
+      ton(520, .08, { tip: 'sine', glis: 1100, vol: .07, wet: .4 });
+      zgomot(dur, { filtru: 'bandpass', f: 2400, f2: 220, q: 2, vol: .07, atac: .2, wet: .5 });
+      ton(440, dur, { tip: 'sine', glis: 110, vol: .03, wet: .6 });
+    },
+    linie: function (i) { ton(TIER_NOTE[Math.min(i, TIER_NOTE.length - 1)], .5, { tip: 'triangle', vol: .07, wet: .6 }); ton(TIER_NOTE[Math.min(i, TIER_NOTE.length - 1)] * 2, .3, { tip: 'sine', vol: .025, wet: .8 }); },
+    treapta: function (t) {
+      var acord = { C: [261.6, 329.6, 392], X: [293.7, 370, 440], R: [329.6, 415.3, 493.9, 659.3], D: [349.2, 440, 523.3, 698.5, 880], L: [392, 493.9, 587.3, 784, 987.8, 1174.7, 1568] }[t];
+      acord.forEach(function (f, i) { ton(f, t === 'L' ? 1.8 : 1, { tip: 'triangle', vol: .055, cand: i * (t === 'L' ? .07 : .045), wet: .5 }); });
+      if (t === 'D' || t === 'L') ton(acord[0] / 2, 1.4, { tip: 'sine', vol: .12, wet: .3 });
+      if (t === 'L') for (var k = 0; k < 10; k++) ton(1568 * (1 + (k % 3) * .25), .25, { tip: 'sine', vol: .03, cand: .5 + k * .07, wet: .9 });
+    },
+    descoperire: function () { [1046.5, 1318.5, 1568, 2093].forEach(function (f, i) { ton(f, .35, { tip: 'sine', vol: .045, cand: i * .06, wet: .7 }); }); },
+    expirat: function () { ton(988, 1.2, { tip: 'sine', vol: .08, tine: .9, wet: .2 }); },   // monitor cardiac: linie dreaptă
+    zona: function () { zgomot(1.4, { filtru: 'bandpass', f: 300, f2: 1800, q: 1.5, vol: .05, atac: .6, wet: .8 }); ton(110, 1.6, { tip: 'sine', vol: .07, atac: .4, wet: .6 }); },
+    stropi: function () { zgomot(.35, { f: 2600, vol: .09 }); ton(700, .15, { tip: 'sine', glis: 260, vol: .05 }); },
+    final: function (z) {
+      var baza = [261.6, 329.6, 392, 523.3, 659.3, 784, 1046.5], n = 3 + z;
+      for (var i = 0; i < n && i < baza.length; i++) ton(baza[i], .5, { vol: .06, cand: i * .11, wet: .5 });
+      ton(baza[Math.min(n, baza.length) - 1], 1.6, { vol: .05, cand: n * .11, wet: .7 });
+    }
+  };
+})();
+
+/* ================= jocul ================= */
+var G = { faza: 'start', tip: 'zi', n: RUNDE, cats: [], i: 0, total: 0, runde: [], rundaCur: null, pend: null, tStart: 0, ultimTic: 0, afisat: 0 };
+var DOMENII = { generale: 'Generale', litere: 'Cu literă', celula: 'Celula', 'tesuturi-tegument': 'Țesuturi și piele', nervos: 'Sistemul nervos', analizatori: 'Analizatori',
+  oase: 'Oase și articulații', muschi: 'Mușchi', digestiv: 'Digestie', circulator: 'Circulație', respirator: 'Respirație',
+  excretor: 'Excreție', endocrin: 'Glande endocrine', reproducere: 'Reproducere', plante: 'Plante', ecologie: 'Ecologie' };
+if (!S.atlas) S.atlas = {};
+var TOTAL_RASP = D.categorii.reduce(function (s, c) { return s + c.raspunsuri.length; }, 0);
+
+function arata(id, da) { $(id).hidden = !da; }
+function gasite(c) { var a = S.atlas[c.id] || {}; return c.raspunsuri.filter(function (r) { return a[r.nume]; }).length; }
+function totalGasite() { return D.categorii.reduce(function (s, c) { return s + gasite(c); }, 0); }
+function rezZi() { return S.zile[cheieZi()]; }
+function zileText(n) { return n === 1 ? '1 zi' : n + ' zile'; }
+
+function ecranStart() {
+  G.faza = 'start';
+  ['hud', 'intrebare', 'numar', 'bara', 'card', 'final'].forEach(function (id) { arata(id, false); });
+  arata('start', true); arata('titlu', true);
+  A.capsula = null; A.linii = 0; A.scafTinta = -26; A.zona = -1;
+  if (A.scafY > 0) { A.scafY = -26; A.cam = -170; A.intrat = false; }
+  sunet.urgenta(0);
+  var gata = rezZi();
+  $('incepe').querySelector('span').textContent = gata ? 'Rezultatul de azi' : 'Proba zilei';
+  $('incepeNr').textContent = '#' + nrProba();
+  var sr = serie(), info = [];
+  if (sr) info.push('serie: ' + zileText(sr));
+  if (S.record) info.push('record: ' + S.record);
+  $('infoZi').textContent = info.join(' · ');
+  $('sunetBtn').textContent = 'Sunet: ' + (S.sunet ? 'da' : 'nu');
+}
+
+function incepe(tip) {
+  sunet.porneste(); sunet.start();
+  G.tip = tip; G.i = 0; G.total = 0; G.afisat = 0; G.runde = [];
+  G.cats = tip === 'zi' ? alege(mulberry(hashStr(cheieZi()))) : alegeLiber();
+  G.n = G.cats.length;
+  ['start', 'titlu', 'final', 'atlasM'].forEach(function (id) { arata(id, false); });
+  arata('hud', true);
+  A.scafY = -26; A.scafTinta = -26; A.cam = -170; A.intrat = false; A.zona = -1;
+  A.salt = { t0: performance.now(), dur: 1100 };
+  $('hScor').lastChild.textContent = '0';
+  desenRunde();
+  runda();
+}
+
+function desenRunde() {
+  var p = document.querySelector('#hRunde .patr'); p.innerHTML = '';
+  for (var i = 0; i < G.n; i++) {
+    var el = document.createElement('i'), r = G.runde[i];
+    if (r) el.style.background = r.t ? TREPTE[r.t].cul : '#b9b2c4';
+    else if (i === G.i && G.faza !== 'final') el.className = 'acum';
+    p.appendChild(el);
+  }
+  document.querySelector('#hRunde small').textContent = G.i < G.n ? (G.i + 1) + ' din ' + G.n : 'gata';
+}
+
+// scorul din HUD urcă treptat
+function scorHud() {
+  if (G.afisat === G.total) return;
+  G.afisat += Math.max(1, Math.round((G.total - G.afisat) * .2));
+  if (G.afisat > G.total) G.afisat = G.total;
+  $('hScor').lastChild.textContent = G.afisat;
+  setTimeout(scorHud, 30);
+}
+
+function runda() {
+  var c = G.cats[G.i];
+  G.faza = 'numaratoare'; G.pend = null;
+  G.rundaCur = { id: c.id, q: c.q, ans: null, t: null, pts: 0, nou: false, incercari: [] };
+  $('iNr').textContent = 'Categoria ' + (G.i + 1) + ' din ' + G.n;
+  $('iText').textContent = c.q;
+  arata('card', false); arata('intrebare', true); arata('bara', false); arata('numar', true);
+  $('intrebare').classList.remove('intra'); void $('intrebare').offsetWidth; $('intrebare').classList.add('intra');
+  A.linii = 0; A.capsula = null;
+  if (G.i === 0) A.scafTinta = 8;              // primul plonjon în piele
+  desenRunde();
+  var n = 3; $('numarN').textContent = n; sunet.tic(false);
+  var iv = setInterval(function () {
+    n--;
+    if (n > 0) { $('numarN').textContent = n; sunet.tic(false); return; }
+    clearInterval(iv); pornesteCeas();
+  }, 800);
+}
+
+function pornesteCeas() {
+  G.faza = 'joc'; G.tStart = performance.now(); G.ultimTic = SECUNDE;
+  arata('numar', false); arata('bara', true);
+  $('mesaj').innerHTML = ''; var inp = $('rasp'); inp.value = ''; inp.disabled = false; inp.focus();
+  bucla();
+}
+function bucla() {
+  if (G.faza !== 'joc') return;
+  var ramas = SECUNDE - (performance.now() - G.tStart) / 1000;
+  var arc = document.querySelector('#ceas .arc'), Lc = 2 * Math.PI * 21;
+  arc.style.strokeDasharray = Lc; arc.style.strokeDashoffset = Lc * (1 - Math.max(0, ramas) / SECUNDE);
+  var sec = Math.max(0, Math.ceil(ramas));
+  $('ceasN').textContent = sec; $('ceas').classList.toggle('putin', ramas <= 5);
+  if (sec < G.ultimTic && sec <= 5 && sec > 0) sunet.tic(true);
+  G.ultimTic = sec;
+  // inima bate tot mai repede pe măsură ce se scurge timpul
+  sunet.urgenta(Math.pow(1 - Math.max(0, ramas) / SECUNDE, 1.6));
+  if (ramas <= 0) return expirat();
+  requestAnimationFrame(bucla);
+}
+
+function mesaj(html) { $('mesaj').innerHTML = html; }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+function trimite() {
+  if (G.faza !== 'joc') return;
+  var inp = $('rasp'), text = inp.value.trim(), c = G.cats[G.i];
+  if (!text) return;
+  if (G.pend && text === G.pend.nume) return accepta(G.pend);
+  var r = M.propune(D, c, text);
+  if (r.tip === 'gol') return;
+  if (r.tip === 'corect') return accepta(r.ans);
+  if (r.tip === 'sugestie') {
+    G.pend = r.ans; inp.value = r.ans.nume; sunet.sugestie();
+    mesaj('„' + esc(text) + '” → <span class="sug">„' + esc(r.ans.nume) + '”</span><span class="mic">Enter ca să confirmi, sau modifică</span>');
+    return;
+  }
+  // nu e pe listă: fără explicații acum, le vezi după
+  G.rundaCur.incercari.push({ text: text, motiv: r.motiv });
+  if (r.motiv.tip === 'necunoscut') noteaza(c.id, text);
+  sunet.nu(); mesaj('„' + esc(text) + '” nu e pe listă');
+  inp.classList.remove('scutura'); void inp.offsetWidth; inp.classList.add('scutura'); inp.select();
+}
+
+function accepta(ans) {
+  G.faza = 'cade';
+  var c = G.cats[G.i], t = M.treapta(ans), tr = TREPTE[t];
+  if (!S.atlas[c.id]) S.atlas[c.id] = {};
+  var nou = !S.atlas[c.id][ans.nume];
+  S.atlas[c.id][ans.nume] = (S.atlas[c.id][ans.nume] || 0) + 1; salveaza();
+  var R = G.rundaCur; R.ans = ans.nume; R.t = t; R.nou = nou; R.pts = tr.pct; R.nota = ans.nota || '';
+  $('rasp').disabled = true; arata('bara', false); mesaj('');
+  sunet.urgenta(0);
+  A.liniiY = A.scafY; A.linii = 0; A.flash = {};
+  var fade = setInterval(function () { A.linii = Math.min(1, A.linii + .08); if (A.linii >= 1) clearInterval(fade); }, 30);
+  var dur = 900 + tr.pct * 16, y1 = A.scafY + tr.pct * K;
+  var linii = ['C', 'X', 'R', 'D', 'L'].filter(function (k) { return TREPTE[k].pct <= tr.pct; })
+    .map(function (k) { return { t: k, y: A.scafY + TREPTE[k].pct * K }; });
+  sunet.trimis(dur / 1000);
+  A.capsula = { text: ans.nume, t: t, y0: A.scafY, y1: y1, t0: performance.now(), dur: dur, linii: linii,
+    cand: function () {
+      G.total += R.pts; scorHud();
+      A.scafTinta = y1;
+      sunet.treapta(t);
+      vibreaza({ D: [40, 70, 40], L: [90, 60, 90, 60, 260] }[t]);
+      explozie(y1, culLume(t, y1), { C: 16, X: 20, R: 28, D: 40, L: 80 }[t], { C: 30, X: 36, R: 44, D: 56, L: 75 }[t]);
+      A.shake = { C: 0, X: 0, R: 1, D: 2.5, L: 5 }[t];
+      setTimeout(function () { cardRunda(); }, t === 'L' ? 700 : 400);
+    } };
+}
+
+function expirat() {
+  G.faza = 'cade';
+  $('rasp').disabled = true; arata('bara', false); mesaj('');
+  sunet.urgenta(0); sunet.expirat();
+  document.body.classList.add('linie'); setTimeout(function () { document.body.classList.remove('linie'); }, 900);
+  setTimeout(cardRunda, 600);
+}
+
+function textIncercare(i) {
+  var m = i.motiv;
+  if (m.tip === 'capcana') return '<b>„' + esc(i.text) + '”</b>: ' + esc(m.explicatie);
+  if (m.tip === 'alt-termen') return '<b>„' + esc(i.text) + '”</b>: termen real, dar e la ' + esc(m.unde.join('; ').replace(/Numește /g, '') || 'altă categorie');
+  if (m.tip === 'ambiguu') return '<b>„' + esc(i.text) + '”</b>: prea general';
+  return '<b>„' + esc(i.text) + '”</b>: nu e pe listă (l-am notat ca să verificăm)';
+}
+
+function cardRunda() {
+  var R = G.rundaCur, c = G.cats[G.i], el = $('card');
+  G.runde.push(R); G.faza = 'card';
+  arata('intrebare', false);
+  el.innerHTML = ''; el.className = 'col panou';
+  if (R.t) {
+    var tr = TREPTE[R.t];
+    if (R.t === 'L') el.classList.add('aur');
+    el.appendChild(spriteCard(R.t));
+    el.insertAdjacentHTML('beforeend',
+      '<div class="treapta" style="color:' + tr.cul + '">' + tr.nume + '</div>' +
+      '<div class="ras">„' + esc(R.ans) + '”</div>' +
+      '<div class="pct"><b>+' + tr.pct + '</b> puncte</div>' +
+      (R.nota ? '<div class="nota">' + esc(R.nota) + '</div>' : ''));
+  } else {
+    var exemple = c.raspunsuri.filter(function (a) { return a.t === 'C'; }).slice(0, 3).map(function (a) { return a.nume; });
+    el.insertAdjacentHTML('beforeend',
+      '<div class="ekg"><svg viewBox="0 0 120 24"><polyline points="0,12 30,12 36,4 42,20 48,12 120,12"/></svg></div>' +
+      '<div class="treapta" style="color:var(--eozina)">Timp expirat</div>' +
+      '<div class="pct">0 puncte</div>' +
+      '<div class="fraza">Mergea, de exemplu: ' + esc(exemple.join(', ')) + '</div>');
+  }
+  if (R.incercari.length) el.insertAdjacentHTML('beforeend', '<div class="incercari">' + R.incercari.map(textIncercare).join('<br>') + '</div>');
+  var ultim = G.i === G.n - 1;
+  el.insertAdjacentHTML('beforeend', '<button class="buton plin" id="mai">' + (ultim ? 'Vezi rezultatul' : 'Mai adânc') + '</button>');
+  arata('card', true); void el.offsetWidth; el.classList.add('intra'); desenRunde();
+  $('mai').onclick = function () { sunet.click(); arata('card', false); A.linii = 0; A.capsula = null; G.i++; if (G.i < G.n) runda(); else termina(); };
+  setTimeout(function () { var b = $('mai'); b && b.focus(); }, 400);
+}
+
+function termina() {
+  G.faza = 'final';
+  var rez = { scor: G.total, runde: G.runde, nr: nrProba(), tip: G.tip };
+  rez.record = G.total > (S.record || 0);
+  if (rez.record) S.record = G.total;
+  if (G.tip === 'zi') S.zile[cheieZi()] = rez;
+  salveaza();
+  ecranFinal(rez, G.tip);
+}
+
+var ceasMaine = null;
+function ecranFinal(rez, tip) {
+  G.faza = 'final';
+  ['intrebare', 'numar', 'bara', 'card', 'start', 'titlu', 'atlasM', 'cum'].forEach(function (id) { arata(id, false); });
+  arata('hud', false);
+  var y = rez.scor * K, zona = 0; ZONE.forEach(function (z, i) { if (y >= z.y) zona = i; });
+  A.scafTinta = Math.max(8, y); if (tip === 'vezi') { A.scafY = A.scafTinta; A.cam = A.scafY - H * .42; A.zona = zona; }
+  if (tip !== 'vezi') sunet.final(zona);
+  var praguri = ZONE.map(function (z, i) { var de = Math.ceil(z.y / K), pana = ZONE[i + 1] ? Math.ceil(ZONE[i + 1].y / K) - 1 : null; return pana === null ? de + '+' : de + '–' + pana; });
+  praguri[0] = '0–' + (Math.ceil(ZONE[1].y / K) - 1);
+  var eticheta = rez.tip === 'liber' ? 'Scufundare liberă' : 'Proba #' + rez.nr;
+  var sr = serie(), h = '', n = rez.runde.length;
+  h += '<div class="sus"><b>CELULION</b><span>' + eticheta + '</span></div>';
+  h += '<div class="scorMare panou"><b>' + rez.scor + '</b><span class="z">' + ZONE[zona].nume + '</span><span class="unde">mărire ' + fmtZoom(zoomLa(y)) +
+    (rez.record ? ' · <span class="rec">record nou</span>' : '') + '</span>' +
+    (sr ? '<div class="mici"><span>serie <b>' + zileText(sr) + '</b></span></div>' : '') + '</div>';
+  if (rez.tip === 'zi') h += '<div class="maine panou"><span>Următoarea probă în</span><b id="maineN">--:--:--</b></div>';
+  h += '<div class="sectiune panou"><h3>Rundele</h3><div class="jurnal" style="grid-template-columns:repeat(' + n + ',1fr)">' +
+    rez.runde.map(function (r) {
+      var cul = r.t ? TREPTE[r.t].cul : '#b9b2c4';
+      return '<div style="color:' + cul + '">' + '<i style="height:' + Math.max(2, r.t ? TREPTE[r.t].pct : 0) + '%"></i></div>';
+    }).join('') + '</div><div class="jurnal-nr" style="grid-template-columns:repeat(' + n + ',1fr)">' +
+    rez.runde.map(function (r, i) { return '<span>' + (i + 1) + '</span>'; }).join('') + '</div></div>';
+  h += '<div class="sectiune panou diag"><h3>Unde ai ajuns</h3>' + ZONE.map(function (z, i) {
+    return '<div class="' + (i === zona ? 'aici' : '') + '"><b>' + praguri[i] + '</b><span>' + z.nume + '</span></div>';
+  }).join('') + '</div>';
+  h += '<div class="partaj"><button class="buton plin" id="story">Imagine pentru story</button><button class="buton" id="copiaza">Copiază ca text</button></div>';
+  h += '<div class="sectiune panou captura"><h3>Toate răspunsurile</h3>' +
+    rez.runde.map(function (r, i) {
+      var c = D.categorii.filter(function (x) { return x.id === r.id; })[0]; if (!c) return '';
+      var cul = r.t ? TREPTE[r.t].cul : 'var(--cerneala-2)', a = S.atlas[c.id] || {};
+      var toate = c.raspunsuri.slice().sort(function (p, q) { return ORDINE_TR.indexOf(M.treapta(p)) - ORDINE_TR.indexOf(M.treapta(q)); });
+      return '<details><summary><span class="n">' + (i + 1) + '</span><span><span class="q">' + esc(r.q.replace(/^Numește /, '')) + '</span><span class="a">' +
+        (r.ans ? esc(r.ans) : 'timp expirat') + '</span></span><span class="p" style="color:' + cul + '">' + r.pts + '</span></summary>' +
+        (r.incercari && r.incercari.length ? '<div class="gres">' + r.incercari.map(textIncercare).join('<br>') + '</div>' : '') +
+        '<div class="toate">' + toate.map(function (x) {
+          var t = M.treapta(x);
+          return '<div class="r' + (x.nume === r.ans ? ' al-tau' : '') + '"><span><i class="punct" style="background:' + (a[x.nume] ? TREPTE[t].cul : 'transparent') + '"></i>' + esc(x.nume) + '</span><span style="color:' + TREPTE[t].cul + '">+' + TREPTE[t].pct + '</span>' +
+            (x.nota ? '<span class="nt">' + esc(x.nota) + '</span>' : '') + '</div>';
+        }).join('') + '</div></details>';
+    }).join('') + '</div>';
+  h += '<div class="jos"><button class="buton plin" id="dinNou">Scufundare liberă</button><button class="buton" id="acasa">La suprafață</button></div>';
+  h += '<div class="jos"><button class="linkmic" id="nepBtn">răspunsuri nerecunoscute (' + listaNep().length + ')</button></div>';
+  $('finalIn').innerHTML = h; arata('final', true); $('final').scrollTop = 0;
+
+  clearInterval(ceasMaine);
+  if (rez.tip === 'zi') {
+    var actualizeaza = function () {
+      var el = $('maineN'); if (!el) return clearInterval(ceasMaine);
+      var a = new Date(), m = new Date(a); m.setHours(24, 0, 0, 0); var s = Math.max(0, Math.floor((m - a) / 1000));
+      el.textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(function (v) { return (v < 10 ? '0' : '') + v; }).join(':');
+    };
+    actualizeaza(); ceasMaine = setInterval(actualizeaza, 1000);
+  }
+  $('copiaza').onclick = function () {
+    var txt = 'CELULION · ' + eticheta + '\n' + rez.scor + ' puncte · ' + ZONE[zona].nume + ' (' + fmtZoom(zoomLa(y)) + ')\n' +
+      rez.runde.map(function (r) { return r.t ? TREPTE[r.t].emoji : '⬛'; }).join('');
+    var b = this, ok = function () { b.textContent = 'Copiat'; setTimeout(function () { b.textContent = 'Copiază ca text'; }, 1600); };
+    try { navigator.clipboard.writeText(txt).then(ok, function () { window.prompt('Copiază:', txt); }); } catch (e) { window.prompt('Copiază:', txt); }
+  };
+  $('story').onclick = function () { sunet.click(); imagineStory(rez, zona, y, eticheta); };
+  $('dinNou').onclick = function () { incepe('liber'); };
+  $('acasa').onclick = function () { sunet.click(); ecranStart(); };
+  $('nepBtn').onclick = deschideNep;
+}
+
+/* ---------- imaginea pentru story (1080×1920) ---------- */
+function imagineStory(rez, zona, y, eticheta) {
+  var c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
+  var g = c.getContext('2d'), HARTIE = '#f3eee4', CER = '#1e1a2e';
+  // fundalul: bucata de lume unde ai ajuns, mărită ca pixel art
+  var s = Math.ceil(1080 / W), ch = 1920 / s, sy = Math.max(0, Math.min(LH - ch, y - SUS - ch * .42));
+  g.imageSmoothingEnabled = false;
+  g.drawImage(lume, 0, sy, W, ch, 0, 0, W * s, 1920);
+  g.drawImage(SP.T0, 540 - 108, (y - SUS - sy) * s - 70, 216, 108);
+  function eticheta_(x, yy, w, h) {
+    g.fillStyle = 'rgba(30,26,46,.45)'; g.fillRect(x + 12, yy + 12, w, h);
+    g.fillStyle = HARTIE; g.fillRect(x, yy, w, h);
+    g.strokeStyle = CER; g.lineWidth = 6; g.strokeRect(x + 3, yy + 3, w - 6, h - 6);
+  }
+  g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  // sus: titlul
+  eticheta_(70, 90, 940, 230);
+  g.fillStyle = '#c8466b'; g.fillRect(70, 90, 28, 230);
+  g.fillStyle = CER; g.font = '600 120px "Pixelify Sans", monospace'; g.fillText('CELULION', 140, 230);
+  g.font = '500 36px "IBM Plex Mono", monospace'; g.fillStyle = '#3b3486';
+  g.fillText(eticheta + ' · ' + new Date().toLocaleDateString('ro-RO', { day: 'numeric', month: 'long' }), 144, 290);
+  // jos: scorul
+  eticheta_(70, 1130, 940, 690);
+  g.textAlign = 'center'; g.fillStyle = CER;
+  g.font = '600 250px "Pixelify Sans", monospace'; g.fillText(rez.scor, 540, 1390);
+  g.font = '500 38px "IBM Plex Mono", monospace'; g.fillStyle = '#3b3486'; g.fillText('PUNCTE', 540, 1450);
+  g.font = '600 64px "Pixelify Sans", monospace'; g.fillStyle = CER; g.fillText(ZONE[zona].nume, 540, 1550);
+  g.font = '500 36px "IBM Plex Mono", monospace'; g.fillStyle = '#3b3486'; g.fillText('mărire ' + fmtZoom(zoomLa(y)), 540, 1605);
+  // rundele: câte un pătrat în culoarea treptei
+  var n = rez.runde.length, lat = 92, gap = 18, x0 = 540 - (n * lat + (n - 1) * gap) / 2;
+  rez.runde.forEach(function (r, i) {
+    var x = x0 + i * (lat + gap);
+    g.fillStyle = r.t ? TREPTE[r.t].cul : '#b9b2c4'; g.fillRect(x, 1660, lat, lat);
+    g.strokeStyle = CER; g.lineWidth = 5; g.strokeRect(x + 2.5, 1662.5, lat - 5, lat - 5);
+  });
+  // cel mai rar răspuns, pe o etichetă mică deasupra scorului
+  var rar = rez.runde.filter(function (r) { return r.t; }).sort(function (a, b) { return b.pts - a.pts; })[0];
+  if (rar) {
+    var t1 = '„' + rar.ans + '”', t2 = TREPTE[rar.t].nume.toUpperCase();
+    g.font = '500 28px "IBM Plex Mono", monospace'; var w2 = g.measureText(t2).width;
+    g.font = '600 52px "Pixelify Sans", monospace'; var w1 = Math.min(900, Math.max(g.measureText(t1).width, w2) + 110);
+    eticheta_(540 - w1 / 2, 925, w1, 135);
+    g.fillStyle = TREPTE[rar.t].cul; g.fillRect(540 - w1 / 2, 925, 24, 135);
+    g.fillStyle = CER; g.fillText(t1, 552, 994, 840);
+    g.font = '500 28px "IBM Plex Mono", monospace'; g.fillStyle = TREPTE[rar.t].cul; g.fillText(t2, 552, 1036);
+  }
+  c.toBlob(function (blob) {
+    var nume = 'celulion-' + (rez.tip === 'zi' ? rez.nr : 'libera') + '.png', fis = null;
+    try { fis = new File([blob], nume, { type: 'image/png' }); } catch (e) {}
+    if (fis && navigator.canShare && navigator.canShare({ files: [fis] })) {
+      navigator.share({ files: [fis] }).catch(function () {});
+    } else {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nume; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    }
+  }, 'image/png');
+}
+
+/* ---------- anunțul de zonă ---------- */
+function anuntZona(i) {
+  if (i <= 0) return;
+  var z = ZONE[i], el = $('anunt');
+  el.innerHTML = '<span>' + fmtZoom(zoomLa(z.y + 5)) + '</span><b>' + z.nume + '</b>';
+  el.hidden = false; el.classList.remove('arata'); void el.offsetWidth; el.classList.add('arata');
+  cv.classList.remove('zoomZona'); void cv.offsetWidth; cv.classList.add('zoomZona');
+  sunet.zona();
+}
+
+/* ---------- atlas ---------- */
+function deschideAtlas() {
+  var h = '<p class="atlasTot">Ai descoperit <b>' + totalGasite() + '</b> din <b>' + TOTAL_RASP + '</b> răspunsuri. ' +
+    'Ce n-ai găsit încă apare ca <span class="chip ascuns">???</span>, cu marginea în culoarea rarității.</p>';
+  Object.keys(DOMENII).forEach(function (dom) {
+    var cats = D.categorii.filter(function (c) { return c.domeniu === dom; });
+    if (!cats.length) return;
+    var tot = 0, gs = 0; cats.forEach(function (c) { tot += c.raspunsuri.length; gs += gasite(c); });
+    h += '<details class="dom"><summary><span>' + DOMENII[dom] + '</span><span class="bara"><i style="width:' + (100 * gs / tot).toFixed(1) + '%"></i></span><b>' + gs + ' / ' + tot + '</b></summary>';
+    cats.forEach(function (c) {
+      var a = S.atlas[c.id] || {};
+      var toate = c.raspunsuri.slice().sort(function (p, q) { return ORDINE_TR.indexOf(M.treapta(q)) - ORDINE_TR.indexOf(M.treapta(p)); });
+      h += '<div class="cat"><div class="ct"><span>' + esc(c.q.replace(/^Numește /, '')) + '</span><b>' + gasite(c) + ' / ' + c.raspunsuri.length + '</b></div><div class="chips">' +
+        toate.map(function (x) {
+          var cul = TREPTE[M.treapta(x)].cul;
+          return a[x.nume] ? '<span class="chip" style="border-color:' + cul + '">' + esc(x.nume) + '</span>'
+            : '<span class="chip ascuns" style="border-color:' + cul + '">???</span>';
+        }).join('') + '</div></div>';
+    });
+    h += '</details>';
+  });
+  $('atlasIn').innerHTML = h; arata('atlasM', true);
+}
+
+/* ---------- răspunsuri nerecunoscute ---------- */
+function listaNep() { try { return JSON.parse(localStorage.getItem('bio-nep') || '[]'); } catch (e) { return []; } }
+function noteaza(id, text) { try { var l = listaNep(); l.push(id + ' | ' + text); localStorage.setItem('bio-nep', JSON.stringify(l)); } catch (e) {} }
+function deschideNep() { $('nepT').value = listaNep().join('\n'); arata('nepM', true); }
+$('nepCopie').onclick = function () { var t = $('nepT'); t.select(); try { navigator.clipboard.writeText(t.value); } catch (e) { document.execCommand('copy'); } };
+$('nepGol').onclick = function () { try { localStorage.removeItem('bio-nep'); } catch (e) {} $('nepT').value = ''; };
+
+/* ---------- legături ---------- */
+$('incepe').onclick = function () {
+  var gata = rezZi();
+  if (gata) { sunet.porneste(); ecranFinal(gata, 'vezi'); } else incepe('zi');
+};
+$('liber').onclick = function () { incepe('liber'); };
+$('atlasBtn').onclick = function () { sunet.porneste(); sunet.click(); deschideAtlas(); };
+$('sunetBtn').onclick = function () { S.sunet = !S.sunet; salveaza(); sunet.porneste(); sunet.mut(); ecranStart(); if (S.sunet) sunet.sugestie(); };
+$('cumBtn').onclick = function () { sunet.porneste(); sunet.click(); arata('cum', true); };
+document.querySelectorAll('[data-inchide]').forEach(function (b) { b.onclick = function () { sunet.click(); b.closest('.modal').hidden = true; }; });
+document.querySelectorAll('.modal').forEach(function (m) { m.onclick = function (e) { if (e.target === m) m.hidden = true; }; });
+$('rasp').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); trimite(); } });
+$('rasp').addEventListener('input', function () { if (G.pend && this.value.trim() !== G.pend.nume) { G.pend = null; mesaj(''); } });
+$('trimite').onclick = function () { trimite(); $('rasp').focus(); };
+// ceasul pulsează odată cu inima
+sunet.laBataie(function () { if (G.faza !== 'joc') return; var c = $('ceas'); c.classList.remove('puls'); void c.offsetWidth; c.classList.add('puls'); });
+// legenda din „cum se joacă”
+['C', 'X', 'R', 'D', 'L'].forEach(function (t) {
+  var Lg = $('legenda'); Lg.appendChild(spriteCard(t, 26));
+  Lg.insertAdjacentHTML('beforeend', '<span style="color:' + TREPTE[t].cul + '">' + TREPTE[t].nume + '</span><b>' + TREPTE[t].pct + '</b>');
+});
+document.addEventListener('pointerdown', function () { if (G.faza === 'start') sunet.porneste(); }, { once: true });
+
+// unelte de depanare în consolă
+window.TG = { G: G, A: A, S: S, D: D, sunet: sunet, ecranFinal: ecranFinal, anuntZona: anuntZona, salt: function (y) { A.scafY = A.scafTinta = y; A.cam = y - H * .42; } };
+
+redim();
+ecranStart();
+requestAnimationFrame(deseneaza);
+})();
+</script>
+</body>
+</html>

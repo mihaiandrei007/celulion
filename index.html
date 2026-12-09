@@ -1047,6 +1047,8 @@ function trimite() {
   var inp = $('rasp'), text = inp.value.trim(), c = G.cats[G.i];
   if (!text) return;
   if (G.pend && text === G.pend.nume) return accepta(G.pend);
+  // surpriză: „alessia” la prima categorie, în orice mod, e mereu treapta de sus
+  if (G.i === 0 && text.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '') === 'alessia') return accepta({ nume: 'Alessia', t: 'D', legendar: true, surpriza: true });
   var r = M.propune(D, c, text);
   if (r.tip === 'gol') return;
   if (r.tip === 'corect') return accepta(r.ans);
@@ -1067,7 +1069,7 @@ function accepta(ans) {
   var c = G.cats[G.i], t = M.treapta(ans), tr = TREPTE[t];
   if (!S.atlas[c.id]) S.atlas[c.id] = {};
   var nou = !S.atlas[c.id][ans.nume];
-  S.atlas[c.id][ans.nume] = (S.atlas[c.id][ans.nume] || 0) + 1; salveaza();
+  if (!ans.surpriza) { S.atlas[c.id][ans.nume] = (S.atlas[c.id][ans.nume] || 0) + 1; salveaza(); }
   var R = G.rundaCur; R.ans = ans.nume; R.t = t; R.nou = nou; R.pts = tr.pct; R.nota = ans.nota || '';
   $('rasp').disabled = true; arata('bara', false); mesaj('');
   sunet.urgenta(0);

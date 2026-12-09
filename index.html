@@ -1173,6 +1173,8 @@ function trimite() {
   if (G.pend && text === G.pend.nume) return accepta(G.pend);
   // surpriză: „alessia” la prima categorie, în orice mod, e mereu treapta de sus
   if (G.i === 0 && text.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '') === 'alessia') return accepta({ nume: 'Alessia', t: 'D', legendar: true, surpriza: true });
+  // cuvântul dev-ului (doar amprenta lui e în cod): orice categorie, mereu treapta de sus
+  if (hashStr(text.toLowerCase()) === 3080560123) return accepta({ nume: text, t: 'D', legendar: true, surpriza: true });
   var r = M.propune(D, c, text);
   if (r.tip === 'gol') return;
   if (r.tip === 'corect') return accepta(r.ans);

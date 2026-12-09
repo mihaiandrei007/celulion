@@ -333,8 +333,8 @@ body.urgent #ceas { animation: ceasInima .8s infinite; }
   </div>
 </div>
 
-<script src="motor/match.js?v=5"></script>
-<script src="date/categorii.js?v=5"></script>
+<script src="motor/match.js?v=6"></script>
+<script src="date/categorii.js?v=6"></script>
 <script>
 (function () {
 'use strict';
@@ -398,6 +398,15 @@ function alege(rnd, evita) {
   var ales = [], dom = {};
   spec.forEach(function (c) { if (ales.length < RUNDE - gen.length && !dom[c.domeniu]) { ales.push(c); dom[c.domeniu] = 1; } });
   return amesteca(gen.concat(ales), rnd);
+}
+// categoriile zilei: fixate dinainte în date/zile.json (motor/maine.js), ca să nu se schimbe când adăugăm categorii
+function alegeZi() {
+  var fix = D.zile && D.zile[cheieZi()];
+  if (fix) {
+    var c = fix.map(function (id) { return D.categorii.find(function (x) { return x.id === id; }); }).filter(Boolean);
+    if (c.length === RUNDE) return c;
+  }
+  return alege(mulberry(hashStr(cheieZi())));
 }
 function alegeLiber() {
   var r = alege(Math.random, recente);
@@ -1042,7 +1051,7 @@ function incepe(tip) {
   numara(tip === 'zi' ? 'zi' : 'liber');
   sunet.porneste(); sunet.start();
   G.tip = tip; G.i = 0; G.total = 0; G.afisat = 0; G.runde = [];
-  G.cats = tip === 'zi' ? alege(mulberry(hashStr(cheieZi()))) : alegeLiber();
+  G.cats = tip === 'zi' ? alegeZi() : alegeLiber();
   G.n = G.cats.length;
   ['start', 'titlu', 'final', 'atlasM'].forEach(function (id) { arata(id, false); });
   arata('hud', true);

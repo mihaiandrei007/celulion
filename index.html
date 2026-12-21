@@ -275,6 +275,32 @@ body.urgent #ceas { animation: ceasInima .8s infinite; }
 .chip { font-size: 12px; padding: 1px 6px; border: 1.5px solid; background: #fff; }
 .ascuns { color: #a39cb0; background: transparent; }
 @media (max-width: 420px) { .dom summary { grid-template-columns: 1fr 60px 60px; } #incepe { font-size: 21px; } }
+
+/* ===== EVENIMENTE: titlul cade ca o ștampilă peste lume; restul se întâmplă în lume ===== */
+#evTitlu { position: fixed; left: 50%; top: 19%; transform: translateX(-50%); width: min(94vw, 560px); text-align: center; pointer-events: none; }
+#evTitlu b { display: block; font-family: var(--px); font-weight: 700; font-size: clamp(32px, 10vw, 54px); line-height: 1; color: var(--c); text-wrap: balance;
+  text-shadow: 2px 0 0 var(--cerneala), -2px 0 0 var(--cerneala), 0 2px 0 var(--cerneala), 0 -2px 0 var(--cerneala), 2px 2px 0 var(--cerneala), -2px 2px 0 var(--cerneala),
+  2px -2px 0 var(--cerneala), -2px -2px 0 var(--cerneala), 5px 5px 0 rgba(30,26,46,.45); }
+#evTitlu i { display: block; width: 150px; height: 8px; margin: 12px auto 0; background: var(--c); border: 2px solid var(--cerneala); box-shadow: 2px 2px 0 rgba(30,26,46,.45); transform-origin: 0 50%; }
+#evTitlu span { display: block; margin-top: 10px; font-family: var(--mono); font-weight: 600; font-size: 13px; letter-spacing: .04em; color: var(--hartie);
+  text-shadow: 1px 0 0 var(--cerneala), -1px 0 0 var(--cerneala), 0 1px 0 var(--cerneala), 0 -1px 0 var(--cerneala), 2px 2px 0 var(--cerneala); }
+#evTitlu.evJos { top: 57%; }
+#evTitlu.evJos b { font-size: clamp(28px, 8.5vw, 44px); }
+#ceas.extra:not(.putin) .arc { stroke: #8a5a1e; }
+#ceas.extra:not(.putin) b { color: #8a5a1e; }
+#evMargine { position: fixed; inset: 0; pointer-events: none; }
+.evPlus { position: fixed; pointer-events: none; font-family: var(--px); font-weight: 700; font-size: 20px; transform: translate(-50%, -50%); white-space: nowrap;
+  text-shadow: 2px 0 0 var(--cerneala), -2px 0 0 var(--cerneala), 0 2px 0 var(--cerneala), 0 -2px 0 var(--cerneala), 2px 2px 0 var(--cerneala); }
+#iNr span { white-space: nowrap; }
+#hScor.bump { animation: puls .22s ease-out; }
+#card .lista { display: grid; gap: 5px; text-align: left; font-size: 14px; border-top: 1px dashed rgba(30,26,46,.3); padding-top: 10px; max-width: 34ch; margin: 10px auto 0; }
+#card .lista div { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; }
+#card .lista i { width: 10px; height: 10px; border: 1px solid var(--cerneala); display: block; }
+#card .lista small { font-size: 11px; }
+#card .lista em { font-style: normal; font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+#card .total { margin: 8px auto 0; max-width: 34ch; font-family: var(--px); font-size: 20px; font-weight: 700; display: flex; justify-content: space-between;
+  align-items: baseline; border-top: 2px solid var(--cerneala); padding-top: 6px; }
+#card .total .tot { font-family: var(--mono); font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
@@ -318,6 +344,8 @@ body.urgent #ceas { animation: ceasInima .8s infinite; }
 
 <div id="card" class="col panou" hidden></div>
 <div id="anunt" hidden></div>
+<div id="evMargine"></div>
+<div id="evTitlu" hidden></div>
 
 <div id="final" hidden><div class="interior" id="finalIn"></div></div>
 
@@ -478,7 +506,14 @@ var SPR = {
     '.obbbbbbbbbbbbbbo.', '..oo.oo..oo..oo...', '..bb.bb..bb..bb...', '..kk.kk..kk..kk...'] },
   TF: { p: { o: '#7d5c46', b: '#efd6b4', s: '#d9b48c', e: '#241812', k: '#4e3426', w: '#ffffff' }, a: [
     '....oooooooooo....', '..oobbbbbbbbbboo..', '.oeebbbsbbbsbbbbo.', 'oeweebbbbbbbbbbbbo', 'obeebsbbbsbbbsbbbo',
-    '.obbbbbbbbbbbbbbo.', '..oo.oo..oo..oo...', '..bb.bb..bb..bb...', '..kk.kk..kk..kk...'] }
+    '.obbbbbbbbbbbbbbo.', '..oo.oo..oo..oo...', '..bb.bb..bb..bb...', '..kk.kk..kk..kk...'] },
+  // evenimente: tardigradul pe jumătate strâns, „butoiașul” uscat (criptobioză), picătura de apă
+  TH: { p: { o: '#7d5c46', b: '#efd6b4', s: '#d9b48c' }, a: [
+    '...oooooooooo...', '.oobbbbbbbbbboo.', 'obbbbsbbbsbbbbbo', 'oobbbbbbbbbbbbbo', 'obbbsbbbsbbbsbbo', '.oobbbbbbbbbboo.', '...oo.oo.oo.oo..'] },
+  TUN: { p: { o: '#6e5340', b: '#d3b48e', s: '#b38f68' }, a: [
+    '...oooooooo...', '.oobbbbbbbboo.', 'obbsbbsbbsbbbo', 'oobsbbsbbsbbbo', 'obbsbbsbbsbbbo', '.oobbbbbbbboo.', '...oooooooo...'] },
+  APA: { p: { o: '#2f5d73', b: '#a9d6e5', w: '#ffffff' }, a: [
+    '...o...', '..obo..', '..obo..', '.obbbo.', 'obwbbbo', 'obwbbbo', 'obbbbbo', '.obbbo.', '..ooo..'] }
 };
 function faSprite(def) {
   var h = def.a.length, w = def.a[0].length, c = document.createElement('canvas');
@@ -517,6 +552,7 @@ function culoareLa(y) {
   return STOP[STOP.length - 1][1];
 }
 // capilarele din derm: y-ul de sus și grosimea
+var PAR_FOND = null;     // fâșia de aer din spatele firului de păr, fără fir (pentru piloerecție)
 var CAPILARE = [{ y: 226, g: 9, v: 9 }, { y: 318, g: 8, v: -7 }, { y: 404, g: 10, v: 6 }];
 
 function construiesteLumea() {
@@ -607,6 +643,8 @@ function construiesteLumea() {
   g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(0, Y(-16), W, 1);
   // fir de păr + folicul
   var fx0 = Math.max(18, Math.floor(W * .12));
+  PAR_FOND = document.createElement('canvas'); PAR_FOND.width = 16; PAR_FOND.height = 70;
+  PAR_FOND.getContext('2d').putImageData(g.getImageData(fx0 - 2, Y(-70), 16, 70), 0, 0);
   g.fillStyle = 'rgba(150,90,150,.4)'; g.fillRect(fx0 - 4, Y(4), 9, 352);
   for (var py0 = -70; py0 < 352; py0++) {
     var pxp = fx0 + Math.round(py0 < 0 ? Math.pow(-py0 / 70, 2) * 9 : 0);           // firul se apleacă deasupra pielii
@@ -679,7 +717,8 @@ var A = {
   linii: 0,            // opacitatea liniilor de treaptă (0..1)
   liniiY: 0,           // de unde se măsoară liniile
   capsula: null,       // { text, cul, y0, y1, t0, dur }
-  stropi: [], part: [], flash: {}, shake: 0, zona: -1
+  stropi: [], part: [], flash: {}, shake: 0, zona: -1,
+  viteza: 1, vitezaTinta: 1, par: 0, parTinta: 0, forta: null, sc: 1   // evenimente
 };
 function vibreaza(tipar) { try { if (tipar && navigator.vibrate) navigator.vibrate(tipar); } catch (e) {} }
 function explozie(y, cul, n, forta) {
@@ -708,7 +747,8 @@ function fmtZoom(z) {
 }
 
 function deseneaza(ts) {
-  var dt = Math.min(.05, (ts - (A.ultim || ts)) / 1000); A.ultim = ts; A.t += dt;
+  var dt = Math.min(.05, (ts - (A.ultim || ts)) / 1000); A.ultim = ts;
+  A.viteza += (A.vitezaTinta - A.viteza) * Math.min(1, dt * 2.5); A.t += dt * A.viteza;   // adrenalina grăbește tot ce trăiește în lume
   // scafandrul urmărește ținta; camera urmărește scafandrul sau capsula
   A.scafY += (A.scafTinta - A.scafY) * Math.min(1, dt * (A.bucurie && A.bucurie.asteapta ? 9 : 3.2));
   var unghi = 0;
@@ -779,6 +819,8 @@ function deseneaza(ts) {
     cx.fillStyle = fata ? '#5a4a8a' : '#aab8ff'; cx.fillRect(Math.round(x2) - 1, yv, 2, 1);
   }
 
+  evInapoi(ts, dt, vy);
+
   // liniile de treaptă (în timpul căderii)
   if (A.linii > 0.01) {
     cx.globalAlpha = A.linii;
@@ -824,7 +866,13 @@ function deseneaza(ts) {
         t: 0, v: 1 + Math.random() * .6, cul: ['#3b3486', '#c8466b', '#c9970f'][Math.floor(Math.random() * 3)], m: 2 });
     }
   }
-  if (rot) { cx.save(); cx.translate(sx + 18 + dx, sy - 3 + dy); cx.rotate(rot); cx.drawImage(unghi ? SP.T0 : sprT, -18, -9, 36, 18); cx.restore(); }
+  if (EVS.tremura && !A.bucurie) dx += Math.round((Math.random() - .5) * 2.2);   // adrenalină: tremură
+  if (A.forta) {                                     // criptobioză: tardigradul strâns
+    var sf = SP[A.forta], wf = sf.width * 2 * A.sc, hf = sf.height * 2 * A.sc;
+    cx.drawImage(sf, Math.round(sx + 18 - wf / 2), Math.round(sy - 2 - hf / 2), Math.round(wf), Math.round(hf));
+  }
+  else if (rot) { cx.save(); cx.translate(sx + 18 + dx, sy - 3 + dy); cx.rotate(rot); cx.drawImage(unghi ? SP.T0 : sprT, -18, -9, 36, 18); cx.restore(); }
+  else if (A.sc !== 1) cx.drawImage(sprT, Math.round(sx + dx + 18 - 18 * A.sc), Math.round(sy + bob - 3 - 9 * A.sc + dy), Math.round(36 * A.sc), Math.round(18 * A.sc));
   else cx.drawImage(sprT, sx + dx, sy + bob - 12 + dy, 36, 18);     // tardigradul, la dublă mărime
   // particule (explozia de la aterizare)
   A.part = A.part.filter(function (q) { q.t += dt; return q.t < q.v; });
@@ -840,6 +888,8 @@ function deseneaza(ts) {
     cx.fillStyle = 'rgba(255,230,220,' + (1 - s.t) + ')';
     cx.fillRect(Math.round(s.x + s.vx * s.t * 20), vy(s.y + s.vy * s.t * 20 + 30 * s.t * s.t), 1, 1);
   });
+
+  evFata(ts, dt, vy);
 
   // text clar (rezoluție completă): adnotări, etichetele liniilor, capsula
   cx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -890,6 +940,7 @@ function deseneaza(ts) {
  */
 var sunet = (function () {
   var ac = null, out = null, rev = null, L = {}, nextBeat = 0, bpm = 60, vInima = .22, adanc = -30, urg = 0, ultimaBula = 0;
+  var bpmExtra = 0, oprita = false;   // evenimente: adrenalina grăbește inima, criptobioza o oprește
   var TIER_NOTE = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];   // pentatonică, urcă pe măsură ce treci de linii
 
   function init() {
@@ -992,9 +1043,9 @@ var sunet = (function () {
   function planifica() {
     if (!ac || ac.state !== 'running') return;
     var t = ac.currentTime;
-    bpm = 58 + urg * urg * 92;
-    var v = (S.sunet ? 1 : 0) * (vInima + urg * .5);
-    while (nextBeat < t + .12) { bataie(Math.max(nextBeat, t), v); nextBeat += 60 / bpm; }
+    bpm = 58 + bpmExtra + urg * urg * 92;
+    var v = (S.sunet ? 1 : 0) * (vInima + urg * .5 + (bpmExtra ? .12 : 0));
+    while (nextBeat < t + .12) { if (!oprita) bataie(Math.max(nextBeat, t), v); nextBeat += 60 / bpm; }
     if (nextBeat > t + 2) nextBeat = t + .1;
     mixeaza();
     // bule în celule
@@ -1036,6 +1087,25 @@ var sunet = (function () {
     expirat: function () { ton(988, 1.2, { tip: 'sine', vol: .08, tine: .9, wet: .2 }); },   // monitor cardiac: linie dreaptă
     zona: function () { zgomot(1.4, { filtru: 'bandpass', f: 300, f2: 1800, q: 1.5, vol: .05, atac: .6, wet: .8 }); ton(110, 1.6, { tip: 'sine', vol: .07, atac: .4, wet: .6 }); },
     stropi: function () { zgomot(.35, { f: 2600, vol: .09 }); ton(700, .15, { tip: 'sine', glis: 260, vol: .05 }); },
+    // evenimente
+    stampila: function () { ton(96, .24, { tip: 'sine', glis: 46, vol: .22, wet: .15 }); zgomot(.1, { f: 700, vol: .12, wet: .1 }); ton(190, .05, { tip: 'square', vol: .03, wet: 0 }); },
+    inimaTare: function () { var a = ctx(); if (a && L.pomp) bataie(a.currentTime + .01, S.sunet ? .8 : 0); },
+    par: function () { ton(150, .28, { tip: 'triangle', glis: 560, vol: .06, wet: .2 }); zgomot(.12, { filtru: 'highpass', f: 3000, vol: .03 }); },
+    vant: function () { zgomot(1.6, { filtru: 'bandpass', f: 450, f2: 2600, q: 1.1, vol: .1, atac: .5, wet: .5 }); zgomot(1.2, { filtru: 'bandpass', f: 1900, f2: 650, q: 2, vol: .045, atac: .3, cand: .35, wet: .5 }); },
+    crapa: function () { zgomot(.12, { filtru: 'highpass', f: 2600, vol: .09 }); ton(240, .2, { tip: 'square', glis: 90, vol: .035, wet: .2 }); },
+    usuca: function () { zgomot(.4, { filtru: 'bandpass', f: 5200, f2: 1400, q: 3, vol: .06 }); },
+    plink: function () { ton(1760, .18, { tip: 'sine', glis: 2500, vol: .05, wet: .6 }); },
+    picatura: function () { ton(1500, .14, { tip: 'sine', glis: 460, vol: .09, wet: .5 }); zgomot(.07, { f: 2600, vol: .05, cand: .02 }); },
+    val: function () { zgomot(1, { filtru: 'lowpass', f: 350, f2: 3200, vol: .08, atac: .15, wet: .6 }); ton(300, .9, { tip: 'sine', glis: 880, vol: .06, wet: .5 }); },
+    umple: function () { ton(260, .5, { tip: 'sine', glis: 820, vol: .07 }); [0, .13, .26].forEach(function (c, i) { ton(700 + i * 260, .07, { tip: 'sine', glis: 1500, vol: .025, cand: .12 + c, wet: .5 }); }); },
+    inot: function () { for (var i = 0; i < 7; i++) ton(480 + Math.random() * 520, .09, { tip: 'sine', glis: 1000 + Math.random() * 700, vol: .025, cand: i * .1, wet: .6 }); },
+    diviziune: function () { ton(700, .07, { tip: 'sine', glis: 1250, vol: .045, wet: .4 }); ton(1250, .06, { tip: 'sine', vol: .025, cand: .05, wet: .5 }); },
+    colonie: function (t) { var f = { C: 784, X: 880, R: 988, D: 1175, L: 1318.5 }[t]; ton(f, .12, { tip: 'sine', glis: f * 1.5, vol: .05, wet: .4 }); ton(f * 1.5, .18, { tip: 'triangle', vol: .03, cand: .08, wet: .5 }); },
+    inghite: function () { ton(250, .2, { tip: 'sine', glis: 80, vol: .12, wet: .2 }); zgomot(.14, { f: 500, vol: .06 }); },
+    deja: function () { ton(330, .12, { vol: .04 }); },
+    bifa: function () { ton(1046, .05, { tip: 'square', vol: .018, wet: .1 }); },
+    ritm: function (extra) { bpmExtra = extra || 0; },
+    opreste: function (da) { oprita = !!da; },
     final: function (z) {
       var baza = [261.6, 329.6, 392, 523.3, 659.3, 784, 1046.5], n = 3 + z;
       for (var i = 0; i < n && i < baza.length; i++) ton(baza[i], .5, { vol: .06, cand: i * .11, wet: .5 });
@@ -1062,6 +1132,7 @@ function ecranStart() {
   G.faza = 'start';
   ['hud', 'intrebare', 'numar', 'bara', 'card', 'final'].forEach(function (id) { arata(id, false); });
   arata('start', true); arata('titlu', true);
+  evCurata();
   A.capsula = null; A.linii = 0; A.scafTinta = -26; A.zona = -1;
   if (A.scafY > 0) { A.scafY = -26; A.cam = -170; A.intrat = false; }
   sunet.urgenta(0);
@@ -1085,7 +1156,7 @@ function numara(ce) {
 function incepe(tip) {
   numara(tip === 'zi' ? 'zi' : tip === 'prov' ? 'prov' : 'liber');
   sunet.porneste(); sunet.start();
-  G.tip = tip; G.i = 0; G.total = 0; G.afisat = 0; G.runde = [];
+  G.tip = tip; G.i = 0; G.total = 0; G.afisat = 0; G.runde = []; G.nrEv = 0; evCurata();
   G.cats = tip === 'zi' ? alegeZi() : tip === 'prov' && PROV ? PROV.cats.slice() : alegeLiber();
   G.n = G.cats.length;
   ['start', 'titlu', 'final', 'atlasM'].forEach(function (id) { arata(id, false); });
@@ -1122,17 +1193,473 @@ function scorHud() {
   setTimeout(scorHud, 30);
 }
 
+/* ================= evenimente =================
+ * Apar după „Mai adânc”, din runda a 2-a, și schimbă doar runda care urmează (cel mult 2 pe probă).
+ * Nu sunt cartonașe: titlul cade ca o ștampilă, iar scena se joacă în lume, în jurul tardigradului.
+ *  - Adrenalină: inima bate tare, firul de păr se ridică (piloerecție), glanda sudoripară pompează, totul se grăbește.
+ *  - Criptobioză: seceta usucă lumea de la margini spre tardigrad pe măsură ce trece timpul; o picătură îl salvează o dată.
+ *  - Cultură bacteriană: fiecare răspuns e o colonie care se divide; la final un macrofag le înghite și punctele zboară în scor.
+ * Test, doar pe localhost: ?ev=adrenalina | criptobioza | cultura (în fiecare rundă), ?ev=demo (rundele 2, 3, 4).
+ * Provocările reiau evenimentele celui care a trimis linkul, ca scorurile să fie comparabile.
+ */
+var EVENIMENTE = {
+  adrenalina: { nume: 'Adrenalină', regula: '15 secunde · punctele ×1,5', mic: 'adrenalină · ×1,5', cul: '#ee7591', hartie: '#c8466b' },
+  criptobioza: { nume: 'Criptobioză', regula: 'dacă expiră timpul, mai ai 10 secunde', mic: 'criptobioză · +10 s', cul: '#e6bd7c', hartie: '#8a5a1e' },
+  cultura: { nume: 'Cultură bacteriană', regula: 'runda nu se oprește · punctele se adună', mic: 'cultură · se adună', cul: '#b791ea', hartie: '#5b3a9a' }
+};
+var EV_TEST = (function () {
+  try { return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? new URLSearchParams(location.search).get('ev') : null; } catch (e) { return null; }
+})();
+var EV_COD = { adrenalina: 'a', criptobioza: 'k', cultura: 'u' };   // în linkul de provocare
+function alegeEv(i) {
+  if (i < 1) return null;
+  if (EV_TEST && EVENIMENTE[EV_TEST]) return EV_TEST;
+  if (EV_TEST === 'demo') return ['adrenalina', 'criptobioza', 'cultura'][i - 1] || null;
+  if (G.tip === 'prov' && PROV) {                 // linkurile vechi n-au evenimente: atunci nici runda asta
+    var cod = (PROV.e || '').charAt(i);
+    for (var id in EV_COD) if (EV_COD[id] === cod) return id;
+    return null;
+  }
+  var rnd = G.tip === 'zi' ? mulberry(hashStr(cheieZi() + '|ev' + i)) : Math.random;   // proba zilei: aceleași evenimente pentru toți
+  if (G.nrEv >= 2 || rnd() > .28) return null;
+  var ids = Object.keys(EVENIMENTE); return ids[Math.floor(rnd() * ids.length)];
+}
+var EVS = { id: null }, evT = [];                    // starea scenei din runda curentă; lumea o citește la fiecare cadru
+function evDupa(ms, fn) { evT.push(setTimeout(fn, ms)); }
+function acum() { return performance.now(); }
+function faraCss(a) { return !(window.CSSAnimation && a instanceof CSSAnimation); }
+function evCurata() {
+  var usc = EVS.id === 'criptobioza' || EVS.refac ? (EVS.udCur || 0) : 0;
+  evT.forEach(clearTimeout); evT = [];
+  if (EVS.inZbor) { G.total += EVS.inZbor; scorHud(); }   // punctele care încă zburau spre scor
+  document.querySelectorAll('.evPlus').forEach(function (e) { e.remove(); });
+  var t = $('evTitlu'); t.hidden = true; t.classList.remove('evJos'); $('ceas').classList.remove('extra'); t.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
+  cv.getAnimations().filter(faraCss).forEach(function (a) { a.cancel(); });
+  A.vitezaTinta = 1; A.parTinta = 0; A.sc = 1;
+  if (A.forta) { A.forta = 'TH'; setTimeout(function () { if (A.forta === 'TH') A.forta = null; }, 150); }
+  sunet.ritm(0); sunet.opreste(false);
+  EVS = { id: null };
+  if (usc > .02) EVS.refac = { t0: acum(), de: usc };   // seceta se retrage într-un val
+  G.ev = null; G.evFolosit = false; G.ceasFix = false; G.arcFix = false;
+}
+function evGata(corect) {            // runda s-a terminat: inima se liniștește, părul coboară
+  A.vitezaTinta = 1; A.parTinta = 0; sunet.ritm(0); sunet.opreste(false);
+  EVS.tremura = false; EVS.sudoareOn = false;
+  if (EVS.id === 'criptobioza' && corect) {
+    EVS.anim = { de: EVS.udCur || 0, la: 0, t0: acum(), dur: 560, inel: true };
+    if (EVS.picRez) EVS.picRez.pleaca = acum();
+  }
+}
+
+// titlul: cade ca o ștampilă, stă cât se joacă scena, apoi se ridică și dispare
+function titluEv(id) { var E = EVENIMENTE[id]; arataTitlu(E.nume, E.regula, E.cul, 2080, false); }
+function arataTitlu(nume, regula, cul, ramane, jos) {
+  var el = $('evTitlu');
+  el.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
+  el.style.setProperty('--c', cul); el.classList.toggle('evJos', !!jos);
+  el.innerHTML = '<b>' + nume + '</b><i></i><span>' + regula + '</span>';
+  el.hidden = false;
+  el.querySelector('b').animate([{ transform: 'scale(1.9)', opacity: 0 }, { transform: 'scale(.93)', opacity: 1, offset: .75 }, { transform: 'none', opacity: 1 }],
+    { duration: 240, easing: 'cubic-bezier(.55,0,.9,.45)' });
+  el.querySelector('i').animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 420, delay: 200, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+  el.querySelector('span').animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 330, fill: 'backwards' });
+  evDupa(180, function () { sunet.stampila(); A.shake = Math.max(A.shake, 2.4); vibreaza(25); });
+  evDupa(ramane, function () {
+    el.animate([{ opacity: 1, transform: 'translateX(-50%)' }, { opacity: 0, transform: 'translate(-50%, -16px)' }], { duration: 320, easing: 'ease-in', fill: 'forwards' })
+      .onfinish = function () { el.hidden = true; el.getAnimations().forEach(function (a) { a.cancel(); }); };
+  });
+}
+// o bătaie puternică de inimă: lumea se umflă, marginea ecranului se înroșește o clipă
+function bataieEv(f) {
+  sunet.inimaTare(); vibreaza(18);
+  cv.animate([{ transform: 'scale(1)' }, { transform: 'scale(' + (1 + .04 * f) + ')', offset: .22 }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out' });
+  $('evMargine').animate([{ boxShadow: 'inset 0 0 0 ' + Math.round(12 * f) + 'px rgba(200,70,107,.8)' }, { boxShadow: 'inset 0 0 0 0 rgba(200,70,107,0)' }], { duration: 420, easing: 'ease-out' });
+}
+function pulsAdr() {                           // cât ține adrenalina, fiecare bătaie se vede pe marginea ecranului
+  $('evMargine').animate([{ boxShadow: 'inset 0 0 0 5px rgba(200,70,107,.55)' }, { boxShadow: 'inset 0 0 0 0 rgba(200,70,107,0)' }], { duration: 300, easing: 'ease-out' });
+}
+function plusAici(xL, yL, pts, cul) {           // „+30” care se ridică din colonie
+  var el = document.createElement('div'); el.className = 'evPlus'; el.textContent = '+' + pts; el.style.color = cul;
+  el.style.left = xL * SC + 'px'; el.style.top = yL * SC + 'px'; document.body.appendChild(el);
+  el.animate([{ transform: 'translate(-50%,-30%) scale(.6)', opacity: 0 }, { transform: 'translate(-50%,-90%) scale(1.1)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-190%)', opacity: 0 }],
+    { duration: 900, easing: 'ease-out' }).onfinish = function () { el.remove(); };
+}
+function plusLaScor(xL, yL, pts, cul) {         // „+30” care zboară în scorul de sus
+  var el = document.createElement('div'); el.className = 'evPlus'; el.textContent = '+' + pts; el.style.color = cul;
+  el.style.left = xL * SC + 'px'; el.style.top = yL * SC + 'px'; document.body.appendChild(el);
+  var h = $('hScor').getBoundingClientRect(), dx = h.left + h.width / 2 - xL * SC, dy = h.top + h.height / 2 - yL * SC;
+  EVS.inZbor = (EVS.inZbor || 0) + pts; var st = EVS;
+  el.animate([{ transform: 'translate(-50%,-50%) scale(.6)', opacity: 0 }, { transform: 'translate(-50%,-110%) scale(1.15)', opacity: 1, offset: .22 },
+    { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(.7)', opacity: 1 }], { duration: 720, easing: 'cubic-bezier(.45,0,.6,1)' })
+    .onfinish = function () {
+      el.remove(); if (st !== EVS) return;
+      EVS.inZbor -= pts; G.total += pts; scorHud(); sunet.bifa();
+      var hs = $('hScor'); hs.classList.remove('bump'); void hs.offsetWidth; hs.classList.add('bump');
+    };
+}
+function numaraText(el, de, la, dur, fmt, gata) {
+  var t0 = acum(); fmt = fmt || function (v) { return v; };
+  (function pas() {
+    var k = Math.min(1, (acum() - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmt(Math.round(de + (la - de) * e));
+    if (k < 1) requestAnimationFrame(pas); else if (gata) gata();
+  })();
+}
+
+/* ---------- ce desenează lumea în timpul evenimentelor ---------- */
+// pixeli de cerneală pe o linie (crăpături)
+function liniePx(x0, y0, x1, y1, cul, dy) {
+  var n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) | 0; cx.fillStyle = cul;
+  for (var i = 0; i <= n; i++) { var u = n ? i / n : 0; cx.fillRect(Math.round(x0 + (x1 - x0) * u), Math.round(y0 + (y1 - y0) * u) + (dy || 0), 1, 1); }
+}
+function bilaApa(xc, yc, r) {                    // o picătură rotundă (transpirație)
+  var R = Math.round(r);
+  for (var d = -R; d <= R; d++) {
+    var hw = Math.floor(Math.sqrt(Math.max(0, r * r - d * d)) + .3);
+    cx.fillStyle = '#3e6f86'; cx.fillRect(xc - hw - 1, yc + d, 1, 1); cx.fillRect(xc + hw + 1, yc + d, 1, 1);
+    cx.fillStyle = '#c6e6f0'; cx.fillRect(xc - hw, yc + d, hw * 2 + 1, 1);
+  }
+  cx.fillStyle = '#3e6f86'; cx.fillRect(xc - 1, yc - R - 1, 3, 1);
+  cx.fillStyle = '#ffffff'; cx.fillRect(xc - Math.max(1, R >> 1), yc - Math.max(1, R >> 1), 1, 1);
+}
+var FORME = { coc: ['.ooo.', 'ohffo', 'offfo', 'offfo', '.ooo.'], bacil: ['.ooooooo.', 'ohhfffffo', 'offfffffo', '.ooooooo.'] };
+var LIMITA_COL = { C: 5, X: 4, R: 3, D: 3, L: 3 };   // câte celule ajunge să aibă o colonie
+var FORMA_TR = { C: 'coc', X: 'bacil', R: 'spiril', D: 'strepto', L: 'stafilo' };   // forma bacteriei după raritate
+function sablon(rows, X, Y, cf, cl) {
+  var h = rows.length, w = rows[0].length, x0 = X - (w >> 1), y0 = Y - (h >> 1);
+  for (var j = 0; j < h; j++) for (var i = 0; i < w; i++) {
+    var ch = rows[j][i]; if (ch === '.') continue;
+    cx.fillStyle = ch === 'o' ? '#1e1a2e' : ch === 'h' ? cl : cf; cx.fillRect(x0 + i, y0 + j, 1, 1);
+  }
+}
+function desCelula(c, X, Y) {                     // pe grila de 2 px, ca tardigradul
+  cx.save(); cx.translate(X, Y); cx.scale(2, 2); X = 0; Y = 0;
+  cx.globalAlpha = c.alfa == null ? 1 : c.alfa;
+  if (c.f === 'coc') sablon(FORME.coc, X, Y, c.cf, c.cl);
+  else if (c.f === 'bacil') {
+    cx.fillStyle = 'rgba(30,26,46,.7)';                                            // flagelul bate
+    for (var i = 1; i <= 5; i++) cx.fillRect(X - 4 - i, Y + Math.round(Math.sin(A.t * 14 + i * 1.3 + c.ph) * 1.2), 1, 1);
+    sablon(FORME.bacil, X, Y, c.cf, c.cl);
+  } else if (c.f === 'spiril') {
+    for (var k = 0; k < 12; k++) {
+      var yy = Y + Math.round(Math.sin(k * .85 + A.t * 6 + c.ph) * 1.6);
+      cx.fillStyle = '#1e1a2e'; cx.fillRect(X - 6 + k, yy - 1, 1, 4);
+      cx.fillStyle = k % 4 === 1 ? c.cl : c.cf; cx.fillRect(X - 6 + k, yy, 1, 2);
+    }
+  } else if (c.f === 'strepto') {
+    for (var q = 0; q < 4; q++) sablon(FORME.coc, X - 6 + q * 4, Y + Math.round(Math.sin(q * 1.4 + A.t * 3 + c.ph) * 1.2), c.cf, c.cl);
+  } else if (c.f === 'stafilo') {
+    [[-2, -2], [2, -3], [-4, 1], [1, 1], [4, 2], [-1, 4]].forEach(function (p) { sablon(FORME.coc, X + p[0], Y + p[1], c.cf, c.cl); });
+  }
+  cx.restore();
+}
+function pozCelula(c, ts) {
+  var hx = c.hx, hy = c.hy, m = EVS.macro;
+  if (c.sep) { var k = Math.min(1, (ts - c.sep.t0) / 380), e = 1 - Math.pow(1 - k, 3); hx = c.sep.x0 + (c.hx - c.sep.x0) * e; hy = c.sep.y0 + (c.hy - c.sep.y0) * e; if (k >= 1) c.sep = null; }
+  var x = hx + Math.sin(A.t * c.w + c.ph) * 1.6, y = hy + Math.cos(A.t * c.w * .8 + c.ph) * 1.1;
+  if (c.vine) {
+    var k2 = Math.max(0, Math.min(1, (ts - c.vine.t0) / c.vine.dur)), e2 = 1 - Math.pow(1 - k2, 3);
+    x = c.vine.x0 + (x - c.vine.x0) * e2; y = c.vine.y0 + (y - c.vine.y0) * e2 + Math.sin(k2 * Math.PI) * c.vine.arc;
+    if (k2 > 0 && k2 < 1 && Math.random() < .5) A.part.push({ x: W / 2 + x, y: A.scafY - 3 + y, vx: (Math.random() - .5) * 6, vy: -4, t: 0, v: .45, cul: c.cl, m: 1 });
+    if (k2 >= 1) { var f = c.vine.gata; c.vine = null; if (f) f(); }
+  }
+  if (c.trage && m) { var k3 = Math.max(0, Math.min(1, (ts - c.trage.t0) / 220)); x = c.trage.x0 + (m.x - c.trage.x0) * k3; y = c.trage.y0 + (m.y - c.trage.y0) * k3; c.alfa = 1 - k3 * .7; if (k3 >= 1) c.mancat = true; }
+  if (c.wig) { if (ts - c.wig < 420) x += Math.sin((ts - c.wig) * .06) * 2; else c.wig = 0; }
+  c.x = x; c.y = y;
+}
+function celulaNoua(o) {
+  var c = { w: .8 + Math.random() * .9, ph: Math.random() * 7 };
+  for (var k in o) c[k] = o[k];
+  c.x = c.hx; c.y = c.hy; EVS.celule.push(c); return c;
+}
+function divide(c) {                // diviziune directă: celula se dedublează și cele două se despart
+  if (!c || c.mancat || EVS.id !== 'cultura') return null;
+  var a = Math.random() * 7, d = c.f === 'coc' ? 6 : 9, x0 = c.hx, y0 = c.hy;
+  if (c.col) {                                   // o colonie se întinde în jurul centrului ei, nu într-o singură direcție
+    var n = c.col.celule.length; a = n * 2.39996 + c.col.cx_; d = (c.f === 'coc' ? 6 : 10) + Math.sqrt(n) * 3;
+    x0 = c.col.cx_; y0 = c.col.cy_;
+  }
+  c.hx = x0 - Math.cos(a) * d; c.hy = y0 - Math.sin(a) * d * .7; c.sep = { t0: acum(), x0: x0, y0: y0 };
+  var c2 = celulaNoua({ hx: x0 + Math.cos(a) * d, hy: y0 + Math.sin(a) * d * .7, f: c.f, cf: c.cf, cl: c.cl, col: c.col, sep: { t0: acum(), x0: x0, y0: y0 } });
+  if (c.col) c.col.celule.push(c2);
+  sunet.diviziune();
+  return c2;
+}
+
+function evInapoi(ts, dt, vy) {
+  // firul de păr de deasupra pielii: la adrenalină se ridică (piloerecție) și apare pielea de găină
+  A.par += (A.parTinta - A.par) * Math.min(1, dt * (A.parTinta > A.par ? 16 : 1.6));
+  var fx0 = Math.max(18, Math.floor(W * .12));
+  if (A.par > .01 && PAR_FOND && vy(0) > 0 && vy(-70) < H) {
+    cx.drawImage(PAR_FOND, fx0 - 2, vy(-70));
+    var mh = Math.round(A.par * 2.4);
+    if (mh > 0) for (var bx = 6 + (fx0 % 17); bx < W + 4; bx += 17) {
+      cx.fillStyle = '#cd8a80'; cx.fillRect(bx - 3, vy(0) - mh, 7, mh); if (mh > 1) cx.fillRect(bx - 2, vy(0) - mh - 1, 5, 1);
+      cx.fillStyle = '#b5736b'; cx.fillRect(bx - 2, vy(0) - mh - (mh > 1 ? 1 : 0), 5, 1);
+    }
+    for (var py0 = -70; py0 < 0; py0++) {
+      var u = -py0 / 70, ind = u * u * 9 * (1 - A.par) + Math.sin(A.t * 7 + u * 5) * u * 1.2 * A.par;
+      var px = fx0 + Math.round(ind);
+      cx.fillStyle = '#5a3a28'; cx.fillRect(px, vy(py0), 2, 1);
+      cx.fillStyle = '#8a5a3e'; cx.fillRect(px, vy(py0), 1, 1);
+    }
+  }
+  if (EVS.id === 'adrenalina' || EVS.sud) {
+    // transpirație: picături urcă pe canalul glandei și ies prin por
+    var gx = Math.floor(W * .84);
+    if (EVS.sudoareOn && ts - (EVS.ultSud || 0) > 480) { EVS.ultSud = ts; (EVS.sud = EVS.sud || []).push({ y: 386 }); }
+    EVS.sud = (EVS.sud || []).filter(function (q) { q.y -= 175 * dt; if (q.y <= 0) { EVS.pora = Math.min(3.6, (EVS.pora || 0) + .9); return false; } return true; });
+    EVS.sud.forEach(function (q) {
+      var yy = vy(q.y); if (yy < -3 || yy > H + 3) return;
+      var xx = Math.round(gx + Math.sin(q.y * .15) * 2);
+      cx.fillStyle = '#d8eff6'; cx.fillRect(xx - 1, yy - 1, 3, 3); cx.fillStyle = '#3e6f86'; cx.fillRect(xx - 1, yy + 2, 3, 1);
+    });
+    if ((EVS.pora || 0) > .3) {
+      var by = vy(0), r = EVS.pora;
+      if (by > -8 && by < H + 8) bilaApa(gx, by - Math.round(r) - 1, r);
+      if (EVS.pora >= 3.6) { EVS.pora = 0; for (var i = 0; i < 7; i++) A.part.push({ x: gx, y: -4, vx: (Math.random() - .5) * 40, vy: -20 - Math.random() * 20, t: 0, v: .6, cul: '#a9d6e5', m: 1 }); }
+    }
+  }
+  // bacteriile (cultură): stau în jurul tardigradului, vin după el când coboară și coloniile cresc cât ține runda
+  if (EVS.colonii && G.faza === 'joc' && ts - (EVS.ultDiv || 0) > 650) {
+    EVS.ultDiv = ts;
+    var crest = EVS.colonii.filter(function (k) { return k.gata && k.celule.length < LIMITA_COL[k.t]; });
+    if (crest.length) { var kc = crest[Math.floor(Math.random() * crest.length)]; divide(kc.celule[Math.floor(Math.random() * kc.celule.length)]); }
+  }
+  if (EVS.celule) {
+    var bx0 = W / 2, by0 = vy(A.scafY) - 3;
+    EVS.celule.forEach(function (c) { if (c.mancat) return; pozCelula(c, ts); desCelula(c, Math.round(bx0 + c.x), Math.round(by0 + c.y)); });
+  }
+}
+
+// rândurile din afara cercului R (centrul e tardigradul): aici e uscat
+function randuriAfara(R, xc, yc) {
+  for (var y = 0; y < H; y++) {
+    var d = y + .5 - yc, h = R * R - d * d;
+    if (h <= 0) { cx.fillRect(-2, y, W + 4, 1); continue; }
+    var hw = Math.sqrt(h), x0 = Math.round(xc - hw), x1 = Math.round(xc + hw);
+    if (x0 > -2) cx.fillRect(-2, y, x0 + 2, 1);
+    if (x1 < W + 2) cx.fillRect(x1, y, W + 2 - x1, 1);
+  }
+}
+function genCrapaturi(yc) {        // rețea de crăpături, ca în pământul uscat (coordonate față de tardigrad)
+  var v = [], rnd = Math.random;
+  for (var k = 0; k < 52; k++) {
+    var x = (rnd() - .5) * W, y = rnd() * H - yc, a = rnd() * 7, pts = [[x, y]], n = 3 + Math.floor(rnd() * 5);
+    for (var j = 0; j < n; j++) {
+      a += (rnd() - .5) * 1.5; x += Math.cos(a) * (3 + rnd() * 4); y += Math.sin(a) * (3 + rnd() * 4); pts.push([x, y]);
+      if (rnd() < .28) { var b = a + (rnd() < .5 ? 1 : -1) * (.8 + rnd() * .6), L_ = 3 + rnd() * 4; v.push([[x, y], [x + Math.cos(b) * L_, y + Math.sin(b) * L_]]); }
+    }
+    v.push(pts);
+  }
+  return v;
+}
+function seceta(ts, dt, vy) {
+  var yc = vy(A.scafY) - 3, xc = W / 2, Rf = Math.hypot(W / 2 + 2, Math.max(yc, H - yc)) + 3;
+  var ud = EVS.ud || 0, inel = false, an = EVS.anim;
+  if (EVS.refac) {
+    var k0 = Math.min(1, (ts - EVS.refac.t0) / 620); ud = EVS.refac.de * Math.pow(1 - k0, 2); inel = true;
+    if (k0 >= 1) { EVS.refac = null; ud = 0; }
+  } else if (an) {
+    var k = Math.max(0, Math.min(1, (ts - an.t0) / an.dur)), e = 1 - Math.pow(1 - k, 2);
+    ud = an.de + (an.la - an.de) * e; inel = !!an.inel && k > 0;
+    if (k >= 1) { EVS.ud = an.la; EVS.anim = null; }
+  } else if (G.faza === 'joc' && EVS.id === 'criptobioza') {
+    var f = Math.max(0, Math.min(1, (G.sec - (acum() - G.tStart) / 1000) / G.sec));   // seceta înaintează cu timpul
+    ud = 1 - (.06 + (G.evFolosit ? .94 : .78) * Math.pow(f, .9)); EVS.ud = ud;
+  }
+  EVS.udCur = ud;
+  if (ud > .002) {
+    var R = Rf * (1 - ud);
+    cx.fillStyle = '#808080'; cx.globalCompositeOperation = 'saturation'; randuriAfara(R, xc, yc);
+    cx.globalCompositeOperation = 'color'; cx.globalAlpha = .5; cx.fillStyle = '#b48a55'; randuriAfara(R, xc, yc);
+    cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over';
+    if (EVS.crapaturi) EVS.crapaturi.forEach(function (lin) {
+      for (var i = 1; i < lin.length; i++) {
+        var a = lin[i - 1], b = lin[i];
+        if (Math.hypot((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) < R + 1) continue;
+        cx.globalAlpha = .6; liniePx(xc + a[0], yc + a[1], xc + b[0], yc + b[1], '#f2e3c4', 1);
+        cx.globalAlpha = 1; liniePx(xc + a[0], yc + a[1], xc + b[0], yc + b[1], '#4f3a26');
+      }
+    });
+    if (inel && R > 1) {                         // frontul de apă: un inel care împinge seceta înapoi
+      var n = Math.max(20, Math.round(R * 6.3));
+      for (var j = 0; j < n; j++) {
+        var u = j / n * 6.2832, x = Math.round(xc + Math.cos(u) * R), y = Math.round(yc + Math.sin(u) * R);
+        if (x < -2 || x > W + 1 || y < -2 || y > H + 1) continue;
+        cx.fillStyle = '#c6e6f0'; cx.fillRect(x - 1, y - 1, 2, 2);
+        cx.fillStyle = '#3e6f86'; cx.fillRect(Math.round(xc + Math.cos(u) * (R - 2.5)), Math.round(yc + Math.sin(u) * (R - 2.5)), 1, 1);
+      }
+    }
+  }
+  if (EVS.id !== 'criptobioza') return;
+  // vântul uscat
+  if (ts - EVS.t0 < 1500 && Math.random() < .75) (EVS.vant = EVS.vant || []).push({ x: -14, y: Math.random() * H, l: 4 + Math.random() * 9, v: 170 + Math.random() * 130 });
+  EVS.vant = (EVS.vant || []).filter(function (w) { w.x += w.v * dt; return w.x < W + 16; });
+  cx.fillStyle = 'rgba(246,236,214,.8)'; EVS.vant.forEach(function (w) { cx.fillRect(Math.round(w.x), Math.round(w.y), Math.round(w.l), 1); });
+  // vaporii care se strâng în picătura de rezervă
+  var ry = vy(A.scafY - 30);
+  if (EVS.vapori) {
+    var kv = Math.min(1, (ts - EVS.vapori.t0) / 600), ev = kv * kv;
+    cx.fillStyle = '#c6e6f0';
+    EVS.vapori.p.forEach(function (p) { cx.fillRect(Math.round(xc + p[0] * (1 - ev)), Math.round(ry + p[1] * (1 - ev)), 1, 1); });
+  }
+  // picătura de rezervă: plutește deasupra tardigradului cât ține runda
+  var P = EVS.picRez;
+  if (P) {
+    var kp = Math.min(1, (ts - P.t0) / 240), sc = kp < 1 ? .4 + .6 * (1 + 2.2 * Math.pow(kp - 1, 3) + 1.2 * Math.pow(kp - 1, 2)) : 1, al = 1, sus = 0;
+    if (P.pleaca) { var kl = Math.min(1, (ts - P.pleaca) / 500); al = 1 - kl; sus = kl * 8; if (kl >= 1) EVS.picRez = null; }
+    var wp = Math.max(2, Math.round(14 * sc)), hp = Math.max(2, Math.round(18 * sc)), bob = Math.round(Math.sin(A.t * 2.2) * 1.5);
+    var tr_ = P.tremura ? Math.round((Math.random() - .5) * 2.4) : 0;
+    cx.globalAlpha = al; cx.drawImage(SP.APA, Math.round(xc - wp / 2) + tr_, Math.round(ry + bob - hp / 2 - sus), wp, hp); cx.globalAlpha = 1;
+  }
+  // picătura care cade, inelul și stropii
+  if (EVS.pic) {
+    var kf = Math.min(1, (ts - EVS.pic.t0) / EVS.pic.dur);
+    cx.drawImage(SP.APA, Math.round(xc - 7), vy(EVS.pic.y0 + (EVS.pic.y1 - EVS.pic.y0) * kf * kf) - 18, 14, 18);
+  }
+  if (EVS.inelPic) {
+    var ik = (ts - EVS.inelPic.t0) / 420;
+    if (ik < 1) { cx.globalAlpha = 1 - ik; cx.strokeStyle = '#3e6f86'; cx.lineWidth = 1; cx.beginPath(); cx.ellipse(xc, vy(EVS.inelPic.y) + .5, 3 + ik * 14, 1 + ik * 4, 0, 0, 7); cx.stroke(); cx.globalAlpha = 1; }
+    else EVS.inelPic = null;
+  }
+  EVS.apa = (EVS.apa || []).filter(function (q) { q.t += dt; return q.t < .55; });
+  EVS.apa.forEach(function (q) { q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 260 * dt; cx.globalAlpha = 1 - q.t / .55; cx.fillStyle = '#a9d6e5'; cx.fillRect(Math.round(q.x), vy(q.y), 2, 2); });
+  cx.globalAlpha = 1;
+}
+
+// macrofagul: o celulă care se întinde cu pseudopode și înghite bacteriile (fagocitoză)
+function desMacrofag(X, Y, m, ts) {               // pe grila de 2 px: ~44 px, mai mare decât tardigradul
+  cx.save(); cx.translate(X, Y); cx.scale(2, 2); X = 0; Y = 0;
+  var R0 = 11, P = 8 * m.ps, th = m.dir, ext = R0 + 11, ins = [], mar = [];
+  for (var yy = -ext; yy <= ext; yy++) for (var xx = -ext; xx <= ext; xx++) {
+    var d = Math.hypot(xx, yy); if (d > ext) continue;
+    var a = Math.atan2(yy, xx), da = Math.atan2(Math.sin(a - th), Math.cos(a - th));
+    var r = R0 * (1 + .1 * Math.sin(3 * a + ts * .004) + .06 * Math.sin(5 * a - ts * .006)) + P * Math.exp(-da * da / .22) + 3.5 * m.ps * Math.exp(-Math.pow(Math.abs(da) - .9, 2) / .05);
+    if (d < r - 1) ins.push(xx, yy); else if (d < r) mar.push(xx, yy);
+  }
+  var i;
+  cx.fillStyle = 'rgba(30,26,46,.35)'; for (i = 0; i < mar.length; i += 2) cx.fillRect(X + mar[i] + 1, Y + mar[i + 1] + 1, 1, 1);   // umbra
+  cx.fillStyle = '#ead9f1'; for (i = 0; i < ins.length; i += 2) cx.fillRect(X + ins[i], Y + ins[i + 1], 1, 1);
+  cx.fillStyle = '#6b3f8c'; for (i = 0; i < mar.length; i += 2) cx.fillRect(X + mar[i], Y + mar[i + 1], 1, 1);
+  // granule, vacuole (ce a mâncat), nucleul
+  for (i = 0; i < 6; i++) { var ga = i * 1.05 + ts * .0007; cx.fillStyle = '#c3a2dc'; cx.fillRect(Math.round(X + Math.cos(ga) * 6.5), Math.round(Y + Math.sin(ga) * 5.5), 1, 1); }
+  m.vac = m.vac.filter(function (v) { return ts - v.t0 < 1400; });
+  m.vac.forEach(function (v, j) {
+    var kv = (ts - v.t0) / 1400, vx = Math.round(X + Math.cos(j * 2.4 + 1) * 4), vy_ = Math.round(Y + Math.sin(j * 2.4 + 1) * 3);
+    cx.globalAlpha = 1 - kv; cx.fillStyle = '#6b3f8c'; cx.fillRect(vx - 2, vy_ - 1, 5, 3); cx.fillRect(vx - 1, vy_ - 2, 3, 5); cx.fillStyle = v.cul; cx.fillRect(vx - 1, vy_ - 1, 3, 3); cx.globalAlpha = 1;
+  });
+  var nx = Math.round(X - Math.cos(th) * 2.5), ny = Math.round(Y - Math.sin(th) * 2.5);
+  cx.fillStyle = '#5b2f86'; cx.fillRect(nx - 3, ny - 2, 7, 4); cx.fillRect(nx - 2, ny - 3, 5, 6);
+  cx.fillStyle = '#8b5cc4'; cx.fillRect(nx - 2, ny - 1, 5, 2); cx.fillStyle = '#ead9f1'; cx.fillRect(nx, ny - 1, 1, 1);
+  cx.restore();
+}
+function macrofag(ts, dt, vy) {
+  var m = EVS.macro; if (!m) return;
+  var X0 = W / 2, Y0 = vy(A.scafY) - 3, tinta = m.tinte[0];
+  if (m.faza === 'merge') {
+    var tx = tinta ? tinta.cx_ : -W / 2 - 80, ty = tinta ? tinta.cy_ : 6;   // pleacă de tot din ecran
+    var dx = tx - m.x, dy = ty - m.y, d = Math.hypot(dx, dy), v = tinta ? 230 : 190;
+    if (d > .5) m.dir = Math.atan2(dy, dx);
+    m.ps += (.35 - m.ps) * Math.min(1, dt * 8);
+    if (!tinta && m.x < -W / 2 - 52) { EVS.macro = null; if (m.gata) m.gata(); return; }
+    if (tinta && d < 5) {
+      m.faza = 'inghite'; m.t0 = ts;
+      tinta.celule.forEach(function (c) { if (!c.mancat) c.trage = { t0: ts, x0: c.x, y0: c.y }; });
+    } else { m.x += dx / Math.max(d, .001) * Math.min(d, v * dt); m.y += dy / Math.max(d, .001) * Math.min(d, v * dt); }
+    EVS.celule.forEach(function (c) { if (!c.col && !c.trage && !c.mancat && Math.hypot(c.x - m.x, c.y - m.y) < 26) c.trage = { t0: ts, x0: c.x, y0: c.y }; });
+  } else {
+    var k = (ts - m.t0) / 260;
+    m.ps = .35 + Math.sin(Math.min(1, k) * Math.PI) * .9;
+    if (k >= .55 && !tinta.mancat) {
+      tinta.mancat = true; sunet.inghite();
+      m.vac.push({ t0: ts, cul: tinta.cul });
+      plusLaScor(X0 + m.x, Y0 + m.y - 22, tinta.pts, tinta.cul);
+    }
+    if (k >= 1) {
+      m.tinte.shift(); m.faza = 'merge';
+      if (!m.tinte.length) EVS.celule.forEach(function (c) { if (!c.mancat && !c.trage) c.trage = { t0: ts + Math.random() * 160, x0: c.x, y0: c.y }; });
+    }
+  }
+  desMacrofag(Math.round(X0 + m.x), Math.round(Y0 + m.y), m, ts);
+}
+
+function evFata(ts, dt, vy) {
+  if (EVS.id === 'adrenalina') {
+    // molecule de adrenalină aduse de sânge, curg peste tot
+    var rit = ts < (EVS.molecPana || 0) ? 38 : (G.faza === 'joc' ? 360 : 1e9);
+    if (ts - (EVS.ultMol || 0) > rit) { EVS.ultMol = ts; (EVS.mol = EVS.mol || []).push({ x: -3 - Math.random() * 10, y: Math.random() * H * .92, vx: 50 + Math.random() * 45, vy: 10 + Math.random() * 20, t: 0, v: 3.6, ph: Math.random() * 7 }); }
+    EVS.mol = (EVS.mol || []).filter(function (q) { q.t += dt; return q.t < q.v && q.x < W + 4; });
+    EVS.mol.forEach(function (q) {
+      q.x += q.vx * dt; q.y += q.vy * dt; var yy = Math.round(q.y + Math.sin(q.t * 5 + q.ph) * 2);
+      var qx = Math.round(q.x);
+      cx.globalAlpha = Math.min(1, (q.v - q.t) / .4);
+      cx.fillStyle = '#7a3a12'; cx.fillRect(qx - 1, yy, 5, 3); cx.fillRect(qx, yy - 1, 3, 5);
+      cx.fillStyle = '#f0a040'; cx.fillRect(qx, yy, 3, 3); cx.fillStyle = '#ffe1a6'; cx.fillRect(qx, yy, 1, 1);
+    });
+    cx.globalAlpha = 1;
+  }
+  if (EVS.id === 'criptobioza' || EVS.refac) seceta(ts, dt, vy);
+  if (EVS.macro) macrofag(ts, dt, vy);
+}
+
+/* ---------- intrările (cât stă titlul pe ecran) ---------- */
+var INTRO = {
+  adrenalina: function () {
+    EVS.molecPana = acum() + 1400;
+    [180, 760, 1180, 1520, 1800, 2060].forEach(function (ms, i) {
+      evDupa(ms, function () { bataieEv(i < 2 ? 1 : .65); if (i === 0) { A.vitezaTinta = 2.6; sunet.ritm(40); EVS.tremura = true; } });
+    });
+    evDupa(430, function () { A.parTinta = 1; sunet.par(); EVS.sudoareOn = true; });
+  },
+  criptobioza: function () {
+    EVS.crapaturi = genCrapaturi(Math.round(A.scafY - A.cam) - 3);
+    sunet.vant();
+    EVS.anim = { de: 0, la: .16, t0: acum() + 350, dur: 1000 };
+    evDupa(900, function () { A.forta = 'TH'; sunet.usuca(); });
+    evDupa(1400, function () { A.forta = null; A.sc = 1.08; setTimeout(function () { A.sc = 1; }, 120); });
+    evDupa(1450, function () {
+      var p = []; for (var i = 0; i < 12; i++) { var u = Math.random() * 7, r = 14 + Math.random() * 18; p.push([Math.cos(u) * r, Math.sin(u) * r * .7]); }
+      EVS.vapori = { t0: acum(), p: p };
+    });
+    evDupa(2050, function () { EVS.vapori = null; EVS.picRez = { t0: acum() }; sunet.plink(); });
+  },
+  cultura: function () {
+    EVS.celule = []; EVS.colonii = [];
+    sunet.inot();
+    [[-1, -.4, -.55], [1, .3, 2.6], [-1, .8, 3.95]].forEach(function (p, i) {
+      var hx = Math.cos(p[2]) * 66, hy = Math.sin(p[2]) * 40;
+      celulaNoua({ hx: hx, hy: hy, f: 'bacil', cf: '#9b6fd6', cl: '#e6d6fb', vine: { t0: acum() + 250 + i * 220, dur: 1100, x0: p[0] * (W / 2 + 16), y0: hy + p[1] * 20, arc: -6 } });
+    });
+    evDupa(1700, function () { EVS.celule.slice(0, 3).forEach(function (c, i) { evDupa(i * 170, function () { divide(c); }); }); });
+  }
+};
+
 function runda() {
   var c = G.cats[G.i];
   G.faza = 'numaratoare'; G.pend = null;
   G.rundaCur = { id: c.id, q: c.q, ans: null, t: null, pts: 0, nou: false, incercari: [] };
-  $('iNr').textContent = 'Categoria ' + (G.i + 1) + ' din ' + G.n;
+  evCurata();
+  G.ev = alegeEv(G.i);
+  var E = G.ev && EVENIMENTE[G.ev];
+  $('iNr').innerHTML = 'Categoria ' + (G.i + 1) + ' din ' + G.n + (E ? ' · <span style="color:' + E.hartie + '">' + E.mic + '</span>' : '');
   $('iText').textContent = c.q;
-  arata('card', false); arata('intrebare', true); arata('bara', false); arata('numar', true);
-  $('intrebare').classList.remove('intra'); void $('intrebare').offsetWidth; $('intrebare').classList.add('intra');
+  arata('card', false); arata('bara', false);
   A.linii = 0; A.capsula = null;
   if (G.i === 0) A.scafTinta = 8;              // primul plonjon în piele
   desenRunde();
+  if (E) {
+    G.nrEv++; G.rundaCur.ev = G.ev; G.faza = 'eveniment';
+    arata('intrebare', false); arata('numar', false);
+    EVS.id = G.ev; EVS.t0 = acum();
+    titluEv(G.ev); INTRO[G.ev]();
+    evDupa(2500, numaratoare);
+  } else numaratoare();
+}
+function numaratoare() {
+  G.faza = 'numaratoare';
+  arata('intrebare', true); arata('numar', true);
+  $('intrebare').classList.remove('intra'); void $('intrebare').offsetWidth; $('intrebare').classList.add('intra');
   var n = 3; $('numarN').textContent = n; sunet.tic(false);
   var iv = setInterval(function () {
     n--;
@@ -1142,25 +1669,150 @@ function runda() {
 }
 
 function pornesteCeas() {
-  G.faza = 'joc'; G.tStart = performance.now(); G.ultimTic = SECUNDE;
+  G.faza = 'joc'; G.sec = SECUNDE; G.tStart = acum(); G.ultimTic = SECUNDE; G.ceasFix = false; G.arcFix = false;
   arata('numar', false); arata('bara', true);
   $('mesaj').innerHTML = ''; var inp = $('rasp'); inp.value = ''; inp.disabled = false; inp.focus();
+  if (G.ev === 'adrenalina') adrenalinaCeas();
   bucla();
 }
 function bucla() {
   if (G.faza !== 'joc') return;
-  var ramas = SECUNDE - (performance.now() - G.tStart) / 1000;
+  var ramas = G.sec - (acum() - G.tStart) / 1000;
   var arc = document.querySelector('#ceas .arc'), Lc = 2 * Math.PI * 21;
-  arc.style.strokeDasharray = Lc; arc.style.strokeDashoffset = Lc * (1 - Math.max(0, ramas) / SECUNDE);
+  if (!G.arcFix) { arc.style.strokeDasharray = Lc; arc.style.strokeDashoffset = Lc * (1 - Math.max(0, Math.min(ramas, SECUNDE)) / SECUNDE); }   // cercul întreg = 25 s
   var sec = Math.max(0, Math.ceil(ramas));
-  $('ceasN').textContent = sec; $('ceas').classList.toggle('putin', ramas <= 5);
+  if (!G.ceasFix) $('ceasN').textContent = sec;
+  $('ceas').classList.toggle('putin', ramas <= 5);
   if (ANIM.pulsFinal) document.body.classList.toggle('urgent', ramas <= 5 && ramas > 0);
   if (sec < G.ultimTic && sec <= 5 && sec > 0) sunet.tic(true);
   G.ultimTic = sec;
   // inima bate tot mai repede pe măsură ce se scurge timpul
-  sunet.urgenta(Math.pow(1 - Math.max(0, ramas) / SECUNDE, 1.6));
-  if (ramas <= 0) return expirat();
+  sunet.urgenta(Math.pow(1 - Math.max(0, Math.min(1, ramas / G.sec)), 1.6));
+  if (ramas <= 0) {
+    if (G.ev === 'criptobioza' && !G.evFolosit) return criptobioza();
+    if (G.ev === 'cultura' && EVS.colonii && EVS.colonii.length) return finalCultura();
+    return expirat();
+  }
   requestAnimationFrame(bucla);
+}
+
+/* ---------- 1 · Adrenalină: trei bătăi de inimă dau ceasul înapoi, de la 25 la 15 ---------- */
+function adrenalinaCeas() {
+  var arc = document.querySelector('#ceas .arc'), Lc = 2 * Math.PI * 21;
+  G.sec = 15; G.ceasFix = true; G.arcFix = true; G.ultimTic = 15;
+  G.tStart = acum() + 780;
+  arc.style.strokeDasharray = Lc; arc.style.strokeDashoffset = 0; $('ceasN').textContent = SECUNDE; $('ceas').classList.remove('putin');
+  [[160, 22], [470, 18], [760, 15]].forEach(function (p) {
+    evDupa(p[0], function () {
+      if (G.faza !== 'joc') return;
+      bataieEv(.8);
+      var de = parseFloat(arc.style.strokeDashoffset) || 0, la = Lc * (1 - p[1] / SECUNDE);
+      arc.animate([{ strokeDashoffset: de }, { strokeDashoffset: la }], { duration: 170, easing: 'ease-out' });
+      arc.style.strokeDashoffset = la; $('ceasN').textContent = p[1];
+      var c = $('ceas'); c.classList.remove('puls'); void c.offsetWidth; c.classList.add('puls');
+    });
+  });
+  evDupa(800, function () { G.ceasFix = false; G.arcFix = false; });
+}
+
+/* ---------- 2 · Criptobioză: seceta ajunge la tardigrad, picătura cade, apa se întoarce într-un val ---------- */
+function praf() {
+  for (var i = 0; i < 9; i++) A.part.push({ x: W / 2 - 8 + Math.random() * 16, y: A.scafY - 8 + Math.random() * 6, vx: (Math.random() - .5) * 14, vy: -10 - Math.random() * 12, t: 0, v: .9, cul: '#c4a47c', m: 1 });
+}
+function criptobioza() {
+  G.faza = 'cripto'; G.evFolosit = true;
+  var inp = $('rasp'), E = EVENIMENTE.criptobioza; inp.disabled = true; mesaj('');
+  sunet.urgenta(0); document.body.classList.remove('urgent');
+  // 1 · ultimul cerc de culoare se usucă încet; tardigradul se strânge în două timpi, inima se oprește
+  EVS.anim = { de: EVS.udCur || .94, la: 1, t0: acum(), dur: 900 };
+  evDupa(350, function () { A.forta = 'TH'; sunet.usuca(); });
+  evDupa(850, function () { A.forta = 'TUN'; praf(); sunet.crapa(); A.shake = 1.2; sunet.opreste(true); });
+  // 2 · o clipă de liniște; picătura de rezervă tremură, apoi se desprinde
+  evDupa(1550, function () { if (EVS.picRez) EVS.picRez.tremura = true; sunet.plink(); });
+  evDupa(2050, function () { EVS.picRez = null; EVS.pic = { t0: acum(), dur: 600, y0: A.scafY - 30, y1: A.scafY - 9 }; });
+  // 3 · apa ajunge la el: se umflă la loc, iar culoarea se întoarce într-un val
+  evDupa(2650, function () {
+    EVS.pic = null; sunet.picatura(); EVS.inelPic = { t0: acum(), y: A.scafY - 9 };
+    for (var i = 0; i < 8; i++) { var u = Math.PI + (i / 7) * Math.PI; EVS.apa.push({ x: W / 2, y: A.scafY - 10, vx: Math.cos(u) * (36 + Math.random() * 36), vy: Math.sin(u) * 72 - 24, t: 0 }); }
+    A.forta = 'TH'; A.sc = 1.2;
+    evDupa(160, function () { A.sc = 1.08; });
+    evDupa(340, function () { A.forta = null; A.sc = 1; sunet.opreste(false); });
+    EVS.anim = { de: 1, la: 0, t0: acum(), dur: 1400, inel: true }; sunet.val();
+  });
+  // 4 · „Timp extra”, anunțat ca titlul, iar ceasul se umple cu 10 secunde, în culoarea criptobiozei
+  evDupa(3150, function () {
+    arataTitlu('Timp extra', '+10 secunde · o singură dată', E.cul, 1700, true);
+    evDupa(180, function () { sunet.stampila(); A.shake = Math.max(A.shake, 1.6); });
+    sunet.umple();
+    var arc = document.querySelector('#ceas .arc'), Lc = 2 * Math.PI * 21;
+    $('ceas').classList.remove('putin'); $('ceas').classList.add('extra');
+    arc.animate([{ strokeDashoffset: Lc }, { strokeDashoffset: Lc * (1 - 10 / SECUNDE) }], { duration: 900, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    arc.style.strokeDashoffset = Lc * (1 - 10 / SECUNDE);
+    G.ceasFix = true; numaraText($('ceasN'), 0, 10, 900);
+    var sp = $('iNr').querySelector('span'); if (sp) sp.textContent = 'criptobioză · timp extra';
+  });
+  evDupa(4500, function () {
+    G.sec = 10; G.tStart = acum(); G.ultimTic = 10; G.ceasFix = false; G.faza = 'joc';
+    inp.disabled = false; inp.focus(); bucla();
+  });
+}
+
+/* ---------- 3 · Cultură bacteriană: fiecare răspuns e o colonie; la final, macrofagul le mănâncă ---------- */
+function primeste(ans) { return G.ev === 'cultura' ? colonie(ans) : accepta(ans); }
+function colonie(ans) {
+  var inp = $('rasp'), c = G.cats[G.i], t = M.treapta(ans), tr = TREPTE[t], runda_ = G.i;
+  G.pend = null; inp.value = ''; inp.focus();
+  var dup = EVS.colonii.filter(function (k) { return k.nume === ans.nume; })[0];
+  if (dup) { sunet.deja(); mesaj('„' + esc(ans.nume) + '”: l-ai dat deja'); dup.celule.forEach(function (q) { q.wig = acum(); }); return; }
+  mesaj('');
+  if (!S.atlas[c.id]) S.atlas[c.id] = {};
+  if (!ans.surpriza) { S.atlas[c.id][ans.nume] = (S.atlas[c.id][ans.nume] || 0) + 1; salveaza(); }
+  var k = EVS.colonii.length, a = -2.2 + k * 2.39996, rx = 54 + (k % 3) * 10, ry = 32 + (k % 3) * 8;
+  var dark = A.scafY > 465, cf = dark ? tr.lum : tr.cul, cl = dark ? '#ffffff' : tr.lum;
+  var col = { nume: ans.nume, t: t, pts: tr.pct, cul: cf, celule: [], cx_: Math.cos(a) * rx, cy_: Math.sin(a) * ry };
+  EVS.colonii.push(col);
+  inp.style.borderColor = tr.cul; setTimeout(function () { inp.style.borderColor = ''; }, 260);
+  var y0 = (H - 34) - (A.scafY - A.cam - 3);
+  var cel = celulaNoua({ hx: col.cx_, hy: col.cy_, f: FORMA_TR[t], cf: cf, cl: cl, col: col,
+    vine: { t0: acum(), dur: 480, x0: 0, y0: y0, arc: -20, gata: function () {
+      if (G.i !== runda_ || EVS.id !== 'cultura') return;
+      sunet.colonie(t); plusAici(W / 2 + col.cx_, (A.scafY - A.cam) - 3 + col.cy_ - 14, tr.pct, cf);
+      A.scafTinta += tr.pct * K;
+      evDupa(380, function () { divide(cel); col.gata = true; });
+    } } });
+  col.celule.push(cel);
+  sunet.inot();
+}
+function finalCultura() {
+  G.faza = 'cade';
+  $('rasp').disabled = true; arata('bara', false); mesaj('');
+  sunet.urgenta(0); document.body.classList.remove('urgent');
+  var R = G.rundaCur, best = null;
+  R.colonii = EVS.colonii.map(function (k) { return { nume: k.nume, t: k.t }; });
+  R.toate = R.colonii.map(function (k) { return k.nume; });
+  R.pts = R.colonii.reduce(function (s, k) { return s + TREPTE[k.t].pct; }, 0);
+  R.colonii.forEach(function (k) { if (!best || ORDINE_TR.indexOf(k.t) < ORDINE_TR.indexOf(best)) best = k.t; });
+  R.t = best; R.ans = R.toate.join(', ');
+  evGata(true);
+  // drumul macrofagului: mereu la cea mai apropiată colonie
+  var tinte = [], x = W / 2 + 40, y = -6, rest = EVS.colonii.slice();
+  while (rest.length) {
+    rest.sort(function (p, q) { return Math.hypot(p.cx_ - x, p.cy_ - y) - Math.hypot(q.cx_ - x, q.cy_ - y); });
+    var k = rest.shift(); tinte.push(k); x = k.cx_; y = k.cy_;
+  }
+  var st = EVS;
+  EVS.macro = { x: W / 2 + 40, y: -6, tinte: tinte, faza: 'merge', t0: acum(), ps: 0, dir: Math.PI, vac: [], gata: function () { evDupa(300, cardRunda); } };
+  sunet.inot();
+  evDupa(9000, function () {                     // plasă de siguranță
+    if (st !== EVS || !EVS.macro) return;
+    EVS.macro = null; cardRunda();
+  });
+}
+function htmlCultura(R) {
+  return '<div class="treapta" style="color:#5b3a9a">' + R.colonii.length + (R.colonii.length === 1 ? ' colonie' : ' colonii') + '</div><div class="lista">' + R.colonii.map(function (k) {
+    var tr = TREPTE[k.t];
+    return '<div><i style="background:' + tr.lum + ';border-color:' + tr.cul + '"></i><span>' + esc(k.nume) + ' <small style="color:' + tr.cul + '">' + tr.nume + '</small></span><em>+' + tr.pct + '</em></div>';
+  }).join('') + '</div><div class="total"><span>Total</span><span class="tot">+' + R.pts + '</span></div>';
 }
 
 function mesaj(html) { $('mesaj').innerHTML = html; }
@@ -1170,14 +1822,14 @@ function trimite() {
   if (G.faza !== 'joc') return;
   var inp = $('rasp'), text = inp.value.trim(), c = G.cats[G.i];
   if (!text) return;
-  if (G.pend && text === G.pend.nume) return accepta(G.pend);
+  if (G.pend && text === G.pend.nume) return primeste(G.pend);
   // surpriză: „alessia” la prima categorie, în orice mod, e mereu treapta de sus
-  if (G.i === 0 && text.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '') === 'alessia') return accepta({ nume: 'Alessia', t: 'D', legendar: true, surpriza: true });
+  if (G.i === 0 && text.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '') === 'alessia') return primeste({ nume: 'Alessia', t: 'D', legendar: true, surpriza: true });
   // cuvântul dev-ului (doar amprenta lui e în cod): orice categorie, mereu treapta de sus
-  if (hashStr(text.toLowerCase()) === 3080560123) return accepta({ nume: text, t: 'D', legendar: true, surpriza: true });
+  if (hashStr(text.toLowerCase()) === 3080560123) return primeste({ nume: text, t: 'D', legendar: true, surpriza: true });
   var r = M.propune(D, c, text);
   if (r.tip === 'gol') return;
-  if (r.tip === 'corect') return accepta(r.ans);
+  if (r.tip === 'corect') return primeste(r.ans);
   if (r.tip === 'sugestie') {
     G.pend = r.ans; inp.value = r.ans.nume; sunet.sugestie();
     mesaj('„' + esc(text) + '” → <span class="sug">„' + esc(r.ans.nume) + '”</span><span class="mic">Enter ca să confirmi, sau modifică</span>');
@@ -1200,12 +1852,13 @@ function accepta(ans) {
   if (!S.atlas[c.id]) S.atlas[c.id] = {};
   var nou = !S.atlas[c.id][ans.nume];
   if (!ans.surpriza) { S.atlas[c.id][ans.nume] = (S.atlas[c.id][ans.nume] || 0) + 1; salveaza(); }
-  var R = G.rundaCur; R.ans = ans.nume; R.t = t; R.nou = nou; R.pts = tr.pct; R.nota = ans.nota || '';
+  var R = G.rundaCur; R.ans = ans.nume; R.t = t; R.nou = nou; R.pts = Math.round(tr.pct * (G.ev === 'adrenalina' ? 1.5 : 1)); R.nota = ans.nota || '';
+  if (G.ev === 'adrenalina') R.stampila = 'adrenalină'; else if (G.ev === 'criptobioza' && G.evFolosit) R.stampila = 'criptobioză';
   $('rasp').disabled = true; arata('bara', false); mesaj('');
-  sunet.urgenta(0); document.body.classList.remove('urgent');
+  sunet.urgenta(0); document.body.classList.remove('urgent'); evGata(true);
   A.liniiY = A.scafY; A.linii = 0; A.flash = {};
   var fade = setInterval(function () { A.linii = Math.min(1, A.linii + .08); if (A.linii >= 1) clearInterval(fade); }, 30);
-  var dur = 900 + tr.pct * 16, y1 = A.scafY + tr.pct * K;
+  var dur = 900 + tr.pct * 16, y1 = A.scafY + R.pts * K;
   var linii = ['C', 'X', 'R', 'D', 'L'].filter(function (k) { return TREPTE[k].pct <= tr.pct; })
     .map(function (k) { return { t: k, y: A.scafY + TREPTE[k].pct * K }; });
   sunet.trimis(dur / 1000);
@@ -1229,7 +1882,11 @@ function accepta(ans) {
 function expirat() {
   G.faza = 'cade';
   $('rasp').disabled = true; arata('bara', false); mesaj('');
-  sunet.urgenta(0); sunet.expirat(); document.body.classList.remove('urgent');
+  sunet.urgenta(0); sunet.expirat(); document.body.classList.remove('urgent'); evGata(false);
+  if (EVS.id === 'criptobioza') {   // a doua oară nu mai e apă: se usucă de tot, încet
+    EVS.anim = { de: EVS.udCur || .94, la: 1, t0: acum(), dur: 900 };
+    evDupa(250, function () { A.forta = 'TH'; }); evDupa(650, function () { A.forta = 'TUN'; praf(); });
+  }
   document.body.classList.add('linie'); setTimeout(function () { document.body.classList.remove('linie'); }, 900);
   setTimeout(cardRunda, 600);
 }
@@ -1247,14 +1904,16 @@ function cardRunda() {
   G.runde.push(R); G.faza = 'card';
   arata('intrebare', false);
   el.innerHTML = ''; el.className = 'col panou';
-  if (R.t) {
+  if (R.colonii) { el.appendChild(spriteCard(R.t)); el.insertAdjacentHTML('beforeend', htmlCultura(R)); }
+  else if (R.t) {
     var tr = TREPTE[R.t];
     if (R.t === 'L') el.classList.add('aur');
     el.appendChild(spriteCard(R.t));
     el.insertAdjacentHTML('beforeend',
       '<div class="treapta" style="color:' + tr.cul + '">' + tr.nume + '</div>' +
       '<div class="ras">„' + esc(R.ans) + '”</div>' +
-      '<div class="pct"><b>+' + tr.pct + '</b> puncte</div>' +
+      '<div class="pct">' + (R.pts !== tr.pct ? tr.pct + ' × 1,5 = ' : '') + '<b>+' + R.pts + '</b> puncte</div>' +
+      (R.stampila ? '<div class="stampila">' + R.stampila + '</div>' : '') +
       (R.nota ? '<div class="nota">' + esc(R.nota) + '</div>' : ''));
   } else {
     var exemple = c.raspunsuri.filter(function (a) { return a.t === 'C'; }).slice(0, 3).map(function (a) { return a.nume; });
@@ -1273,7 +1932,7 @@ function cardRunda() {
 }
 
 function termina() {
-  G.faza = 'final';
+  G.faza = 'final'; evCurata();
   var rez = { scor: G.total, runde: G.runde, nr: nrProba(), tip: G.tip };
   if (G.tip === 'prov' && PROV) rez.z = PROV.z || '';
   rez.record = G.total > (S.record || 0);
@@ -1322,7 +1981,7 @@ function ecranFinal(rez, tip) {
         (r.incercari && r.incercari.length ? '<div class="gres">' + r.incercari.map(textIncercare).join('<br>') + '</div>' : '') +
         '<div class="toate">' + toate.map(function (x) {
           var t = M.treapta(x);
-          return '<div class="r' + (x.nume === r.ans ? ' al-tau' : '') + '"><span><i class="punct" style="background:' + (a[x.nume] ? TREPTE[t].cul : 'transparent') + '"></i>' + esc(x.nume) + '</span><span style="color:' + TREPTE[t].cul + '">+' + TREPTE[t].pct + '</span>' +
+          return '<div class="r' + ((r.toate ? r.toate.indexOf(x.nume) >= 0 : x.nume === r.ans) ? ' al-tau' : '') + '"><span><i class="punct" style="background:' + (a[x.nume] ? TREPTE[t].cul : 'transparent') + '"></i>' + esc(x.nume) + '</span><span style="color:' + TREPTE[t].cul + '">+' + TREPTE[t].pct + '</span>' +
             (x.nota ? '<span class="nt">' + esc(x.nota) + '</span>' : '') + '</div>';
         }).join('') + '</div></details>';
     }).join('') + '</div>';
@@ -1360,7 +2019,8 @@ function linkProvocare(rez) {
   var p = { v: 1, n: (S.nume || '').slice(0, 20), z: rez.tip === 'zi' ? cheieZi() : (rez.z || ''), s: rez.scor,
     c: rez.runde.map(function (r) { return r.id; }),
     a: rez.runde.map(function (r) { return r.ans || ''; }),
-    t: rez.runde.map(function (r) { return r.t || '-'; }).join('') };
+    t: rez.runde.map(function (r) { return r.t || '-'; }).join(''),
+    e: rez.runde.map(function (r) { return (r.ev && EV_COD[r.ev]) || '-'; }).join('') };
   return location.origin + location.pathname + '#p=' + b64e(JSON.stringify(p));
 }
 function citesteProvocare() {
@@ -1369,7 +2029,7 @@ function citesteProvocare() {
   if (!p || !Array.isArray(p.c) || !p.c.length || p.c.length > 10 || !Array.isArray(p.a) || typeof p.t !== 'string') return { eroare: true };
   var cats = p.c.map(function (id) { return D.categorii.filter(function (x) { return x.id === id; })[0]; });
   if (cats.some(function (c) { return !c; })) return { eroare: true };
-  p.cats = cats; p.n = String(p.n || '').slice(0, 20); p.s = +p.s || 0;
+  p.cats = cats; p.n = String(p.n || '').slice(0, 20); p.s = +p.s || 0; p.e = typeof p.e === 'string' ? p.e.slice(0, 10) : '';
   return p;
 }
 function stergeHash() { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; } }
@@ -1548,7 +2208,7 @@ $('rasp').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.
 $('rasp').addEventListener('input', function () { if (G.pend && this.value.trim() !== G.pend.nume) { G.pend = null; mesaj(''); } });
 $('trimite').onclick = function () { trimite(); $('rasp').focus(); };
 // ceasul pulsează odată cu inima
-sunet.laBataie(function () { if (G.faza !== 'joc') return; var c = $('ceas'); c.classList.remove('puls'); void c.offsetWidth; c.classList.add('puls'); });
+sunet.laBataie(function () { if (G.faza !== 'joc') return; if (EVS.id === 'adrenalina') pulsAdr(); var c = $('ceas'); c.classList.remove('puls'); void c.offsetWidth; c.classList.add('puls'); });
 // legenda din „cum se joacă”
 ['C', 'X', 'R', 'D', 'L'].forEach(function (t) {
   var Lg = $('legenda'); Lg.appendChild(spriteCard(t, 26));
@@ -1557,7 +2217,7 @@ sunet.laBataie(function () { if (G.faza !== 'joc') return; var c = $('ceas'); c.
 document.addEventListener('pointerdown', function () { if (G.faza === 'start') sunet.porneste(); }, { once: true });
 
 // unelte de depanare în consolă
-window.TG = { G: G, A: A, S: S, D: D, sunet: sunet, ecranFinal: ecranFinal, anuntZona: anuntZona, salt: function (y) { A.scafY = A.scafTinta = y; A.cam = y - H * .42; } };
+window.TG = { ramas: function (sec) { G.tStart = performance.now() - (G.sec - sec) * 1000; }, EVS: function () { return EVS; }, G: G, A: A, S: S, D: D, sunet: sunet, ecranFinal: ecranFinal, anuntZona: anuntZona, salt: function (y) { A.scafY = A.scafTinta = y; A.cam = y - H * .42; } };
 
 redim();
 ecranStart();

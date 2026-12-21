@@ -288,6 +288,77 @@ body.urgent #ceas { animation: ceasInima .8s infinite; }
 #evTitlu.evJos b { font-size: clamp(28px, 8.5vw, 44px); }
 #ceas.extra:not(.putin) .arc { stroke: #8a5a1e; }
 #ceas.extra:not(.putin) b { color: #8a5a1e; }
+
+/* Secvențiere: grila de litere */
+#secvGrila { position: fixed; left: 50%; transform: translateX(-50%); display: grid; gap: 5px; pointer-events: none; }
+#secvGrila .rand { display: flex; gap: 5px; justify-content: center; }
+#secvGrila i { width: var(--t); height: var(--t); display: grid; place-items: center; font-style: normal; font-family: var(--px); font-weight: 700;
+  font-size: calc(var(--t) * .56); text-transform: uppercase; background: var(--hartie); color: var(--cerneala); border: 2px solid rgba(30,26,46,.55);
+  box-shadow: 2px 2px 0 rgba(30,26,46,.45); }
+#secvGrila .rand.activ i { border-color: var(--cerneala); }
+#secvGrila i.h { color: rgba(30,26,46,.28); }
+#secvGrila i.v { background: #2a7d50; border-color: var(--cerneala); color: var(--hartie); }
+#secvGrila i.g { background: #a8780a; border-color: var(--cerneala); color: var(--hartie); }
+#secvGrila i.n { background: #5d5672; border-color: var(--cerneala); color: var(--hartie); }
+.secvAlege p { margin: 6px 0 0; font-size: 14px; line-height: 1.4; color: var(--cerneala); }
+.secvAlege .jos { margin-top: 10px; }
+/* Radiografie: contorul celor 206 oase */
+#osNr { position: fixed; right: 16px; top: calc(env(safe-area-inset-top, 0px) + 190px); font-family: var(--mono); font-size: 12px; font-weight: 600; color: #a9cfe8; pointer-events: none; }
+#osNr b { font-family: var(--px); font-size: 18px; color: #eef4f7; font-weight: 700; }
+#osNr.bump { animation: osBump .35s ease-out; }
+@keyframes osBump { 40% { transform: scale(1.15); } }
+#card .nr206 { font-size: 13px; color: var(--cerneala-2); margin: 2px 0 4px; }
+#card .nr206 b { font-family: var(--px); font-size: 17px; color: #2d5c80; }
+/* Radiografie: eticheta osului arătat mare */
+.evOs { position: fixed; transform: translate(-50%, 0); pointer-events: none; text-align: center; padding: 5px 12px 6px; background: var(--hartie);
+  border: 2px solid var(--cerneala); box-shadow: 3px 3px 0 rgba(30,26,46,.45); white-space: nowrap; }
+.evOs b { display: block; font-family: var(--px); font-size: 20px; line-height: 1.1; color: var(--cerneala); }
+.evOs small { font-family: var(--mono); font-size: 11px; font-weight: 600; }
+/* ===== evenimentele 6–19 ===== */
+.sondaBox span, .ecouBox span { display: block; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .03em; color: var(--cerneala-2); }
+.sondaT { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.sondaT i { width: 19px; height: 23px; display: grid; place-items: center; font-style: normal; font-family: var(--px); font-weight: 700; font-size: 15px;
+  background: var(--hartie); border: 2px solid var(--cerneala); color: var(--cerneala); }
+.sondaT i.sp { width: 7px; border: 0; background: none; }
+.sondaT i.v { background: #2a7d50; color: var(--hartie); }
+.sondaT i.g { background: #5d5672; color: var(--hartie); }
+.ecouBox s { display: inline-block; margin: 5px 6px 0 0; padding: 1px 7px; font-family: var(--mono); font-size: 12px; color: #3a5f86; background: #e3ebf2; border: 2px solid #3a5f86; }
+#iText .capsid { display: inline-block; color: transparent; border-radius: 3px; background-color: #5a3f8a; box-shadow: inset 0 0 0 2px var(--cerneala);
+  background-image: radial-gradient(circle at 30% 35%, #c7b3e8 1.5px, transparent 2px), radial-gradient(circle at 75% 70%, #c7b3e8 1.5px, transparent 2px); background-size: 13px 13px; user-select: none; }
+#iText .liber { display: inline-block; }
+body.noapteQ #iText { -webkit-mask-image: radial-gradient(ellipse 96px 48px at var(--mx, 50%) 50%, #000 52%, transparent 100%); mask-image: radial-gradient(ellipse 96px 48px at var(--mx, 50%) 50%, #000 52%, transparent 100%); }
+#febraT { position: fixed; pointer-events: none; font-family: var(--mono); font-size: 12px; font-weight: 600; color: #a83a26; background: var(--hartie); border: 2px solid var(--cerneala); padding: 1px 6px; box-shadow: 2px 2px 0 rgba(30,26,46,.45); font-variant-numeric: tabular-nums; }
+#fusBox { position: fixed; left: 50%; top: 49%; transform: translate(-50%, -50%); width: min(calc(100% - 40px), 440px); display: grid; gap: 10px; }
+#fusBox .fusTit { width: fit-content; margin: 0 auto; padding: 3px 10px; font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--hartie); background: #7a4f22; border: 2px solid var(--cerneala); box-shadow: 2px 2px 0 rgba(30,26,46,.45); }
+.fusQ { min-width: 0; text-align: left; padding: 11px 11px 10px; background: var(--hartie); border: 2px solid var(--cerneala); box-shadow: var(--umbra); }
+.fusQ span { display: block; font-family: var(--px); font-weight: 600; font-size: 16px; line-height: 1.2; text-wrap: balance; overflow-wrap: anywhere; }
+.fusQ em { display: block; margin-top: 8px; font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--cerneala-2); }
+.fusQ.greu em { color: #7a4f22; font-weight: 600; }
+.fusQ:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(30,26,46,.45); }
+.fusQ.ales { outline: 3px solid #7a4f22; outline-offset: 2px; }
+#roataBox { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(80vw, 330px); display: grid; justify-items: center; gap: 14px; }
+#roataBox .roataDisc { width: 100%; aspect-ratio: 1; cursor: pointer; }
+#roataBox .roataDisc svg { width: 100%; height: 100%; display: block; overflow: visible; }
+#roataBox .roataAc { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); width: 0; height: 0; z-index: 1;
+  border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 19px solid var(--cerneala); }
+#roataBox .buton { margin-top: 0; }
+#roataBox .castig { stroke: var(--eozina); stroke-width: 5px; }
+#hipoBox { top: 50%; transform: translate(-50%, -50%); padding: 12px 12px 14px; width: min(calc(100% - 32px), 420px); }
+#hipoBox .hipoSus { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+#hipoBox .hipoSus b { font-family: var(--px); font-size: 18px; font-weight: 700; color: #2d5c80; }
+#hipoBox .hipoSus span { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--cerneala-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#hipoBox .hipoGrila { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+.hc { position: relative; aspect-ratio: 3 / 4; min-width: 0; padding: 0; border: 0; background: none; }
+.hc > span { position: absolute; inset: 0; display: grid; place-items: center; border: 2px solid var(--cerneala); box-shadow: 2px 2px 0 rgba(30,26,46,.45);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .28s ease; }
+.hc .fata { background: var(--hartie); transform: perspective(300px) rotateY(180deg); }
+.hc .spate { background-color: #2d5c80; background-image: radial-gradient(circle, rgba(243,238,228,.4) 1.2px, transparent 1.7px); background-size: 8px 8px; transform: perspective(300px) rotateY(0deg); }
+.hc.arata .fata { transform: perspective(300px) rotateY(0deg); }
+.hc.arata .spate { transform: perspective(300px) rotateY(-180deg); }
+.hc.gasit .fata { background: #e3f1e8; border-color: #2a7d50; }
+.hc canvas { width: 34px; height: 34px; image-rendering: pixelated; }
+#hipoBox .hipoT { margin-top: 10px; height: 8px; border: 2px solid var(--cerneala); background: var(--hartie-2); }
+#hipoBox .hipoT i { display: block; height: 100%; background: #2d5c80; transform-origin: 0 50%; }
 #evMargine { position: fixed; inset: 0; pointer-events: none; }
 .evPlus { position: fixed; pointer-events: none; font-family: var(--px); font-weight: 700; font-size: 20px; transform: translate(-50%, -50%); white-space: nowrap;
   text-shadow: 2px 0 0 var(--cerneala), -2px 0 0 var(--cerneala), 0 2px 0 var(--cerneala), 0 -2px 0 var(--cerneala), 2px 2px 0 var(--cerneala); }
@@ -402,6 +473,16 @@ body.urgent #ceas { animation: ceasInima .8s infinite; }
 (function () {
 'use strict';
 var M = window.BioMatch;
+(function () {   // „Numește un os”: oricare din cele 206 oase are un răspuns (Radiografia le numără)
+  var c = ((window.BIO_DATE || {}).categorii || []).filter(function (x) { return x.id === 'gen-os'; })[0]; if (!c) return;
+  [['coaste adevărate', ['coaste adevărate', 'coastele adevărate', 'coaste vertebro-sternale'], 'R'],
+   ['coaste false', ['coaste false', 'coastele false', 'coaste vertebro-condrale'], 'R'],
+   ['coaste flotante', ['coaste flotante', 'coastele flotante', 'coaste libere', 'coaste vertebrale'], 'D'],
+   ['vertebra proeminentă', ['vertebra proeminentă', 'vertebra C7', 'a șaptea vertebră cervicală'], 'D'],
+   ['oscioarele urechii', ['oscioarele urechii', 'oscioare', 'osicule', 'urechii medii'], 'R']].forEach(function (r) {
+    if (!c.raspunsuri.some(function (a) { return a.nume === r[0]; })) c.raspunsuri.push({ nume: r[0], alias: r[1], t: r[2], niv: ['B1', 'B2', 'U'] });
+  });
+})();
 var D = M.pregateste(window.BIO_DATE);
 var $ = function (id) { return document.getElementById(id); };
 
@@ -867,6 +948,7 @@ function deseneaza(ts) {
     }
   }
   if (EVS.tremura && !A.bucurie) dx += Math.round((Math.random() - .5) * 2.2);   // adrenalină: tremură
+  if (EVS.dx) dx += EVS.dx;                                                       // mitoză: celula-mamă se dă la o parte
   if (A.forta) {                                     // criptobioză: tardigradul strâns
     var sf = SP[A.forta], wf = sf.width * 2 * A.sc, hf = sf.height * 2 * A.sc;
     cx.drawImage(sf, Math.round(sx + 18 - wf / 2), Math.round(sy - 2 - hf / 2), Math.round(wf), Math.round(hf));
@@ -1104,6 +1186,33 @@ var sunet = (function () {
     inghite: function () { ton(250, .2, { tip: 'sine', glis: 80, vol: .12, wet: .2 }); zgomot(.14, { f: 500, vol: .06 }); },
     deja: function () { ton(330, .12, { vol: .04 }); },
     bifa: function () { ton(1046, .05, { tip: 'square', vol: .018, wet: .1 }); },
+    raze: function (v) { v = v || 1; zgomot(1.4 * v, { filtru: 'lowpass', f: 240, f2: 900, vol: .07, atac: .15, wet: .3 }); ton(118, 1.3 * v, { tip: 'sawtooth', vol: .022, wet: .2 }); ton(2400, .05, { tip: 'square', vol: .02, cand: 1.3 * v }); },
+    os: function (t) { var f = { C: 392, X: 440, R: 523.3, D: 659.3, L: 784 }[t] || 440; ton(f, .1, { tip: 'triangle', vol: .09, wet: .25 }); ton(f * 2.76, .06, { tip: 'sine', vol: .035, cand: .005, wet: .3 }); },
+    ridica: function () { ton(300, .22, { tip: 'sine', glis: 700, vol: .04, wet: .4 }); },
+    placa: function (k, r) { var f = r === 'v' ? 880 : r === 'g' ? 660 : 330; ton(f, .05, { tip: 'square', vol: .022, wet: .1 }); },
+    citire: function () { for (var i = 0; i < 16; i++) ton(600 + Math.random() * 900, .035, { tip: 'square', vol: .014, cand: .12 + i * .12, wet: .2 }); },
+    impuls: function () { ton(92, .3, { tip: 'sine', glis: 48, vol: .09, wet: .3 }); zgomot(.07, { filtru: 'highpass', f: 3000, vol: .03, cand: .02 }); },
+    nod: function (k) { ton(820 + k * 45, .05, { tip: 'square', vol: .02, wet: .15 }); ton(1640 + k * 90, .03, { tip: 'sine', vol: .012, cand: .01, wet: .2 }); },
+    sinapsa: function () { for (var i = 0; i < 5; i++) ton(1100 + Math.random() * 700, .06, { tip: 'sine', vol: .022, cand: i * .045, wet: .5 }); },
+    macro: function (g) { ton(74 + (g || 0) * 14, .55, { tip: 'sawtooth', glis: 52, vol: .028, atac: .05, wet: .25 }); zgomot(.45, { filtru: 'lowpass', f: 320, f2: 160, vol: .05, wet: .2 }); },
+    sonda: function () { for (var i = 0; i < 6; i++) ton(480 + i * 120, .07, { tip: 'triangle', vol: .03, cand: i * .07, wet: .35 }); },
+    ecou: function () { [0, .22, .44].forEach(function (c, i) { ton(523.3, .55, { tip: 'sine', vol: .05 / (i + 1), cand: c, wet: .6 + i * .15 }); ton(784, .4, { tip: 'sine', vol: .02 / (i + 1), cand: c + .03, wet: .8 }); }); },
+    febra: function () { ton(220, 1.5, { tip: 'sine', glis: 330, vol: .045, atac: .35, wet: .4 }); zgomot(1.3, { filtru: 'bandpass', f: 500, f2: 1300, q: 1.2, vol: .035, atac: .45, wet: .3 }); },
+    virus: function () { for (var i = 0; i < 7; i++) ton(300 + Math.random() * 260, .09, { tip: 'square', vol: .014, cand: i * .1, wet: .25 }); },
+    pop: function (k) { ton(620 + (k || 0) * 55, .07, { tip: 'square', glis: 1300 + (k || 0) * 80, vol: .028, wet: .2 }); },
+    fus: function () { ton(330, .9, { tip: 'triangle', glis: 440, vol: .04, wet: .4 }); ton(495, .9, { tip: 'triangle', glis: 660, vol: .028, cand: .06, wet: .5 }); },
+    trage: function () { ton(640, .38, { tip: 'sine', glis: 150, vol: .055, wet: .3 }); zgomot(.3, { filtru: 'bandpass', f: 1200, f2: 300, vol: .03 }); },
+    apoptoza: function () { ton(180, .9, { tip: 'sine', glis: 120, vol: .05, wet: .5 }); ton(186, .9, { tip: 'sine', glis: 123, vol: .035, wet: .5 }); },
+    bleb: function () { ton(380, .14, { tip: 'sine', glis: 900, vol: .05, wet: .3 }); ton(760, .1, { tip: 'sine', glis: 1500, vol: .02, cand: .05, wet: .4 }); },
+    enzima: function () { ton(260, .5, { tip: 'triangle', glis: 390, vol: .04, wet: .4 }); },
+    taie: function () { ton(1500 + Math.random() * 200, .025, { tip: 'square', vol: .012, wet: .1 }); },
+    lumina: function () { [523.3, 659.3, 784, 1046.5].forEach(function (f, i) { ton(f, 1.3, { tip: 'sine', vol: .026, cand: i * .13, atac: .08, wet: .75 }); }); },
+    bula: function () { ton(900 + Math.random() * 500, .05, { tip: 'sine', glis: 1800, vol: .014, wet: .4 }); },
+    noapte: function () { ton(110, 2.2, { tip: 'sine', vol: .055, atac: .6, wet: .8 }); ton(164.8, 2.2, { tip: 'sine', vol: .03, atac: .9, wet: .8 }); ton(1760, .08, { tip: 'sine', vol: .01, cand: 1.1, wet: .9 }); },
+    ticRoata: function () { ton(1900, .018, { tip: 'square', vol: .02, wet: .05 }); },
+    roata: function () { ton(392, .4, { tip: 'triangle', vol: .05, wet: .4 }); ton(523.3, .5, { tip: 'triangle', vol: .04, cand: .1, wet: .5 }); },
+    hipo: function () { [659.3, 784, 987.8].forEach(function (f, i) { ton(f, .25, { tip: 'sine', vol: .03, cand: i * .09, wet: .6 }); }); },
+    carte: function () { zgomot(.05, { filtru: 'bandpass', f: 2400, q: 1.4, vol: .045, wet: .1 }); },
     ritm: function (extra) { bpmExtra = extra || 0; },
     opreste: function (da) { oprita = !!da; },
     final: function (z) {
@@ -1156,7 +1265,7 @@ function numara(ce) {
 function incepe(tip) {
   numara(tip === 'zi' ? 'zi' : tip === 'prov' ? 'prov' : 'liber');
   sunet.porneste(); sunet.start();
-  G.tip = tip; G.i = 0; G.total = 0; G.afisat = 0; G.runde = []; G.nrEv = 0; evCurata();
+  G.tip = tip; G.i = 0; G.total = 0; G.afisat = 0; G.runde = []; G.nrEv = 0; G.evFolosite = []; evCurata();
   G.cats = tip === 'zi' ? alegeZi() : tip === 'prov' && PROV ? PROV.cats.slice() : alegeLiber();
   G.n = G.cats.length;
   ['start', 'titlu', 'final', 'atlasM'].forEach(function (id) { arata(id, false); });
@@ -1205,24 +1314,44 @@ function scorHud() {
 var EVENIMENTE = {
   adrenalina: { nume: 'Adrenalină', regula: '15 secunde · punctele ×1,5', mic: 'adrenalină · ×1,5', cul: '#ee7591', hartie: '#c8466b' },
   criptobioza: { nume: 'Criptobioză', regula: 'dacă expiră timpul, mai ai 10 secunde', mic: 'criptobioză · +10 s', cul: '#e6bd7c', hartie: '#8a5a1e' },
-  cultura: { nume: 'Cultură bacteriană', regula: 'runda nu se oprește · punctele se adună', mic: 'cultură · se adună', cul: '#b791ea', hartie: '#5b3a9a' }
+  cultura: { nume: 'Cultură bacteriană', regula: 'runda nu se oprește · punctele se adună', mic: 'cultură · se adună', cul: '#b791ea', hartie: '#5b3a9a' },
+  secventiere: { nume: 'Secvențiere', regula: 'cuvântul de un celulion · punctele ×2', mic: 'secvențiere · ×2', cul: '#79d2b5', hartie: '#1f6e57' },
+  radiografie: { nume: 'Radiografie', regula: 'cât mai multe oase · se adună', mic: 'radiografie · se adună', cul: '#a9cfe8', hartie: '#2d5c80' }
 };
 var EV_TEST = (function () {
   try { return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? new URLSearchParams(location.search).get('ev') : null; } catch (e) { return null; }
 })();
-var EV_COD = { adrenalina: 'a', criptobioza: 'k', cultura: 'u' };   // în linkul de provocare
+var EV_COD = { adrenalina: 'a', criptobioza: 'k', cultura: 'u', secventiere: 's', radiografie: 'x' };   // în linkul de provocare
+var EV_PONDERE = { secventiere: 1.5, radiografie: .6 };   // celelalte: 1. Secvențierea apare doar unde categoria are un cuvânt de un celulion
+function evPosibil(id, c, i) {
+  if (!c) return false;
+  if (id === 'secventiere') return !!tintaSecv(c);
+  if (id === 'radiografie') { var j = G.cats.map(function (x) { return x.id; }).indexOf('gen-os'); return j < 0 || j >= i; }   // oasele n-au fost deja la rând în proba asta
+  if (EV_POSIBIL[id]) return EV_POSIBIL[id](c, i);
+  return true;
+}
 function alegeEv(i) {
   if (i < 1) return null;
-  if (EV_TEST && EVENIMENTE[EV_TEST]) return EV_TEST;
-  if (EV_TEST === 'demo') return ['adrenalina', 'criptobioza', 'cultura'][i - 1] || null;
-  if (G.tip === 'prov' && PROV) {                 // linkurile vechi n-au evenimente: atunci nici runda asta
+  var c = G.cats[i], ales = null;
+  if (EV_TEST && EVENIMENTE[EV_TEST]) ales = EV_TEST;
+  else if (EV_TEST === 'demo') ales = ['adrenalina', 'criptobioza', 'cultura'][i - 1] || null;
+  else if (EV_TEST === 'demo2') ales = ['secventiere', 'radiografie'][i - 1] || null;
+  else if (EV_DEMO[EV_TEST]) ales = EV_DEMO[EV_TEST][i - 1] || null;
+  else if (G.tip === 'prov' && PROV) {            // linkurile vechi n-au evenimente: atunci nici runda asta
     var cod = (PROV.e || '').charAt(i);
-    for (var id in EV_COD) if (EV_COD[id] === cod) return id;
-    return null;
+    for (var id in EV_COD) if (EV_COD[id] === cod) ales = id;
   }
+  if ((EV_TEST && EV_TEST !== 'boost') || (G.tip === 'prov' && PROV)) return ales && evPosibil(ales, c, i) ? ales : null;
   var rnd = G.tip === 'zi' ? mulberry(hashStr(cheieZi() + '|ev' + i)) : Math.random;   // proba zilei: aceleași evenimente pentru toți
-  if (G.nrEv >= 2 || rnd() > .28) return null;
-  var ids = Object.keys(EVENIMENTE); return ids[Math.floor(rnd() * ids.length)];
+  var boost = ziBoost();
+  if ((!boost && G.nrEv >= 2) || rnd() > (boost ? EV_SANSA_BOOST : .28)) return null;   // în zilele cu șanse mărite nu mai e plafon
+  var fol = G.evFolosite || [], vaz = (G.tip === 'liber' && S.evVazute) || {};
+  var pond = function (k) { return (EV_PONDERE[k] || 1) / (1 + (vaz[k] || 0)); };       // în scufundarea liberă, cele nevăzute ies mai des
+  var ids = Object.keys(EVENIMENTE).filter(function (k) { return fol.indexOf(k) < 0 && evPosibil(k, c, i); }), sum = 0, x;   // niciunul de două ori într-o probă
+  ids.forEach(function (k) { sum += pond(k); });
+  x = rnd() * sum;
+  for (var j = 0; j < ids.length; j++) { x -= pond(ids[j]); if (x < 0) return ids[j]; }
+  return ids[ids.length - 1] || null;
 }
 var EVS = { id: null }, evT = [];                    // starea scenei din runda curentă; lumea o citește la fiecare cadru
 function evDupa(ms, fn) { evT.push(setTimeout(fn, ms)); }
@@ -1232,9 +1361,11 @@ function evCurata() {
   var usc = EVS.id === 'criptobioza' || EVS.refac ? (EVS.udCur || 0) : 0;
   evT.forEach(clearTimeout); evT = [];
   if (EVS.inZbor) { G.total += EVS.inZbor; scorHud(); }   // punctele care încă zburau spre scor
-  document.querySelectorAll('.evPlus').forEach(function (e) { e.remove(); });
+  document.querySelectorAll('.evPlus, .evOs, #secvGrila, #secvAlege, .evDom, .evX').forEach(function (e) { e.remove(); });
+  var inp_ = $('rasp'); if (inp_.dataset.ph) inp_.placeholder = inp_.dataset.ph; inp_.removeAttribute('maxlength');
   var t = $('evTitlu'); t.hidden = true; t.classList.remove('evJos'); $('ceas').classList.remove('extra'); t.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
   cv.getAnimations().filter(faraCss).forEach(function (a) { a.cancel(); });
+  document.body.classList.remove('noapteQ'); $('iText').style.removeProperty('--mx');
   A.vitezaTinta = 1; A.parTinta = 0; A.sc = 1;
   if (A.forta) { A.forta = 'TH'; setTimeout(function () { if (A.forta === 'TH') A.forta = null; }, 150); }
   sunet.ritm(0); sunet.opreste(false);
@@ -1387,6 +1518,7 @@ function divide(c) {                // diviziune directă: celula se dedublează
 }
 
 function evInapoi(ts, dt, vy) {
+  if (EV_DESEN_I[EVS.id]) EV_DESEN_I[EVS.id](ts, dt, vy);
   // firul de păr de deasupra pielii: la adrenalină se ridică (piloerecție) și apare pielea de găină
   A.par += (A.parTinta - A.par) * Math.min(1, dt * (A.parTinta > A.par ? 16 : 1.6));
   var fx0 = Math.max(18, Math.floor(W * .12));
@@ -1601,10 +1733,81 @@ function evFata(ts, dt, vy) {
   }
   if (EVS.id === 'criptobioza' || EVS.refac) seceta(ts, dt, vy);
   if (EVS.macro) macrofag(ts, dt, vy);
+  if (EVS.citire) citire(ts);
+  if (EVS.film) radiografie(ts);
+  if (EV_DESEN[EVS.id]) EV_DESEN[EVS.id](ts, dt, vy);
 }
 
 /* ---------- intrările (cât stă titlul pe ecran) ---------- */
 var INTRO = {
+  impuls: function () {
+    var x0 = 10, x1 = W - 14, seg = [];
+    for (var xs = x0 + 6; xs + 16 <= x1 - 4; xs += 20) seg.push(xs);
+    EVS.ax = { y: A.scafY + 40, t0: acum() + 200, x0: x0, x1: x1, seg: seg, noduri: seg.map(function (v) { return v + 18; }) };
+    sunet.impuls();
+  },
+  vanator: function () {
+    EVS.van = { x: 150, y: -2, tx: 74, ty: -2, ps: 0, dir: Math.PI, vac: [], g: 0 };
+    evDupa(350, function () { sunet.macro(0); });
+  },
+  sonda: function () { EVS.sonda = { tinta: tintaSonda(G.cats[G.i]), t0: acum() + 300 }; sunet.sonda(); },
+  ecou: function () {
+    var R0 = G.runde[G.i - 1] || {}, vechi = R0.toate || (R0.colonii ? R0.colonii.map(function (k) { return k.nume; }) : R0.ans ? [R0.ans] : []);
+    var e = EVS.ecou = { blocat: {}, vechi: vechi, ac: [] };
+    vechi.forEach(function (n) { e.blocat[n] = 1; });
+    for (var j = 0; j < 7; j++) e.ac.push({ a: j / 7 * Math.PI * 2, r: 30 + (j % 3) * 7, t0: acum() + 150 + j * 90, ph: j * 1.7 });
+    sunet.ecou();
+  },
+  febra: function () {
+    EVS.feb = { t0: acum() + 200 }; sunet.febra();
+    evDupa(500, function () {
+      var el = document.createElement('div'); el.id = 'febraT'; el.className = 'evDom'; el.textContent = '36,6 °C';
+      el.style.right = '10px'; el.style.top = Math.round((Math.round(H * .3) + 76) * SC) + 'px'; document.body.appendChild(el);
+      numaraText(el, 366, 398, 1300, function (v) { return (v / 10).toFixed(1).replace('.', ',') + ' °C'; });
+    });
+  },
+  virus: function () {
+    var n = Math.min(9, G.cats[G.i].q.split(/\s+/).length), e = EVS.vir = { v: [] };
+    for (var j = 0; j < n; j++) e.v.push({ a: j / n * 6.28, r: 30 + (j % 3) * 8, t0: acum() + 200 + j * 110, ph: j * 2.1, viu: true });
+    sunet.virus();
+  },
+  fus: function () { sunet.fus(); },
+  mitoza: function () {
+    EVS.mit = { prim: null };
+    evDupa(500, function () { A.sc = 1.12; sunet.diviziune(); });
+    evDupa(680, function () { A.sc = 1; });
+    evDupa(1050, function () { A.sc = 1.08; sunet.diviziune(); });
+    evDupa(1200, function () { A.sc = 1; });
+  },
+  apoptoza: function () {
+    EVS.apo = { g: 0, b: [] }; sunet.apoptoza();
+    evDupa(700, function () { sunet.bleb(); });
+  },
+  enzima: function () { EVS.enz = { y: A.scafY + 42, t0: acum() + 150, tt: {} }; sunet.enzima(); },
+  fotosinteza: function () {
+    var f = EVS.fot = { t0: acum() + 100, clo: [], bule: [] };
+    for (var j = 0; j < 5; j++) f.clo.push({ a: j / 5 * 6.28 + .3, r: 34 + (j % 2) * 10, ph: j * 1.3, ult: 0 });
+    sunet.lumina();
+  },
+  noapte: function () { EVS.noa = { t0: acum() + 100 }; document.body.classList.add('noapteQ'); sunet.noapte(); },
+  roata: function () { sunet.roata(); },
+  hipocamp: function () { sunet.hipo(); },
+  secventiere: function () {
+    var t = tintaSecv(G.cats[G.i]); EVS.secv = { tinta: t, T: normLit(t.nume), n: normLit(t.nume).length, rand: 0 };
+    EVS.citire = acum() + 150; EVS.baze = [];
+    for (var i = 0; i < 64; i++) EVS.baze.push('ATCG'.charAt(Math.floor(Math.random() * 4)));
+    sunet.citire();
+  },
+  radiografie: function () {
+    EVS.film = { t0: acum() + 250 }; EVS.oase = []; EVS.coada = []; EVS.arata = null; EVS.flash = []; EVS.aprinse = {}; EVS.n206 = 0;
+    evDupa(1300, function () {         // contorul: câte din cele 206 oase ai aprins
+      var el = document.createElement('div'); el.id = 'osNr'; el.className = 'evDom';
+      el.innerHTML = '<b>0</b> / 206 oase'; document.body.appendChild(el);
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+    });
+    EVS.litC = document.createElement('canvas'); EVS.litC.width = 60; EVS.litC.height = SCH_H;
+    sunet.raze(1);
+  },
   adrenalina: function () {
     EVS.molecPana = acum() + 1400;
     [180, 760, 1180, 1520, 1800, 2060].forEach(function (ms, i) {
@@ -1635,12 +1838,991 @@ var INTRO = {
   }
 };
 
+/* ================= 4 · Secvențiere: răspunsul de un celulion, ghicit literă cu literă ================= */
+function normLit(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, ''); }
+function tintaSecv(c) {              // răspunsul „una la un celulion” al categoriei, dacă e un singur cuvânt de 4–12 litere
+  var lista = c.raspunsuri.filter(function (a) { var n = normLit(a.nume); return a.legendar && !/[\s-]/.test(a.nume.trim()) && n.length >= 4 && n.length <= 12; });
+  if (!lista.length) return null;          // doar ~30 de categorii au unul: de-asta evenimentul e rar
+  var zi = (G.tip === 'prov' && PROV && PROV.z) || cheieZi();   // la provocări: ziua celui care a trimis
+  return lista[Math.floor(mulberry(hashStr(c.id + '|secv|' + zi))() * lista.length)];
+}
+function alegereSecv() {             // după titlu: întrebarea, plus alegerea
+  var s = EVS.secv; if (!s) return numaratoare();
+  G.faza = 'alegere';
+  arata('intrebare', true); arata('numar', false);
+  $('intrebare').classList.remove('intra'); void $('intrebare').offsetWidth; $('intrebare').classList.add('intra');
+  var box = document.createElement('div'); box.className = 'sub secvAlege'; box.id = 'secvAlege';
+  box.innerHTML = '<p>Răspunsul „una la un celulion” are <b>' + s.n + ' litere</b> și începe cu <b>' + s.T.charAt(0).toUpperCase() + '</b>. ' +
+    'Ai 6 încercări și 90 de secunde.</p><p>Ghicit: <b>+200</b> puncte. Ratat: 0.</p>' +
+    '<div class="jos"><button class="buton plin" id="secvDa">Încerc</button><button class="buton" id="secvNu">Joc normal</button></div>';
+  $('intrebare').appendChild(box);
+  $('secvDa').onclick = function () { sunet.click(); box.remove(); pornesteSecv(); };
+  $('secvNu').onclick = function () {
+    sunet.click(); box.remove(); EVS.secv = null; G.ev = null;
+    $('iNr').textContent = 'Categoria ' + (G.i + 1) + ' din ' + G.n;
+    numaratoare();
+  };
+}
+function pornesteSecv() {
+  var s = EVS.secv, inp = $('rasp'), g = document.createElement('div');
+  g.id = 'secvGrila';
+  for (var r = 0; r < 6; r++) { var row = document.createElement('div'); row.className = 'rand'; for (var k = 0; k < s.n; k++) row.appendChild(document.createElement('i')); g.appendChild(row); }
+  var lat = Math.max(22, Math.min(40, Math.floor((innerWidth - 40 - (s.n - 1) * 5) / s.n)));
+  g.style.setProperty('--t', lat + 'px'); g.style.top = Math.round($('intrebare').getBoundingClientRect().bottom + 14) + 'px';
+  document.body.appendChild(g); s.el = g; s.activ = true;
+  [].forEach.call(g.children, function (row, j) { row.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 220, delay: j * 45, fill: 'backwards' }); });
+  G.faza = 'joc'; G.sec = 90; G.tStart = acum(); G.ultimTic = 90; G.ceasFix = false; G.arcFix = false;
+  arata('numar', false); arata('bara', true); $('mesaj').innerHTML = '';
+  inp.dataset.ph = inp.dataset.ph || inp.placeholder; inp.placeholder = s.n + ' litere';
+  inp.setAttribute('maxlength', s.n + 6); inp.value = ''; inp.disabled = false; inp.focus();
+  randLive(); bucla();
+}
+function randLive() {
+  var s = EVS.secv; if (!s || !s.el || s.rand >= 6) return;
+  [].forEach.call(s.el.children, function (row, j) { row.classList.toggle('activ', j === s.rand); });
+  var v = normLit($('rasp').value).slice(0, s.n);
+  [].forEach.call(s.el.children[s.rand].children, function (t, k) {
+    if (k < v.length) { t.textContent = v.charAt(k); t.className = ''; }
+    else if (k === 0) { t.textContent = s.T.charAt(0); t.className = 'h'; }
+    else { t.textContent = ''; t.className = ''; }
+  });
+}
+function evalSecv(g, T) {            // ca la jocurile de ghicit cuvinte: verde = locul bun, auriu = e în cuvânt, gri = nu e
+  var r = [], rest = {}, i;
+  for (i = 0; i < T.length; i++) { if (g[i] === T[i]) r[i] = 'v'; else rest[T[i]] = (rest[T[i]] || 0) + 1; }
+  for (i = 0; i < T.length; i++) { if (r[i]) continue; if (rest[g[i]]) { r[i] = 'g'; rest[g[i]]--; } else r[i] = 'n'; }
+  return r;
+}
+function incercareSecv(text) {
+  var s = EVS.secv, inp = $('rasp'), g = normLit(text);
+  if (s.blocat) return;
+  if (g.length !== s.n) {
+    sunet.nu(); mesaj('Trebuie ' + s.n + ' litere');
+    inp.classList.remove('scutura'); void inp.offsetWidth; inp.classList.add('scutura'); return;
+  }
+  mesaj(''); inp.value = ''; s.blocat = true;
+  var rez = evalSecv(g, s.T), row = s.el.children[s.rand];
+  row.classList.remove('activ'); s.rand++;
+  [].forEach.call(row.children, function (t, k) {
+    t.textContent = g.charAt(k); t.className = '';
+    evDupa(k * 110, function () {
+      t.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)', offset: .5 }, { transform: 'scaleY(1)' }], { duration: 260, easing: 'ease-in-out' });
+      evDupa(130, function () { t.className = rez[k]; sunet.placa(k, rez[k]); });
+    });
+  });
+  evDupa(s.n * 110 + 300, function () {
+    s.blocat = false; if (!s.activ) return;
+    if (g === s.T) return castigaSecv(row);
+    if (s.rand >= 6) return pierdeSecv();
+    randLive();
+  });
+}
+function castigaSecv(row) {
+  var s = EVS.secv; s.activ = false; G.faza = 'secvGata';
+  $('rasp').disabled = true; sunet.urgenta(0); document.body.classList.remove('urgent');
+  [].forEach.call(row.children, function (t, k) {
+    t.animate([{ transform: 'none' }, { transform: 'translateY(-12px)', offset: .4 }, { transform: 'none' }], { duration: 360, delay: k * 60, easing: 'ease-out' });
+  });
+  evDupa(s.n * 60 + 520, function () {
+    s.el.animate([{ opacity: 1 }, { opacity: 0, transform: 'translate(-50%, 10px)' }], { duration: 260, fill: 'forwards' });
+    accepta(s.tinta);
+  });
+}
+function pierdeSecv() {
+  var s = EVS.secv; s.activ = false; G.faza = 'secvGata';
+  $('rasp').disabled = true; sunet.urgenta(0); document.body.classList.remove('urgent'); sunet.nu();
+  [].forEach.call(s.el.children, function (row) { row.classList.remove('activ'); });
+  var row = document.createElement('div'); row.className = 'rand';
+  for (var k = 0; k < s.n; k++) { var t = document.createElement('i'); t.textContent = s.T.charAt(k); t.className = 'v'; row.appendChild(t); }
+  s.el.appendChild(row);
+  [].forEach.call(row.children, function (t, k) { t.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 200, delay: 300 + k * 80, fill: 'backwards' }); });
+  mesaj('Era „' + esc(s.tinta.nume) + '”');
+  G.rundaCur.ratat = s.tinta.nume;
+  evDupa(s.n * 80 + 1700, function () { s.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' }); expirat(); });
+}
+function citire(ts) {                // intrarea: o cromatogramă care trece prin fața tardigradului, ca la secvențierea ADN
+  var k = (ts - EVS.citire) / 2300; if (k < 0 || k >= 1) return;
+  var al = Math.min(1, k * 6, (1 - k) * 5), yb = Math.round(H * .6), hb = 18, off = (ts - EVS.citire) * .07, i;
+  cx.globalAlpha = .9 * al; cx.fillStyle = '#1e1a2e'; cx.fillRect(0, yb, W, hb);
+  for (i = -2; i < W / 4 + 2; i++) {
+    var idx = i + Math.floor(off / 4), b = EVS.baze[((idx % 64) + 64) % 64], h = 4 + ((idx * 7919) % 9 + 9) % 9;
+    cx.fillStyle = { A: '#3aa86f', T: '#d24a57', C: '#6a8db0', G: '#d4a53a' }[b];
+    cx.fillRect(Math.round(i * 4 - (off % 4)), yb + hb - 2 - h, 2, h);
+  }
+  cx.fillStyle = '#f3eee4'; cx.fillRect(Math.round(W / 2), yb - 3, 1, hb + 6);
+  cx.globalAlpha = 1;
+}
+
+/* ================= 5 · Radiografie: scheletul se aprinde os cu os ================= */
+// Scheletul e desenat din forme simple, pe o grilă de 60 × 126 de unități (o unitate = 1–3 px, după ecran).
+// r = dreptunghi [x, y, l, h]; e = elipsă [cx, cy, rx, ry, (decupaj x0, y0, x1, y1)]; o = inel [cx, cy, rx, ry, grosime, (decupaj)];
+// l = linie [x0, y0, x1, y1, grosime]; p = pixeli dintr-un desen; c = listă de pixeli. sim = același os și pe partea cealaltă.
+var SCH_H = 128;
+var SCHELET = (function () {
+  var B = {}, ord = [], k, y;
+  function os(id, sim, forme) { B[id] = { sim: sim, forme: forme }; ord.push(id); }
+  // craniul, văzut din față: fiecare literă e un pixel al unui os ('.' = orbită / cavitate)
+  var CRAN = [
+    '     OOOOOO     ',
+    '   OOFFFFFFOO   ',
+    '  OPPFFFFFFPPO  ',
+    ' OPPPFFFFFFPPPO ',
+    ' OPPPFFFFFFPPPO ',
+    'OPPPPFFFFFFPPPPO',
+    'OPPPPFFFFFFPPPPO',
+    'OTPPFFFFFFFFPPTO',
+    'OTTSFFFFFFFFSTTO',
+    'OTS....EE....STO',
+    ' TS...LEEL...ST ',
+    ' Tc...LNNL...cT ',
+    ' ns.ZZ.NN.ZZ.sn ',
+    ' TZZZXX..XXZZZT ',
+    '  TZXX.VV.XXZT  ',
+    '  T XXCVVCXX T  ',
+    '  M XXXAAXXX M  ',
+    '  M  X.XX.X  M  ',
+    '  M  M.MM.M  M  ',
+    '  MM MMMMMM MM  ',
+    '   MMMMMMMMMM   ',
+    '     MMMMMM     '];
+  var LEG = { O: 'occipital', F: 'frontal', P: 'parietal', T: 'temporal', S: 'sfenoid', E: 'etmoid', L: 'lacrimal', N: 'nazal', V: 'vomer',
+    C: 'cornet', Z: 'zigomatic', X: 'maxilar', A: 'palatin', M: 'mandibula', c: 'ciocan', n: 'nicovala', s: 'scarita' }, cr = {};
+  CRAN.forEach(function (row, y) { for (var x = 0; x < row.length; x++) { var id = LEG[row.charAt(x)]; if (id) (cr[id] = cr[id] || []).push([22 + x, y]); } });
+  for (k in LEG) os(LEG[k], false, [['c', cr[LEG[k]]]]);
+  os('atlas', false, [['r', 27, 23, 6, 1]]);
+  os('axis', false, [['r', 28, 24, 4, 2]]);
+  os('hioid', false, [['r', 26, 26, 8, 1]]);
+  os('cervicale', false, [['r', 28, 26, 4, 1], ['r', 29, 27, 2, 1], ['r', 28, 28, 4, 1], ['r', 29, 29, 2, 1], ['r', 28, 30, 4, 1]]);   // C3–C7
+  os('c7', false, [['r', 28, 30, 4, 1]]);
+  var tor = []; for (y = 31; y <= 53; y += 2) tor.push(['r', 28, y, 4, 1]); os('toracale', false, tor);
+  var lom = []; for (y = 55; y <= 63; y += 2) lom.push(['r', 27, y, 6, 1]); os('lombare', false, lom);
+  os('sacrum', false, [['p', 26, 65, ['########', '.######.', '.######.', '..####..', '...##...']]]);
+  os('coccis', false, [['r', 29, 70, 2, 2]]);
+  os('scapula', true, [['e', 20.5, 37, 2.6, 5.2]]);
+  os('clavicula', true, [['l', 28.5, 30, 19, 29, 1]]);
+  for (k = 0; k < 12; k++) {          // 12 perechi de coaste; ultimele două (flotante) nu ajung în față
+    var yc = 34 + 1.8 * k, rx = 6.6 + Math.min(k, 6) * .55;
+    os('coasta' + (k + 1), true, [['o', 30, yc, rx, 3.2, 1, Math.floor(30 - rx - 1), Math.floor(yc - 4), k >= 10 ? Math.floor(30 - rx + 3) : 28, Math.floor(yc)]]);
+  }
+  os('stern', false, [['r', 28, 31, 4, 2], ['r', 29, 33, 2, 12]]);
+  os('humerus', true, [['e', 19.5, 31.5, 1.7, 1.7], ['l', 19.3, 33, 17, 50, 2]]);
+  os('radius', true, [['l', 15.6, 52, 13.6, 68, 1]]);
+  os('ulna', true, [['l', 17.8, 52, 16.8, 68, 1]]);
+  [['scafoid', 13, 69], ['semilunar', 14, 69], ['piramidal', 15, 69], ['pisiform', 16, 69], ['trapez', 13, 70], ['trapezoid', 14, 70], ['osulmare', 15, 70], ['carlig', 16, 70]]
+    .forEach(function (c) { os(c[0], true, [['r', c[1], c[2], 1, 1]]); });
+  var mc = [], fmp = [], fmm = [], fmd = [];    // mâna: policele (k = 0) are 2 falange, celelalte degete câte 3
+  for (k = 0; k < 5; k++) {
+    mc.push(['l', 12.8 + k, 72, 11.6 + k * 1.35, 75, 1]);
+    fmp.push(['l', 11.6 + k * 1.35, 76.5, 11.3 + k * 1.5, 77.5, 1]);
+    if (k) { fmm.push(['l', 11.3 + k * 1.5, 79.2, 11.1 + k * 1.6, 80.4, 1]); fmd.push(['l', 11.1 + k * 1.6, 82, 11 + k * 1.65, 83, 1]); }
+    else fmd.push(['l', 11.3, 79.2, 11.2, 80.4, 1]);
+  }
+  os('metacarpiene', true, mc);
+  os('ilion', true, [['e', 23.5, 62, 4.6, 4.6, 18, 57, 27, 64]]);
+  os('ischion', true, [['e', 24.6, 68, 1.5, 2.1]]);
+  os('pubis', true, [['r', 26, 68, 3, 2]]);
+  os('femur', true, [['e', 24, 66.5, 1.6, 1.6], ['l', 23.4, 67.5, 22, 70, 2], ['l', 22, 70, 22.3, 91, 2]]);
+  os('rotula', true, [['e', 22.6, 93, 1.4, 1.4]]);
+  os('tibie', true, [['l', 22.4, 95, 22.4, 113, 2]]);
+  os('fibula', true, [['l', 25, 95.5, 24.8, 113, 1]]);
+  os('talus', true, [['r', 21, 114, 3, 1]]);
+  os('calcaneu', true, [['r', 21, 115, 2, 2]]);
+  os('cuboid', true, [['r', 19, 115, 2, 2]]);
+  os('navicular', true, [['r', 23, 115, 2, 1]]);
+  os('cuneiforme', true, [['r', 23, 116, 2, 1]]);
+  var mt = [], fpp = [], fpm = [], fpd = [];    // piciorul: halucele (k = 4, spre interior) are 2 falange
+  for (k = 0; k < 5; k++) {
+    var xt = 18.8 + k * 1.5;
+    mt.push(['l', 19.4 + k * 1.2, 117.5, xt, 120.5, 1]);
+    fpp.push(['l', xt, 122, xt, 122.4, 1]);
+    if (k < 4) { fpm.push(['l', xt - .1, 124, xt - .1, 124.4, 1]); fpd.push(['l', xt - .2, 126, xt - .2, 126.4, 1]); }
+    else fpd.push(['l', xt - .1, 124, xt - .1, 124.4, 1]);
+  }
+  os('metatarsiene', true, mt);
+  os('falMp', true, fmp); os('falMm', true, fmm); os('falMd', true, fmd);
+  os('falPp', true, fpp); os('falPm', true, fpm); os('falPd', true, fpd);
+  os('sesamoid', true, [['r', 25, 121, 1, 1]]);
+  return { B: B, ord: ord };
+})();
+function sir(p, a, b) { var l = []; for (var i = a; i <= b; i++) l.push(p + i); return l; }
+// răspunsurile din categoria „Numește un os” → oasele desenate (cheia e numele fără diacritice și spații)
+var HARTA_OASE = {
+  femur: ['femur'], tibie: ['tibie'], fibula: ['fibula'], humerus: ['humerus'], radius: ['radius'], ulna: ['ulna'], clavicula: ['clavicula'],
+  scapula: ['scapula'], stern: ['stern'], coaste: sir('coasta', 1, 12), rotula: ['rotula'], mandibula: ['mandibula'],
+  vertebre: ['atlas', 'axis', 'cervicale', 'toracale', 'lombare', 'sacrum', 'coccis'], falange: ['falMp', 'falMm', 'falMd', 'falPp', 'falPm', 'falPd'], coxal: ['ilion', 'ischion', 'pubis'],
+  coasteadevarate: sir('coasta', 1, 7), coastefalse: sir('coasta', 8, 12), coasteflotante: sir('coasta', 11, 12), vertebraproeminenta: ['c7'],
+  oscioareleurechii: ['ciocan', 'nicovala', 'scarita'],
+  frontal: ['frontal'], parietal: ['parietal'], temporal: ['temporal'], occipital: ['occipital'], maxilar: ['maxilar'], nazal: ['nazal'],
+  zigomatic: ['zigomatic'], sacrum: ['sacrum'], coccis: ['coccis'], calcaneu: ['calcaneu'], talus: ['talus'],
+  carpiene: ['scafoid', 'semilunar', 'piramidal', 'pisiform', 'trapez', 'trapezoid', 'osulmare', 'carlig'], metacarpiene: ['metacarpiene'],
+  tarsiene: ['talus', 'calcaneu', 'navicular', 'cuboid', 'cuneiforme'], metatarsiene: ['metatarsiene'], ilion: ['ilion'], ischion: ['ischion'],
+  pubis: ['pubis'], atlas: ['atlas'], axis: ['axis'], vertebrecervicale: ['atlas', 'axis', 'cervicale'], vertebretoracale: ['toracale'],
+  vertebrelombare: ['lombare'], ciocan: ['ciocan'], nicovala: ['nicovala'], scarita: ['scarita'], sfenoid: ['sfenoid'], etmoid: ['etmoid'],
+  vomer: ['vomer'], lacrimal: ['lacrimal'], palatin: ['palatin'], cornetnazalinferior: ['cornet'], scafoid: ['scafoid'], semilunar: ['semilunar'],
+  piramidal: ['piramidal'], pisiform: ['pisiform'], trapez: ['trapez'], trapezoid: ['trapezoid'], osulmare: ['osulmare'], osulcucarlig: ['carlig'],
+  navicular: ['navicular'], cuboid: ['cuboid'], cuneiforme: ['cuneiforme'], hioid: ['hioid'], sesamoide: ['sesamoid', 'rotula']
+};
+/* cele 206 oase ale scheletului, unul câte unul (-s / -d = stânga / dreapta); contorul de la Radiografie numără din ele */
+var ATLAS = (function () {
+  var L = [], i, f;
+  function per(n) { L.push(n + '-s', n + '-d'); }
+  ['frontal', 'occipital', 'sfenoid', 'etmoid', 'vomer', 'mandibula', 'hioid', 'sacrum', 'coccis', 'stern'].forEach(function (n) { L.push(n); });
+  ['parietal', 'temporal', 'nazal', 'maxilar', 'zigomatic', 'lacrimal', 'palatin', 'cornet', 'ciocan', 'nicovala', 'scarita',
+   'clavicula', 'scapula', 'humerus', 'radius', 'ulna', 'scafoid', 'semilunar', 'piramidal', 'pisiform', 'trapez', 'trapezoid', 'osulmare', 'carlig',
+   'coxal', 'femur', 'rotula', 'tibie', 'fibula', 'talus', 'calcaneu', 'navicular', 'cuboid', 'cun1', 'cun2', 'cun3'].forEach(per);
+  for (i = 1; i <= 7; i++) L.push('C' + i);
+  for (i = 1; i <= 12; i++) L.push('T' + i);
+  for (i = 1; i <= 5; i++) L.push('L' + i);
+  for (i = 1; i <= 12; i++) per('coasta' + i);
+  for (i = 1; i <= 5; i++) { per('mc' + i); per('mt' + i); }
+  for (f = 1; f <= 5; f++) { per('fmp' + f); if (f > 1) per('fmm' + f); per('fmd' + f); per('fpp' + f); if (f > 1) per('fpm' + f); per('fpd' + f); }
+  return L;
+})();
+var HARTA206 = {
+  femur: /^femur-/, tibie: /^tibie-/, fibula: /^fibula-/, humerus: /^humerus-/, radius: /^radius-/, ulna: /^ulna-/, clavicula: /^clavicula-/,
+  scapula: /^scapula-/, stern: /^stern$/, coaste: /^coasta\d+-/, rotula: /^rotula-/, mandibula: /^mandibula$/, vertebre: /^([CTL]\d+|sacrum|coccis)$/,
+  falange: /^f[mp][pmd]\d-/, coxal: /^coxal-/, frontal: /^frontal$/, parietal: /^parietal-/, temporal: /^temporal-/, occipital: /^occipital$/,
+  maxilar: /^maxilar-/, nazal: /^nazal-/, zigomatic: /^zigomatic-/, sacrum: /^sacrum$/, coccis: /^coccis$/, calcaneu: /^calcaneu-/, talus: /^talus-/,
+  carpiene: /^(scafoid|semilunar|piramidal|pisiform|trapez|trapezoid|osulmare|carlig)-/, metacarpiene: /^mc\d-/,
+  tarsiene: /^(talus|calcaneu|navicular|cuboid|cun\d)-/, metatarsiene: /^mt\d-/, ilion: /^coxal-/, ischion: /^coxal-/, pubis: /^coxal-/,
+  atlas: /^C1$/, axis: /^C2$/, vertebrecervicale: /^C\d$/, vertebretoracale: /^T\d+$/, vertebrelombare: /^L\d$/,
+  ciocan: /^ciocan-/, nicovala: /^nicovala-/, scarita: /^scarita-/, sfenoid: /^sfenoid$/, etmoid: /^etmoid$/, vomer: /^vomer$/,
+  lacrimal: /^lacrimal-/, palatin: /^palatin-/, cornetnazalinferior: /^cornet-/, scafoid: /^scafoid-/, semilunar: /^semilunar-/,
+  piramidal: /^piramidal-/, pisiform: /^pisiform-/, trapez: /^trapez-/, trapezoid: /^trapezoid-/, osulmare: /^osulmare-/, osulcucarlig: /^carlig-/,
+  navicular: /^navicular-/, cuboid: /^cuboid-/, cuneiforme: /^cun\d-/, hioid: /^hioid$/, sesamoide: /^rotula-/,
+  coasteadevarate: /^coasta[1-7]-/, coastefalse: /^coasta([89]|1[012])-/, coasteflotante: /^coasta1[12]-/, vertebraproeminenta: /^C7$/,
+  oscioareleurechii: /^(ciocan|nicovala|scarita)-/
+};
+function oase206(nume) { var re = HARTA206[normLit(nume)]; return re ? ATLAS.filter(function (id) { return re.test(id); }) : []; }
+function rasterForme(forme, sim) {
+  var m = {};
+  function pune(x, y, d) { if (d && (x < d[0] || y < d[1] || x > d[2] || y > d[3])) return; m[x + ',' + y] = [x, y]; }
+  forme.forEach(function (f) {
+    var x, y, i;
+    if (f[0] === 'r') { for (y = f[2]; y < f[2] + f[4]; y++) for (x = f[1]; x < f[1] + f[3]; x++) pune(x, y); }
+    else if (f[0] === 'e' || f[0] === 'o') {
+      var inel = f[0] === 'o', th = inel ? f[5] : 0, d = f.length > (inel ? 6 : 5) ? f.slice(inel ? 6 : 5) : null;
+      for (y = Math.floor(f[2] - f[4] - 1); y <= f[2] + f[4] + 1; y++) for (x = Math.floor(f[1] - f[3] - 1); x <= f[1] + f[3] + 1; x++) {
+        var a = (x + .5 - f[1]) / f[3], b = (y + .5 - f[2]) / f[4];
+        if (a * a + b * b > 1) continue;
+        if (inel) { var a2 = (x + .5 - f[1]) / (f[3] - th), b2 = (y + .5 - f[2]) / (f[4] - th); if (a2 * a2 + b2 * b2 < 1) continue; }
+        pune(x, y, d);
+      }
+    } else if (f[0] === 'l') {
+      var n = Math.ceil(Math.max(Math.abs(f[3] - f[1]), Math.abs(f[4] - f[2])) * 2) + 1, w = f[5];
+      for (i = 0; i <= n; i++) {
+        var u = i / n, px = f[1] + (f[3] - f[1]) * u, py = f[2] + (f[4] - f[2]) * u;
+        for (var p = 0; p < w; p++) for (var q = 0; q < w; q++) pune(Math.floor(px - w / 2 + .5) + p, Math.floor(py - w / 2 + .5) + q);
+      }
+    } else if (f[0] === 'c') f[1].forEach(function (q) { pune(q[0], q[1]); });
+    else if (f[0] === 'p') f[3].forEach(function (row, j) { for (i = 0; i < row.length; i++) if (row[i] === '#') pune(f[1] + i, f[2] + j); });
+  });
+  var cel = Object.keys(m).map(function (k) { return m[k]; });
+  return sim ? cel.concat(cel.map(function (c) { return [59 - c[0], c[1]]; })) : cel;
+}
+var OS_CEL = {}, OS_FANT = null;
+function celuleOs(id, unul) {        // unul = doar osul din stânga (pentru cele perechi)
+  var k = id + (unul ? '|1' : '');
+  if (!OS_CEL[k]) { var o = SCHELET.B[id]; OS_CEL[k] = o ? rasterForme(o.forme, o.sim && !unul) : []; }
+  return OS_CEL[k];
+}
+function geomSchelet() {             // între întrebare și bara de jos, centrat
+  var sus = 186 / SC, jos = (innerHeight - 96) / SC;
+  var u = Math.max(1, Math.min(3, Math.floor((jos - sus) / SCH_H)));
+  return { u: u, x0: Math.round(W / 2 - 30 * u), y0: Math.round(sus + (jos - sus - SCH_H * u) / 2) };
+}
+function fantoma() {                 // scheletul „stins”, cum se vede pe film înainte să-l numești
+  if (OS_FANT) return OS_FANT;
+  var c = document.createElement('canvas'); c.width = 60; c.height = SCH_H;
+  var g = c.getContext('2d'), plin = {};
+  SCHELET.ord.forEach(function (id) { celuleOs(id).forEach(function (p) { plin[p[0] + ',' + p[1]] = 1; }); });
+  Object.keys(plin).forEach(function (k) { var p = k.split(','); g.fillStyle = plin[p[0] + ',' + (p[1] - 1)] ? '#294660' : '#3b5f80'; g.fillRect(+p[0], +p[1], 1, 1); });
+  return OS_FANT = c;
+}
+function aprindeCanvas(cel) {        // osul numit rămâne alb pe film
+  var g = EVS.litC.getContext('2d'), set = {};
+  cel.forEach(function (p) { set[p[0] + ',' + p[1]] = 1; });
+  cel.forEach(function (p) { g.fillStyle = set[p[0] + ',' + (p[1] + 1)] ? '#e4edf2' : '#a7bfcd'; g.fillRect(p[0], p[1], 1, 1); });
+}
+function osNou(ans) {
+  var inp = $('rasp'), c = G.cats[G.i], t = M.treapta(ans), tr = TREPTE[t];
+  G.pend = null; inp.value = ''; inp.focus();
+  if (EVS.oase.some(function (k) { return k.nume === ans.nume; })) { sunet.deja(); mesaj('„' + esc(ans.nume) + '”: l-ai dat deja'); return; }
+  mesaj('');
+  if (!S.atlas[c.id]) S.atlas[c.id] = {};
+  if (!ans.surpriza) { S.atlas[c.id][ans.nume] = (S.atlas[c.id][ans.nume] || 0) + 1; salveaza(); }
+  var ids = HARTA_OASE[normLit(ans.nume)] || [], cel = [], mare = [], pereche = ids.length && ids.every(function (id) { return SCHELET.B[id].sim; });
+  ids.forEach(function (id) { cel = cel.concat(celuleOs(id)); mare = mare.concat(celuleOs(id, pereche)); });
+  var bb = { x0: 60, y0: SCH_H, x1: 0, y1: 0 };
+  mare.forEach(function (p) { bb.x0 = Math.min(bb.x0, p[0]); bb.y0 = Math.min(bb.y0, p[1]); bb.x1 = Math.max(bb.x1, p[0] + 1); bb.y1 = Math.max(bb.y1, p[1] + 1); });
+  if (!cel.length) bb = { x0: 28, y0: 60, x1: 32, y1: 64 };
+  var it = { nume: ans.nume, t: t, pts: tr.pct, cel: cel, mare: mare, bb: bb, cul: tr.lum, culI: tr.cul };
+  var noi = oase206(ans.nume).filter(function (id) { return !EVS.aprinse[id]; });
+  noi.forEach(function (id) { EVS.aprinse[id] = 1; });
+  it.n206 = noi.length;
+  EVS.oase.push(it); EVS.coada.push(it);
+  inp.style.borderColor = tr.cul; setTimeout(function () { inp.style.borderColor = ''; }, 260);
+  EVS.coborare = (EVS.coborare || 0) + tr.pct * K;   // coborâm abia după film, ca lumea să nu se schimbe sub radiografie
+  if (!EVS.arata) urmatorulOs();
+}
+function urmatorulOs() {             // osul se ridică mare în mijlocul ecranului, cu numele lui, apoi se așază la locul lui și se aprinde
+  if (EVS.id !== 'radiografie') return;
+  var it = EVS.coada.shift(); if (!it) { EVS.arata = null; return; }
+  var dur = EVS.grabit ? 420 : 1250;
+  EVS.arata = { it: it, t0: acum(), dur: dur };
+  if (!EVS.grabit) { sunet.ridica(); evDupa(dur * .18, function () { eticheta(it, dur * .5); }); }
+  evDupa(dur * .82, function () { aprinde(it); });
+  evDupa(dur, urmatorulOs);
+}
+function eticheta(it, cat) {
+  var g = geomSchelet(), m = marimeMare(it, g), el = document.createElement('div');
+  el.className = 'evOs'; el.innerHTML = '<b>' + esc(it.nume) + '</b><small style="color:' + it.culI + '">' + TREPTE[it.t].nume + ' · +' + it.pts + '</small>';
+  el.style.left = (W / 2) * SC + 'px'; el.style.top = (H * .46 + (it.bb.y1 - it.bb.y0) * m / 2 + 10) * SC + 'px';
+  document.body.appendChild(el);
+  el.animate([{ opacity: 0, transform: 'translate(-50%, 6px)' }, { opacity: 1, transform: 'translate(-50%, 0)' }], { duration: 160, fill: 'backwards' });
+  evDupa(cat, function () { el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' }).onfinish = function () { el.remove(); }; });
+}
+function marimeMare(it, g) {         // câți px are o unitate când osul e arătat mare
+  var w = it.bb.x1 - it.bb.x0, h = it.bb.y1 - it.bb.y0;
+  return Math.max(g.u, Math.min(9, Math.floor(Math.min(W * .62 / w, H * .3 / h))));
+}
+function aprinde(it) {
+  aprindeCanvas(it.cel);
+  var nr = $('osNr'); if (nr && it.n206) { var de = EVS.n206; EVS.n206 += it.n206; numaraText(nr.querySelector('b'), de, EVS.n206, 500); nr.classList.remove('bump'); void nr.offsetWidth; nr.classList.add('bump'); }
+  var g = geomSchelet();
+  EVS.flash.push({ cel: it.cel, t0: acum(), cul: it.cul });
+  sunet.os(it.t);
+  plusLaScor(g.x0 + (it.bb.x0 + it.bb.x1) / 2 * g.u, g.y0 + it.bb.y0 * g.u - 6, it.pts, it.cul);
+}
+function finalRadiografie() {
+  G.faza = 'cade';
+  $('rasp').disabled = true; arata('bara', false); mesaj('');
+  sunet.urgenta(0); document.body.classList.remove('urgent');
+  var R = G.rundaCur, best = null;
+  R.colonii = EVS.oase.map(function (k) { return { nume: k.nume, t: k.t }; });
+  R.toate = R.colonii.map(function (k) { return k.nume; });
+  R.pts = R.colonii.reduce(function (s, k) { return s + TREPTE[k.t].pct; }, 0);
+  R.colonii.forEach(function (k) { if (!best || ORDINE_TR.indexOf(k.t) < ORDINE_TR.indexOf(best)) best = k.t; });
+  R.t = best; R.ans = R.toate.join(', '); R.n206 = Object.keys(EVS.aprinse).length;
+  EVS.grabit = true;
+  var st = EVS, pas = 0;
+  (function asteapta() {
+    if (st !== EVS) return;
+    if ((EVS.arata || EVS.coada.length || EVS.inZbor) && pas++ < 60) return evDupa(120, asteapta);
+    var t0 = acum();                     // filmul „se developează”: oasele numite clipesc pe rând
+    EVS.oase.forEach(function (it, i) { EVS.flash.push({ cel: it.cel, t0: t0 + i * 90, cul: it.cul }); });
+    sunet.raze(.5);
+    evDupa(700 + EVS.oase.length * 90, function () {
+      EVS.film.iese = acum(); A.scafTinta += EVS.coborare || 0; EVS.coborare = 0;
+      var nr = $('osNr'); if (nr) nr.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' });
+    });
+    var nCard = 0;                       // cardul vine abia după ce coborârea și ștampila zonei s-au terminat
+    evDupa(2300 + EVS.oase.length * 90, function cardDupa() {
+      if (st !== EVS) return;
+      var an = $('anunt'), merge = an && !an.hidden && an.getAnimations().some(function (a) { return a.playState === 'running'; });
+      if ((merge || Math.abs(A.scafTinta - A.scafY) > 4) && nCard++ < 40) return evDupa(150, cardDupa);
+      cardRunda();
+    });
+  })();
+}
+function radiografie(ts) {
+  var f = EVS.film; if (!f) return;
+  var a = Math.max(0, Math.min(1, (ts - f.t0) / 450));
+  if (f.iese) a *= Math.max(0, 1 - (ts - f.iese) / 550);
+  if (a <= 0) return;
+  var g = geomSchelet(), sc = Math.max(0, Math.min(1, (ts - f.t0) / 1300)), ys = Math.ceil(sc * sc * (3 - 2 * sc) * H), i, j;
+  cx.save(); cx.beginPath(); cx.rect(0, 0, W, ys); cx.clip();
+  cx.globalAlpha = .93 * a; cx.fillStyle = '#0a1622'; cx.fillRect(0, 0, W, H);
+  cx.globalAlpha = .3 * a; cx.fillStyle = '#5d7b93';
+  for (i = 0; i < 36; i++) cx.fillRect(Math.floor(Math.random() * W), Math.floor(Math.random() * H), 1, 1);   // granulația filmului
+  cx.globalAlpha = a; cx.imageSmoothingEnabled = false;
+  cx.drawImage(fantoma(), g.x0, g.y0, 60 * g.u, SCH_H * g.u);
+  cx.drawImage(EVS.litC, g.x0, g.y0, 60 * g.u, SCH_H * g.u);
+  EVS.flash = EVS.flash.filter(function (fl) {
+    var k = (ts - fl.t0) / 480; if (k < 0) return true; if (k >= 1) return false;
+    cx.globalAlpha = a * (1 - k); cx.fillStyle = fl.cul;
+    fl.cel.forEach(function (p) { cx.fillRect(g.x0 + p[0] * g.u, g.y0 + p[1] * g.u, g.u, g.u); });
+    return true;
+  });
+  cx.restore();
+  if (sc < 1) { cx.globalAlpha = .9; cx.fillStyle = '#cfe6f3'; cx.fillRect(0, ys - 1, W, 2); cx.globalAlpha = .25; cx.fillRect(0, ys - 7, W, 6); cx.globalAlpha = 1; }
+  // osul numit, arătat mare
+  var S_ = EVS.arata; if (!S_) return;
+  var k = (ts - S_.t0) / S_.dur, it = S_.it; if (k < 0 || k > .82 || !it.mare.length) return;
+  var e = k < .18 ? 1 - Math.pow(1 - k / .18, 3) : k < .62 ? 1 : 1 - Math.pow((k - .62) / .2, 2);
+  var m = marimeMare(it, g), s = g.u + (m - g.u) * e;
+  var bx = (it.bb.x0 + it.bb.x1) / 2, by = (it.bb.y0 + it.bb.y1) / 2;
+  var X = g.x0 + bx * g.u + (W / 2 - g.x0 - bx * g.u) * e, Y = g.y0 + by * g.u + (H * .46 - g.y0 - by * g.u) * e, z = Math.ceil(s);
+  cx.globalAlpha = a;
+  cx.fillStyle = it.culI; it.mare.forEach(function (p) { cx.fillRect(Math.round(X + (p[0] - bx) * s) + Math.max(1, z >> 2), Math.round(Y + (p[1] - by) * s) + Math.max(1, z >> 2), z, z); });
+  cx.fillStyle = '#eef4f7'; it.mare.forEach(function (p) { cx.fillRect(Math.round(X + (p[0] - bx) * s), Math.round(Y + (p[1] - by) * s), z, z); });
+  cx.globalAlpha = 1;
+}
+
+/* ================= evenimentele 6–19 =================
+ * Toate se joacă în lume, în jurul tardigradului, ca primele cinci.
+ * Test, doar pe localhost: ?ev=<id> (în fiecare rundă), ?ev=demo3 | demo4 | demo5, ?ev=boost (ca în zilele cu șanse mărite).
+ */
+var EV_NOI = {
+  impuls: { nume: 'Impuls nervos', regula: '×2 până ajunge impulsul la capăt', mic: 'impuls · ×2', cul: '#f4d36b', hartie: '#8a6a0a' },
+  vanator: { nume: 'Macrofag', regula: '3 greșeli și te înghite · ×1,5', mic: 'macrofag · ×1,5', cul: '#d3a6e6', hartie: '#6b3f8c' },
+  sonda: { nume: 'Sondă ADN', regula: 'ghicește ținta ascunsă · ×1,5', mic: 'sondă · ×1,5 pe țintă', cul: '#8fd3c7', hartie: '#2a6f66' },
+  ecou: { nume: 'Memorie imunitară', regula: 'aceeași categorie · alt răspuns ×2', mic: 'memorie · ×2', cul: '#9ec1e0', hartie: '#3a5f86' },
+  febra: { nume: 'Febră', regula: 'banal = 0 · restul ×2', mic: 'febră · ×2, banal 0', cul: '#f08a6c', hartie: '#a83a26' },
+  virus: { nume: 'Infecție virală', regula: 'capsidele cad pe rând · ×1,5', mic: 'virus · ×1,5', cul: '#c7b3e8', hartie: '#5a3f8a' },
+  fus: { nume: 'Fus de diviziune', regula: 'alegi întrebarea · cea grea ×1,5', mic: 'fus · alegi', cul: '#e8c39a', hartie: '#7a4f22' },
+  mitoza: { nume: 'Mitoză', regula: 'două răspunsuri · al doilea mai rar', mic: 'mitoză · se adună', cul: '#f0a3b8', hartie: '#9a3a5a' },
+  apoptoza: { nume: 'Apoptoză', regula: 'greșeala costă 4 s · ×1,5', mic: 'apoptoză · ×1,5', cul: '#e8a0a0', hartie: '#8a2f3a' },
+  enzima: { nume: 'Enzimă', regula: '×2 la început, ×1 la final', mic: 'enzimă · ×2', cul: '#a8d87a', hartie: '#3f6a1c' },
+  fotosinteza: { nume: 'Fotosinteză', regula: 'de la Rar în sus · ×2', mic: 'fotosinteză · ×2 de la rar', cul: '#b5e07a', hartie: '#2f6a1a' },
+  noapte: { nume: 'Melatonină', regula: 'lanterna arată întrebarea · ×1,5', mic: 'noapte · ×1,5', cul: '#b9b4f0', hartie: '#3b3486' },
+  roata: { nume: 'Roata codonilor', regula: 'învârte · codonul decide', mic: 'roata codonilor', cul: '#f2b880', hartie: '#8a4a12' },
+  hipocamp: { nume: 'Hipocamp', regula: 'perechile dau secunde în plus', mic: 'hipocamp · +3 s / pereche', cul: '#9fd0f0', hartie: '#2d5c80' }
+};
+for (var idNou in EV_NOI) EVENIMENTE[idNou] = EV_NOI[idNou];
+var COD_NOI = { impuls: 'i', vanator: 'm', sonda: 'd', ecou: 'e', febra: 'f', virus: 'v', fus: 'z', mitoza: 't', apoptoza: 'p', enzima: 'n', fotosinteza: 'o', noapte: 'l', roata: 'r', hipocamp: 'h' };
+for (var idCod in COD_NOI) EV_COD[idCod] = COD_NOI[idCod];
+EV_PONDERE.ecou = .8; EV_PONDERE.noapte = .9; EV_PONDERE.fotosinteza = 1.5;   // fotosinteza apare doar la plante, deci tot rară rămâne
+var EV_DEMO = { demo3: ['impuls', 'vanator', 'sonda', 'ecou', 'febra', 'virus'], demo4: ['fus', 'mitoza', 'apoptoza', 'enzima', 'noapte', 'roata'], demo5: ['hipocamp', 'fotosinteza'] };
+// azi și mâine: aproape fiecare rundă (de la a doua) are un eveniment și nu mai e plafonul de 2; niciunul nu se repetă într-o probă
+var BOOST_ZILE = { '2026-12-21': 1, '2026-12-22': 1 }, EV_SANSA_BOOST = .8;
+function ziBoost() { return EV_TEST === 'boost' || !!BOOST_ZILE[cheieZi()]; }
+
+// cârligele: fiecare eveniment își pune aici doar ce-i trebuie
+var EV_POSIBIL = {}, EV_DUPA = {}, EV_PORNIRE = {}, EV_EXPIRA = {}, EV_PRIMESTE = {}, EV_GRESIT = {}, EV_MULT = {}, EV_DESEN = {}, EV_DESEN_I = {};
+
+/* ---------- unelte de desen pe grila lumii ---------- */
+function e6r(x, y, w, h, cul) { cx.fillStyle = cul; cx.fillRect(Math.round(x), Math.round(y), w, h); }
+function e6disc(x, y, r, cul) {
+  cx.fillStyle = cul; x = Math.round(x); y = Math.round(y);
+  for (var dy = -r; dy <= r; dy++) { var hw = Math.floor(Math.sqrt(r * r - dy * dy) + .35); cx.fillRect(x - hw, y + dy, hw * 2 + 1, 1); }
+}
+function e6lin(x0, y0, x1, y1, cul) {
+  var n = Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))); cx.fillStyle = cul;
+  for (var k = 0; k <= n; k++) { var u = n ? k / n : 0; cx.fillRect(Math.round(x0 + (x1 - x0) * u), Math.round(y0 + (y1 - y0) * u), 1, 1); }
+}
+function e6spr(a, pal, x, y, z) {
+  z = z || 2; x = Math.round(x); y = Math.round(y);
+  for (var r = 0; r < a.length; r++) for (var q = 0; q < a[r].length; q++) { var ch = a[r].charAt(q); if (ch !== '.') { cx.fillStyle = pal[ch]; cx.fillRect(x + q * z, y + r * z, z, z); } }
+}
+function e6ease(u) { u = Math.max(0, Math.min(1, u)); return 1 - Math.pow(1 - u, 3); }
+function ramasAcum() { return G.sec - (acum() - G.tStart) / 1000; }
+function rndEv(sare) { return mulberry(hashStr(G.cats[G.i].id + '|' + sare + '|' + G.i + '|' + ((G.tip === 'prov' && PROV && PROV.z) || cheieZi()))); }
+function spanEv(text) { var sp = $('iNr').querySelector('span'); if (sp) sp.textContent = text; }
+function langaCeas(text, cul) {
+  var r = $('ceas').getBoundingClientRect(), el = document.createElement('div');
+  el.className = 'evPlus'; el.textContent = text; el.style.color = cul; el.style.left = (r.left + r.width / 2) + 'px'; el.style.top = (r.top - 4) + 'px';
+  document.body.appendChild(el);
+  el.animate([{ transform: 'translate(-50%,-20%) scale(.7)', opacity: 0 }, { transform: 'translate(-50%,-80%) scale(1.1)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-170%)', opacity: 0 }],
+    { duration: 1000, easing: 'ease-out' }).onfinish = function () { el.remove(); };
+}
+var SPR_AC = ['b...b', '.a.a.', '..a..', '..a..', '..a..'], PAL_AC = { a: '#3a5f86', b: '#9ec1e0' };
+var SPR_VIR = ['...k...', '.kvvvk.', '.vVVVv.', 'kvVvVvk', '.vVVVv.', '.kvvvk.', '...k...'], PAL_VIR = { k: '#1e1a2e', v: '#5a3f8a', V: '#c7b3e8' };
+var SPR_CLO = ['.ggggggg.', 'gLdLdLdLg', 'gLdLdLdLg', 'gLLLLLLLg', '.ggggggg.'], PAL_CLO = { g: '#2f6a1a', L: '#8cc45a', d: '#3f7f22' };
+var SPR_BILA = ['.b.', 'bBb', '.b.'], PAL_BILA = { b: '#3f6a1c', B: '#a8d87a' }, PAL_BILA2 = { b: '#6f8f4f', B: '#d8ecc0' };
+var SPR_ENZ = ['..eeeee..', '.eEEEEEe.', 'eEEEEEe..', 'eEEEEe...', 'eEEEEe...', 'eEEEEEe..', '.eEEEEEe.', '..eeeee..'], PAL_ENZ = { e: '#1e1a2e', E: '#6b8f3a' };
+
+/* ---------- 6 · Impuls nervos: potențialul de acțiune sare din nod Ranvier în nod Ranvier ---------- */
+EV_PORNIRE.impuls = function () { EVS.imp = { t0: acum(), dur: 8000, idx: -1, cand: {} }; };
+EV_MULT.impuls = function (t, ans, R) {
+  var imp = EVS.imp; if (!imp || imp.gata) return 1;
+  imp.oprit = true; imp.pOprit = Math.min(1, (acum() - imp.t0) / imp.dur); R.stampila = 'impuls prins'; return 2;
+};
+EV_DESEN_I.impuls = function (ts, dt, vy) {
+  var a = EVS.ax; if (!a) return;
+  var y = vy(a.y); if (y < -14 || y > H + 14) return;
+  var k = e6ease((ts - a.t0) / 700), xe = a.x0 + (a.x1 - a.x0) * k, s, n;
+  e6disc(-3, y, 11, '#1e1a2e'); e6disc(-3, y, 10, '#d9a3b0'); e6disc(-5, y, 4, '#8a4a6a');   // corpul neuronului
+  e6r(a.x0, y - 1, Math.max(0, Math.round(xe - a.x0)), 2, '#8a4a6a');                        // axonul
+  for (s = 0; s < a.seg.length; s++) {                                                        // teaca de mielină
+    var xs = a.seg[s]; if (xs + 16 > xe) break;
+    e6r(xs + 1, y - 4, 14, 1, '#1e1a2e'); e6r(xs + 1, y + 4, 14, 1, '#1e1a2e'); e6r(xs, y - 3, 1, 7, '#1e1a2e'); e6r(xs + 15, y - 3, 1, 7, '#1e1a2e');
+    e6r(xs + 1, y - 3, 14, 7, '#f3eee4'); e6r(xs + 1, y + 2, 14, 1, '#e6dfd0');
+  }
+  if (k >= 1) {                                                                               // butonul terminal
+    e6disc(a.x1 + 5, y, 6, '#1e1a2e'); e6disc(a.x1 + 5, y, 5, '#d9a3b0');
+    if (!a.eliberat) { e6r(a.x1 + 3, y - 2, 2, 2, '#f3eee4'); e6r(a.x1 + 6, y + 1, 2, 2, '#f3eee4'); e6r(a.x1 + 7, y - 3, 2, 2, '#f3eee4'); }
+  }
+  var imp = EVS.imp, nod = a.noduri;
+  if (!imp) { if (k >= 1 && Math.floor(ts / 320) % 2) e6r(a.x0 + 2, y - 2, 3, 4, '#f4d36b'); return; }   // conul axonului așteaptă ceasul
+  var p = imp.oprit ? imp.pOprit : Math.min(1, (ts - imp.t0) / imp.dur), poz = Math.min(nod.length, Math.floor(p * (nod.length + 1)));
+  if (poz !== imp.idx && !imp.oprit) {
+    imp.idx = poz; imp.cand[poz] = ts;
+    if (poz < nod.length) sunet.nod(poz);
+    else {
+      imp.gata = true; a.eliberat = true; sunet.sinapsa(); spanEv('impuls · ×1');
+      for (var q = 0; q < 8; q++) A.part.push({ x: a.x1 + 9, y: a.y, vx: 8 + Math.random() * 28, vy: (Math.random() - .5) * 34, t: 0, v: .9, cul: '#f3eee4', m: 1 });
+    }
+  }
+  if (!imp.oprit && poz > 0 && ts - imp.cand[poz] < 260) {                               // saltul peste teaca de mielină
+    var xa = nod[poz - 1], xb = poz < nod.length ? nod[poz] : a.x1 + 2, ks = (ts - imp.cand[poz]) / 260;
+    for (var z = 0; z <= 10; z++) { var uz = z / 10; if (uz > ks) break; e6r(xa + (xb - xa) * uz - 1, y - 6 - Math.round(Math.sin(uz * Math.PI) * 7), 2, 2, '#f4d36b'); }
+  }
+  for (n = 0; n < nod.length; n++) {
+    var xn = nod[n];
+    if (n === poz) {
+      e6r(xn - 2, y - 5, 4, 11, '#1e1a2e'); e6r(xn - 1, y - 4, 2, 9, imp.oprit ? '#74dd9e' : '#f4d36b');
+      if (!imp.oprit) { var f = ((ts - imp.cand[n]) % 420) / 420; e6r(xn, y - 8 + Math.round(f * 3), 1, 1, '#f4d36b'); e6r(xn - 1, y + 7 - Math.round(f * 3), 1, 1, '#f4d36b'); }   // Na+ intră
+    } else if (n < poz) {                                                                     // în urmă: repolarizare
+      var v = 1 - Math.min(1, (ts - (imp.cand[n + 1] || ts)) / 900);
+      if (v > 0) { cx.globalAlpha = v; e6r(xn - 1, y - 3, 2, 7, '#c8466b'); cx.globalAlpha = 1; }
+    }
+  }
+};
+
+/* ---------- 7 · Macrofag: se apropie la fiecare greșeală; la a treia te fagocitează ---------- */
+EV_GRESIT.vanator = function () {
+  var m = EVS.van; if (!m || m.inghite || G.faza !== 'joc') return;
+  m.g++; sunet.macro(m.g); A.shake = Math.max(A.shake, 1 + m.g * .6); vibreaza(30);
+  if (m.g < 3) { m.tx = [74, 54, 38][m.g]; spanEv(m.g === 1 ? 'macrofag · mai ai 2 greșeli' : 'macrofag · ultima greșeală'); return; }
+  G.faza = 'cade'; m.inghite = acum(); m.tx = 0; m.ty = -2;
+  $('rasp').disabled = true; arata('bara', false);
+  sunet.urgenta(0); document.body.classList.remove('urgent'); evGata(false);
+  evDupa(650, function () { sunet.inghite(); m.vac.push({ t0: acum(), cul: '#c8466b' }); vibreaza([40, 60, 40]); A.shake = 3; });
+  evDupa(1800, function () { var R = G.rundaCur; R.titluGol = 'Fagocitat'; R.frazaGol = 'Trei greșeli: macrofagul te-a înghițit.'; cardRunda(); });
+};
+EV_MULT.vanator = function (t, ans, R) { var m = EVS.van; if (m) { m.tx = 170; m.fuge = true; } R.stampila = 'scăpat de macrofag'; return 1.5; };
+EV_DESEN.vanator = function (ts, dt, vy) {
+  var m = EVS.van; if (!m) return;
+  m.x += (m.tx - m.x) * Math.min(1, dt * (m.inghite ? 5 : 3.2)); m.y += (m.ty - m.y) * Math.min(1, dt * 4);
+  if (Math.abs(m.x) > .5 || Math.abs(m.y) > .5) m.dir = Math.atan2(-m.y, -m.x);
+  var ps = m.inghite ? 1.15 : .14 + .22 * m.g + .06 * Math.sin(ts * .004);
+  m.ps += (ps - m.ps) * Math.min(1, dt * 6);
+  if (m.fuge && m.x > W / 2 + 60) { EVS.van = null; return; }
+  desMacrofag(Math.round(W / 2 + m.x), Math.round(vy(A.scafY) - 3 + m.y), m, ts);
+};
+
+/* ---------- 8 · Sondă ADN: o catenă caută un răspuns anume ---------- */
+function tintaSonda(c) {
+  var l = c.raspunsuri.filter(function (a) { return a.t === 'D' && !a.legendar && a.nume.length >= 3 && a.nume.length <= 16; });
+  if (!l.length) return null;
+  var r = mulberry(hashStr(c.id + '|sonda|' + ((G.tip === 'prov' && PROV && PROV.z) || cheieZi())));
+  return l[Math.floor(r() * l.length)];
+}
+EV_POSIBIL.sonda = function (c) { return !!tintaSonda(c); };
+EV_DUPA.sonda = function () {
+  numaratoare();
+  var s = EVS.sonda; if (!s || !s.tinta) return;
+  var nume = s.tinta.nume, box = document.createElement('div');
+  box.className = 'sub evX sondaBox'; box.id = 'sondaBox';
+  box.innerHTML = '<span>ținta sondei · Foarte rar · ' + normLit(nume).length + ' litere</span><div class="sondaT">' + nume.split('').map(function (ch, j) {
+    return ch === ' ' ? '<i class="sp"></i>' : ch === '-' ? '<i class="sp">-</i>' : '<i>' + (j === 0 ? esc(ch.toUpperCase()) : '') + '</i>';
+  }).join('') + '</div>';
+  $('intrebare').appendChild(box);
+};
+function arataSonda(nimerit) {
+  var s = EVS.sonda, b = $('sondaBox'); if (!s || !b) return;
+  var lit = s.tinta.nume.split('').filter(function (ch) { return ch !== ' ' && ch !== '-'; });
+  [].forEach.call(b.querySelectorAll('.sondaT i:not(.sp)'), function (el, j) { el.textContent = (lit[j] || '').toUpperCase(); el.classList.add(nimerit ? 'v' : 'g'); });
+}
+EV_MULT.sonda = function (t, ans, R) {
+  var s = EVS.sonda; if (!s || !s.tinta) return 1;
+  var hit = ans.nume === s.tinta.nume; arataSonda(hit);
+  if (hit) { s.hib = acum(); sunet.descoperire(); R.stampila = 'sondă ADN'; return 1.5; }
+  R.extra = 'Sonda căuta „' + esc(s.tinta.nume) + '”.'; return 1;
+};
+EV_EXPIRA.sonda = function () { var s = EVS.sonda; if (s && s.tinta) { arataSonda(false); G.rundaCur.extra = 'Sonda căuta „' + esc(s.tinta.nume) + '”.'; } return false; };
+EV_DESEN.sonda = function (ts, dt, vy) {
+  var s = EVS.sonda; if (!s) return;
+  var k = e6ease((ts - s.t0) / 1100), yb = Math.round(-40 + (vy(A.scafY) + 14 + 40) * k), xc = Math.round(W / 2 + 38 + Math.sin(ts * .0015) * 2);
+  var CUL = ['#2a7d50', '#b8323f', '#4a6680', '#a8780a'], hib = s.hib ? Math.min(1, (ts - s.hib) / 500) : 0, j;
+  e6r(xc - 1, yb - 37, 4, 38, '#1e1a2e'); e6r(xc, yb - 36, 2, 36, '#2a6f66');                     // coloana catenei
+  for (j = 0; j < 9; j++) {
+    var yj = yb - 34 + j * 4, w = 5 + Math.round(Math.sin(ts * .004 + j * .8));
+    e6r(xc - w - 1, yj - 1, w + 1, 4, '#1e1a2e'); e6r(xc - w, yj, w, 2, CUL[j % 4]);           // bazele libere
+    if (hib) { var wh = Math.round(5 * hib); e6r(xc - w - wh - 1, yj - 1, wh + 1, 4, '#1e1a2e'); e6r(xc - w - wh, yj, wh, 2, CUL[(j + 2) % 4]); }   // perechile, la hibridizare
+  }
+  if (hib >= 1) { e6r(xc - 13, yb - 37, 4, 38, '#1e1a2e'); e6r(xc - 12, yb - 36, 2, 36, '#2a7d50'); }
+};
+
+/* ---------- 9 · Memorie imunitară: categoria de dinainte revine, cu anticorpi pe răspunsurile vechi ---------- */
+EV_POSIBIL.ecou = function (c, i) { return i >= 1 && !!G.cats[i - 1]; };
+EV_DUPA.ecou = function () {
+  numaratoare();
+  var e = EVS.ecou; if (!e) return;
+  var box = document.createElement('div'); box.className = 'sub evX ecouBox';
+  box.innerHTML = e.vechi.length ? '<span>marcate de anticorpi (nu mai merg):</span>' + e.vechi.map(function (n) { return '<s>' + esc(n) + '</s>'; }).join('')
+    : '<span>runda trecută n-a avut răspuns: orice răspuns bun ia ×2</span>';
+  $('intrebare').appendChild(box);
+};
+EV_PRIMESTE.ecou = function (ans) {
+  var e = EVS.ecou;
+  if (e && e.blocat[ans.nume]) {
+    var inp = $('rasp'); G.pend = null; inp.value = ''; inp.focus();
+    sunet.deja(); mesaj('„' + esc(ans.nume) + '” e marcat de anticorpi: încearcă altceva'); e.wig = acum(); return;
+  }
+  return accepta(ans);
+};
+EV_MULT.ecou = function (t, ans, R) { R.stampila = 'memorie imunitară'; return 2; };
+EV_DESEN.ecou = function (ts, dt, vy) {
+  var e = EVS.ecou; if (!e) return;
+  var X0 = W / 2, Y0 = vy(A.scafY) - 3, w = e.wig ? Math.max(0, 1 - (ts - e.wig) / 520) : 0;
+  e.ac.forEach(function (q) {
+    var k = e6ease((ts - q.t0) / 750); if (k <= 0) return;
+    var a = q.a + ts * .0004, r = (q.r + (1 - k) * 100) * (1 - .3 * Math.sin(w * Math.PI));
+    e6spr(SPR_AC, PAL_AC, X0 + Math.cos(a) * r * 1.3 - 5, Y0 + Math.sin(a) * r * .8 + Math.sin(ts * .003 + q.ph) * 1.5 - 5, 2);
+  });
+};
+
+/* ---------- 10 · Febră: lumea se încinge; banalul nu mai contează ---------- */
+function febraIese() { var el = $('febraT'); if (el) el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }); if (EVS.feb) EVS.feb.iese = acum(); }
+EV_EXPIRA.febra = function () { febraIese(); return false; };
+EV_MULT.febra = function (t, ans, R) { febraIese(); if (t === 'C') { R.stampila = 'febră · banal = 0'; return 0; } R.stampila = 'febră'; return 2; };
+EV_DESEN_I.febra = function (ts, dt, vy) {
+  var f = EVS.feb; if (!f) return;
+  var k = e6ease((ts - f.t0) / 1400); if (k <= 0) return;
+  cx.fillStyle = 'rgba(206,70,36,' + (.2 * k + .025 * k * Math.sin(ts * .004)) + ')'; cx.fillRect(0, 0, W, H);
+  cx.fillStyle = 'rgba(255,214,190,' + (.4 * k) + ')';                                   // aerul tremură și urcă
+  for (var j = 0; j < 10; j++) {
+    var yy = H - ((ts * .03 + j * 53) % (H + 24)), xx = (j * 37 + 11) % W;
+    for (var q = 0; q < 6; q++) cx.fillRect(Math.round(xx + Math.sin(yy * .2 + q * .9) * 2), Math.round(yy + q * 2), 1, 1);
+  }
+};
+EV_DESEN.febra = function (ts, dt, vy) {
+  var f = EVS.feb; if (!f) return;
+  var k = e6ease((ts - f.t0) / 1500) * (f.iese ? Math.max(0, 1 - (ts - f.iese) / 300) : 1), xT = W - 14, y0 = Math.round(H * .3), hT = 60;
+  var temp = 36.6 + (39.8 - 36.6) * e6ease((ts - f.t0 - 300) / 1300) + .05 * Math.sin(ts * .003), mh = Math.round(hT * (temp - 35) / 7);
+  if (k <= 0) return;
+  cx.globalAlpha = k;
+  e6r(xT - 3, y0 - 1, 6, hT + 2, '#1e1a2e'); e6r(xT - 2, y0, 4, hT, '#f3eee4');
+  e6disc(xT, y0 + hT + 4, 5, '#1e1a2e'); e6disc(xT, y0 + hT + 4, 4, '#c8463a');
+  e6r(xT - 1, y0 + hT - mh, 2, mh + 2, '#c8463a');
+  for (var g = 36; g <= 41; g++) { var yg = y0 + hT - Math.round(hT * (g - 35) / 7); e6r(xT + 3, yg, g === 37 ? 3 : 2, 1, g === 37 ? '#2a7d50' : '#1e1a2e'); }
+  cx.globalAlpha = 1;
+};
+
+/* ---------- 11 · Infecție virală: cuvintele întrebării sunt acoperite de capside ---------- */
+EV_DUPA.virus = function () {
+  $('iText').innerHTML = G.cats[G.i].q.split(/\s+/).map(function (w) { return '<span class="capsid">' + esc(w) + '</span>'; }).join(' ');
+  numaratoare();
+};
+EV_PORNIRE.virus = function () {
+  var sp = [].slice.call(document.querySelectorAll('#iText .capsid')), n = sp.length, ord = amesteca(sp.map(function (_, j) { return j; }), rndEv('virus'));
+  var pas = Math.min(900, 7000 / Math.max(1, n));
+  ord.forEach(function (j, k) {
+    evDupa(250 + k * pas, function () {
+      var s = sp[j]; if (!s || !s.isConnected) return;
+      s.classList.remove('capsid'); s.classList.add('liber');
+      s.animate([{ transform: 'scale(1.2)' }, { transform: 'none' }], { duration: 240, easing: 'ease-out' });
+      sunet.pop(k);
+      var v = EVS.vir && EVS.vir.v.filter(function (q) { return q.viu; })[0]; if (v) v.viu = false;
+    });
+  });
+};
+EV_MULT.virus = function (t, ans, R) { R.stampila = 'infecție virală'; return 1.5; };
+EV_DESEN.virus = function (ts, dt, vy) {
+  var e = EVS.vir; if (!e) return;
+  var X0 = W / 2, Y0 = vy(A.scafY) - 3;
+  e.v.forEach(function (q) {
+    if (!q.viu) {
+      if (!q.spart && q.x != null) { q.spart = true; for (var p = 0; p < 6; p++) A.part.push({ x: q.x, y: A.scafY - 3 + (q.y - Y0), vx: (Math.random() - .5) * 50, vy: -18 - Math.random() * 22, t: 0, v: .6, cul: '#c7b3e8', m: 2 }); }
+      return;
+    }
+    var k = e6ease((ts - q.t0) / 800); if (k <= 0) return;
+    var a = q.a + ts * .00035, r = q.r + (1 - k) * 110;
+    q.x = X0 + Math.cos(a) * r * 1.3; q.y = Y0 + Math.sin(a) * r * .75 + Math.sin(ts * .0025 + q.ph) * 2;
+    e6spr(SPR_VIR, PAL_VIR, q.x - 7, q.y - 7, 2);
+  });
+};
+
+/* ---------- 12 · Fus de diviziune: două întrebări, fiecare trasă spre un pol ---------- */
+EV_DUPA.fus = function () {
+  G.faza = 'alegere';
+  var a = G.cats[G.i], r = rndEv('fus'), ids = G.cats.map(function (x) { return x.id; });
+  var pool = D.categorii.filter(function (x) { return x.raspunsuri.length >= 5 && ids.indexOf(x.id) < 0 && x.id !== 'gen-os'; });
+  var b = pool[Math.floor(r() * pool.length)] || a, greu = a.raspunsuri.length <= b.raspunsuri.length ? a : b;
+  var f = EVS.fus = { a: a, b: b, greu: greu, t0: acum() }, box = document.createElement('div');
+  box.id = 'fusBox'; box.className = 'evX';
+  var q = function (c, j) { return '<button class="fusQ' + (c === greu ? ' greu' : '') + '" data-j="' + j + '"><span>' + esc(c.q) + '</span><em>' + c.raspunsuri.length + ' răspunsuri' + (c === greu ? ' · ×1,5' : '') + '</em></button>'; };
+  box.innerHTML = q(a, 0) + '<div class="fusTit">fusul trage două întrebări · alege una</div>' + q(b, 1);
+  document.body.appendChild(box);
+  box.animate([{ opacity: 0, transform: 'translate(-50%, -44%)' }, { opacity: 1, transform: 'translate(-50%, -50%)' }], { duration: 280, easing: 'ease-out' });
+  [].forEach.call(box.querySelectorAll('.fusQ'), function (bt) { bt.onclick = function () { alegeFus(+bt.dataset.j); }; });
+  evDupa(15000, function () { if (EVS.fus === f && !f.ales) alegeFus(0); });
+};
+function alegeFus(j) {
+  var f = EVS.fus, box = $('fusBox'); if (!f || f.ales || !box) return; f.ales = true;
+  var c = j ? f.b : f.a, alt = 1 - j, bt = box.querySelectorAll('.fusQ');
+  sunet.click(); sunet.trage();
+  f.cat = c; G.cats[G.i] = c; G.rundaCur.id = c.id; G.rundaCur.q = c.q; $('iText').textContent = c.q;
+  bt[j].classList.add('ales');
+  bt[alt].animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(' + (alt ? 34 : -34) + 'vh) scale(.35)', opacity: 0 }],
+    { duration: 700, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' });
+  evDupa(820, function () {
+    box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }).onfinish = function () { box.remove(); };
+    numaratoare();
+  });
+}
+EV_MULT.fus = function (t, ans, R) { var f = EVS.fus; if (f && f.cat && f.cat === f.greu) { R.stampila = 'fus · întrebarea grea'; return 1.5; } return 1; };
+EV_DESEN.fus = function (ts, dt, vy) {
+  var f = EVS.fus, box = $('fusBox'); if (!f || !box) return;
+  var bt = box.querySelectorAll('.fusQ'); if (bt.length < 2) return;
+  var k = e6ease((ts - f.t0) / 600);
+  var bb = box.getBoundingClientRect();
+  for (var j = 0; j < 2; j++) {
+    var r = bt[j].getBoundingClientRect(), xp = Math.round(W / 2), yp = Math.round((j ? bb.bottom / SC + 34 : bb.top / SC - 34)), ye = (j ? r.bottom : r.top) / SC;
+    for (var q = 0; q < 10; q++) { var u = q / 10 * Math.PI * 2 + ts * .0005; e6lin(xp, yp, xp + Math.cos(u) * 7, yp + Math.sin(u) * 7, '#7a4f22'); }   // asterul
+    e6r(xp - 2, yp - 2, 2, 4, '#1e1a2e'); e6r(xp + 1, yp - 1, 3, 2, '#1e1a2e');                                                // centriolii
+    for (q = 0; q < 7; q++) { var xx = (r.left + r.width * (.1 + q * .133)) / SC; e6lin(xp, yp, xp + (xx - xp) * k, yp + (ye - yp) * k, '#7a4f22'); }   // microtubulii
+  }
+};
+
+/* ---------- 13 · Mitoză: după primul răspuns, tardigradul se divide; al doilea trebuie să fie mai rar ---------- */
+EV_POSIBIL.mitoza = function (c) { var t = {}; c.raspunsuri.forEach(function (a) { t[M.treapta(a)] = 1; }); return Object.keys(t).length >= 2; };
+EV_PRIMESTE.mitoza = function (ans) {
+  var m = EVS.mit, inp = $('rasp'), t = M.treapta(ans), tr = TREPTE[t];
+  if (!m) return accepta(ans);
+  if (!m.prim) {
+    G.pend = null; inp.value = ''; inp.focus();
+    m.prim = { ans: ans, t: t };
+    if (t === 'L') return accepta(ans);                       // nimic nu e mai rar: runda se oprește aici
+    sunet.colonie(t); plusAici(W / 2, A.scafY - A.cam - 20, tr.pct, tr.cul);
+    m.div = acum(); evDupa(120, function () { sunet.diviziune(); });
+    mesaj('S-a divizat. Acum ceva mai rar decât <b style="color:' + tr.cul + '">' + tr.nume + '</b>');
+    if (!inp.dataset.ph) inp.dataset.ph = inp.placeholder; inp.placeholder = 'mai rar decât „' + ans.nume + '”';
+    spanEv('mitoză · a doua celulă');
+    return;
+  }
+  if (ans.nume === m.prim.ans.nume) { G.pend = null; inp.value = ''; sunet.deja(); mesaj('„' + esc(ans.nume) + '”: l-ai dat deja'); return; }
+  if (tr.pct <= TREPTE[m.prim.t].pct) {
+    G.pend = null; sunet.nu(); mesaj('„' + esc(ans.nume) + '” e ' + tr.nume + '. Trebuie mai rar decât ' + TREPTE[m.prim.t].nume);
+    inp.classList.remove('scutura'); void inp.offsetWidth; inp.classList.add('scutura'); inp.select();
+    return;
+  }
+  var c = G.cats[G.i], p = m.prim;
+  if (!p.ans.surpriza) { if (!S.atlas[c.id]) S.atlas[c.id] = {}; S.atlas[c.id][p.ans.nume] = (S.atlas[c.id][p.ans.nume] || 0) + 1; }
+  G.rundaCur.adaos = TREPTE[p.t].pct;
+  accepta(ans);
+  var R = G.rundaCur; R.colonii = [{ nume: p.ans.nume, t: p.t }, { nume: ans.nume, t: t }]; R.toate = [p.ans.nume, ans.nume]; R.ans = R.toate.join(', ');
+};
+EV_EXPIRA.mitoza = function () { var m = EVS.mit; if (m && m.prim) { accepta(m.prim.ans); return true; } return false; };
+EV_DESEN.mitoza = function (ts, dt, vy) {
+  var m = EVS.mit; if (!m || !m.div) return;
+  var k = e6ease((ts - m.div) / 700), d = Math.round(13 * k);
+  EVS.dx = -d;
+  var sx = Math.round(W / 2 - 18), sy = vy(A.scafY), bob = Math.round(Math.sin(A.t * 2.4 + 1.3) * 1.2), spr = Math.floor(A.t * 4 + 1) % 2 ? SP.T1 : SP.T0;
+  cx.drawImage(spr, sx + d, sy + bob - 12, 36, 18);
+  if (k < 1) e6r(Math.round(W / 2) - 1, sy - 15, 2, Math.round(22 * (1 - k)), '#c8466b');   // brazda de clivaj
+};
+
+/* ---------- 14 · Apoptoză: fiecare greșeală rupe o bucată de membrană și 4 secunde ---------- */
+EV_GRESIT.apoptoza = function () {
+  var e = EVS.apo; if (!e || G.faza !== 'joc') return;
+  e.g++; G.tStart -= 4000; sunet.bleb(); vibreaza(20);
+  langaCeas('−4 s', '#8a2f3a');
+  var c = $('ceas'); c.classList.remove('puls'); void c.offsetWidth; c.classList.add('puls');
+  for (var j = 0; j < 3; j++) { var a = Math.random() * Math.PI * 2; e.b.push({ x: Math.cos(a) * 17, y: Math.sin(a) * 8, vx: Math.cos(a) * (16 + Math.random() * 10), vy: Math.sin(a) * 10 - 10, t0: acum(), r: 2 + (j % 2) }); }
+};
+EV_MULT.apoptoza = function (t, ans, R) { R.stampila = 'apoptoză evitată'; return 1.5; };
+function e6bleb(x, y, r) { r = Math.max(1, Math.round(r)); e6disc(x, y, r + 1, '#8a2f3a'); e6disc(x, y, r, '#f6d8d8'); }
+EV_DESEN.apoptoza = function (ts, dt, vy) {
+  var e = EVS.apo; if (!e) return;
+  var X0 = W / 2, Y0 = vy(A.scafY) - 3, n = Math.min(10, 2 + e.g * 2);
+  for (var j = 0; j < n; j++) { var a = j * 2.39996 + .4; e6bleb(X0 + Math.cos(a) * 17, Y0 + Math.sin(a) * 8, (j % 3 === 0 ? 3 : 2) * (1 + .2 * Math.sin(ts * .006 + j))); }
+  e.b = e.b.filter(function (q) { return ts - q.t0 < 1400; });
+  e.b.forEach(function (q) {
+    var u = (ts - q.t0) / 1000; cx.globalAlpha = 1 - (ts - q.t0) / 1400;
+    e6bleb(X0 + q.x + q.vx * u, Y0 + q.y + q.vy * u + 10 * u * u, q.r + 1); cx.globalAlpha = 1;
+  });
+};
+
+/* ---------- 15 · Enzimă: taie lanțul de substrat; multiplicatorul scade cât timp taie ---------- */
+function multEnz() { return Math.round((1 + Math.max(0, Math.min(G.sec, ramasAcum())) / G.sec) * 10) / 10; }
+EV_PORNIRE.enzima = function () { if (EVS.enz) { EVS.enz.start = acum(); EVS.enz.ultim = ''; } };
+EV_MULT.enzima = function (t, ans, R) {
+  var e = EVS.enz, mlt = multEnz(); if (e && e.start) e.oprit = Math.min(1, (acum() - e.start) / 1000 / G.sec);
+  R.stampila = 'enzimă'; return mlt;
+};
+EV_DESEN_I.enzima = function (ts, dt, vy) {
+  var e = EVS.enz; if (!e) return;
+  var y = vy(e.y); if (y < -10 || y > H + 10) return;
+  var N = 22, x0 = 8, pas = (W - 16) / (N - 1), k = e6ease((ts - e.t0) / 700), lung = (W - 16) * k;
+  var p = e.start ? (e.oprit != null ? e.oprit : Math.min(1, (ts - e.start) / 1000 / G.sec)) : 0, xe = x0 - 4 + (W - 8) * p;
+  var yb = function (j) { return y + Math.round(Math.sin(j * .9 + ts * .002) * 2); };
+  for (var j = 0; j < N; j++) {
+    var x = x0 + j * pas; if (x - x0 > lung) break;
+    var taiat = x < xe - 3, yy = yb(j);
+    if (taiat) {
+      if (!e.tt[j]) { e.tt[j] = ts; sunet.taie(); }
+      var u = Math.min(1, (ts - e.tt[j]) / 800); yy += Math.round(u * 6 + (j % 2 ? 1 : -1) * u * 3);
+    } else if (j < N - 1 && x + pas - x0 <= lung) e6lin(x + 2, yy, x + pas - 2, yb(j + 1), '#3f6a1c');   // legătura peptidică
+    e6spr(SPR_BILA, taiat ? PAL_BILA2 : PAL_BILA, x - 3, yy - 3, 2);
+  }
+  if (k >= 1) e6spr(SPR_ENZ, PAL_ENZ, xe - 10, y - 8 + Math.round(Math.sin(ts * .005) * 1), 2);
+  if (e.start && e.oprit == null && G.faza === 'joc') { var txt = 'enzimă · ×' + String(multEnz()).replace('.', ','); if (txt !== e.ultim) { e.ultim = txt; spanEv(txt); } }
+};
+
+/* ---------- 16 · Fotosinteză (doar la plante): lumină, cloroplaste, bule de oxigen ---------- */
+EV_POSIBIL.fotosinteza = function (c) { return c.domeniu === 'plante'; };
+EV_MULT.fotosinteza = function (t, ans, R) { if ('RDL'.indexOf(t) >= 0) { R.stampila = 'fotosinteză'; return 2; } return 1; };
+EV_DESEN_I.fotosinteza = function (ts, dt, vy) {
+  var f = EVS.fot; if (!f) return; var k = e6ease((ts - f.t0) / 1200); if (k <= 0) return;
+  cx.fillStyle = 'rgba(150,200,90,' + (.08 * k) + ')'; cx.fillRect(0, 0, W, H);
+  cx.fillStyle = 'rgba(255,246,190,' + (.17 * k) + ')';
+  for (var b = 0; b < 3; b++) { var bx = ((b * 74 + ts * .006) % (W + 140)) - 90; for (var y = 0; y < H; y += 2) cx.fillRect(Math.round(bx + y * .45), y, 12 + b * 5, 2); }
+};
+EV_DESEN.fotosinteza = function (ts, dt, vy) {
+  var f = EVS.fot; if (!f) return; var X0 = W / 2, Y0 = vy(A.scafY) - 3;
+  f.clo.forEach(function (q, j) {
+    var k = e6ease((ts - f.t0 - j * 120) / 900); if (k <= 0) return;
+    var a = q.a + ts * .00025, r = q.r + (1 - k) * 100, x = X0 + Math.cos(a) * r * 1.35, y = Y0 + Math.sin(a) * r * .7 + Math.sin(ts * .002 + q.ph) * 2;
+    e6spr(SPR_CLO, PAL_CLO, x - 9, y - 5, 2);
+    if (k >= 1 && ts - q.ult > 520 + j * 90) { q.ult = ts; f.bule.push({ x: x + 5, y: y - 6, t0: ts }); if (Math.random() < .08) sunet.bula(); }
+  });
+  f.bule = f.bule.filter(function (b) { return ts - b.t0 < 1600; });
+  f.bule.forEach(function (b) {
+    var u = (ts - b.t0) / 1000, x = b.x + Math.sin(u * 5 + b.x) * 1.5, y = b.y - u * 22;
+    cx.globalAlpha = 1 - (ts - b.t0) / 1600; e6disc(x, y, 2, '#5d7f9a'); e6disc(x, y, 1, '#e8f6ff'); cx.globalAlpha = 1;
+  });
+};
+
+/* ---------- 17 · Melatonină: noapte; lanterna din jurul tardigradului și o rază peste întrebare ---------- */
+EV_MULT.noapte = function (t, ans, R) { if (EVS.noa) EVS.noa.iese = acum(); document.body.classList.remove('noapteQ'); R.stampila = 'melatonină'; return 1.5; };
+EV_EXPIRA.noapte = function () { if (EVS.noa) EVS.noa.iese = acum(); document.body.classList.remove('noapteQ'); return false; };
+EV_DESEN.noapte = function (ts, dt, vy) {
+  var e = EVS.noa; if (!e) return;
+  var k = e6ease((ts - e.t0) / 900) * (e.iese ? Math.max(0, 1 - (ts - e.iese) / 800) : 1); if (k <= 0) return;
+  var X0 = Math.round(W / 2), Y0 = vy(A.scafY) - 3, R1 = 40, R0 = 34, y, j;
+  cx.fillStyle = '#0d0b1a';
+  for (y = 0; y < H; y += 2) {
+    var dy = y + 1 - Y0, ho = Math.abs(dy) < R1 ? Math.round(Math.sqrt(R1 * R1 - dy * dy) * 1.25 / 2) * 2 : -1, hi = Math.abs(dy) < R0 ? Math.round(Math.sqrt(R0 * R0 - dy * dy) * 1.25 / 2) * 2 : -1;
+    cx.globalAlpha = .88 * k;
+    if (ho < 0) { cx.fillRect(0, y, W, 2); continue; }
+    cx.fillRect(0, y, X0 - ho, 2); cx.fillRect(X0 + ho, y, W - X0 - ho, 2);
+    cx.globalAlpha = .45 * k;
+    if (hi < 0) cx.fillRect(X0 - ho, y, ho * 2, 2); else { cx.fillRect(X0 - ho, y, ho - hi, 2); cx.fillRect(X0 + hi, y, ho - hi, 2); }
+  }
+  cx.fillStyle = '#b9b4f0';                                                 // melatonina plutește în întuneric
+  for (j = 0; j < 16; j++) {
+    var x = (j * 47 + ts * .004 * (j % 3 + 1)) % W, yy = (j * 83 + Math.sin(ts * .001 + j) * 8 + H) % H;
+    if (Math.hypot(x - X0, (yy - Y0) * 1.25) < R1 + 6) continue;
+    cx.globalAlpha = k * (.45 + .3 * Math.sin(ts * .003 + j)); cx.fillRect(Math.round(x), Math.round(yy), 1, 1);
+  }
+  cx.globalAlpha = 1;
+  if (document.body.classList.contains('noapteQ')) $('iText').style.setProperty('--mx', (50 + 44 * Math.sin(ts * .0011)).toFixed(1) + '%');
+};
+
+/* ---------- 18 · Roata codonilor: opt codoni, fiecare cu efectul lui ---------- */
+var ROATA = [
+  { cod: 'AUG', aa: 'start', ef: '×2 +5s', mult: 2, sec: 5, f: '#2a7d50', t: '#f3eee4' },
+  { cod: 'GCU', aa: 'Ala', ef: '×1,5', mult: 1.5, sec: 0, f: '#f3eee4', t: '#1e1a2e' },
+  { cod: 'UAA', aa: 'stop', ef: '×0,5', mult: .5, sec: 0, f: '#b8323f', t: '#f3eee4' },
+  { cod: 'CAU', aa: 'His', ef: '+10 s', mult: 1, sec: 10, f: '#e6dfd0', t: '#1e1a2e' },
+  { cod: 'UGG', aa: 'Trp', ef: '×3', mult: 3, sec: 0, f: '#a8780a', t: '#f3eee4' },
+  { cod: 'UUC', aa: 'Phe', ef: '−8 s', mult: 1, sec: -8, f: '#5d5672', t: '#f3eee4' },
+  { cod: 'ACG', aa: 'Thr', ef: '×2', mult: 2, sec: 0, f: '#f3eee4', t: '#1e1a2e' },
+  { cod: 'GGA', aa: 'Gly', ef: '×1', mult: 1, sec: 0, f: '#e6dfd0', t: '#1e1a2e' }
+];
+function svgRoata() {
+  var r = 100, h = '<svg viewBox="-112 -112 224 224" aria-hidden="true"><circle r="106" cx="3" cy="3" fill="rgba(30,26,46,.45)"/>';
+  ROATA.forEach(function (z, k) {
+    var a0 = (-90 + k * 45 - 22.5) * Math.PI / 180, a1 = (-90 + k * 45 + 22.5) * Math.PI / 180;
+    h += '<path class="roataSect" d="M0 0 L' + (r * Math.cos(a0)).toFixed(2) + ' ' + (r * Math.sin(a0)).toFixed(2) + ' A' + r + ' ' + r + ' 0 0 1 ' + (r * Math.cos(a1)).toFixed(2) + ' ' + (r * Math.sin(a1)).toFixed(2) + ' Z" fill="' + z.f + '" stroke="#1e1a2e" stroke-width="2"/>';
+    h += '<g transform="rotate(' + k * 45 + ')" fill="' + z.t + '" text-anchor="middle"><text y="-77" style="font: 700 16px \'IBM Plex Mono\', monospace">' + z.cod + '</text>' +
+      '<text y="-64" style="font: 500 9px \'IBM Plex Mono\', monospace">' + z.aa + '</text><text y="-49" style="font: 700 12px \'Pixelify Sans\', monospace">' + z.ef + '</text></g>';
+  });
+  return h + '<circle r="102" fill="none" stroke="#1e1a2e" stroke-width="4"/><circle r="19" fill="#3b3486" stroke="#1e1a2e" stroke-width="3"/>' +
+    '<text y="3.5" text-anchor="middle" fill="#f3eee4" style="font: 700 10px \'IBM Plex Mono\', monospace">ARNm</text></svg>';
+}
+EV_DUPA.roata = function () {
+  G.faza = 'alegere';
+  var r = rndEv('roata'), k = Math.floor(r() * ROATA.length), box = document.createElement('div');
+  box.id = 'roataBox'; box.className = 'evX';
+  box.innerHTML = '<div class="roataAc"></div><div class="roataDisc">' + svgRoata() + '</div><button class="buton plin" id="roataBtn">Învârte</button>';
+  document.body.appendChild(box);
+  box.animate([{ opacity: 0, transform: 'translate(-50%, -50%) scale(.85)' }, { opacity: 1, transform: 'translate(-50%, -50%)' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  var disc = box.querySelector('.roataDisc'), btn = $('roataBtn');
+  var invarte = function () {
+    if (EVS.roata || !disc.isConnected) return;
+    var z = ROATA[k], th = 360 * 5 + (360 - k * 45) % 360 + (r() - .5) * 26;
+    EVS.roata = { k: k, z: z }; btn.disabled = true; sunet.click();
+    var an = disc.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(' + th.toFixed(1) + 'deg)' }], { duration: 3400, easing: 'cubic-bezier(.12,.62,.12,1)', fill: 'forwards' }), ult = -1;
+    (function tic() {
+      if (!disc.isConnected || an.playState === 'finished') return;
+      var mt = getComputedStyle(disc).transform.match(/matrix\(([^,]+),\s*([^,]+)/);
+      if (mt) { var a = Math.atan2(+mt[2], +mt[1]) * 180 / Math.PI, s = Math.floor((((a + 22.5) % 360) + 360) % 360 / 45); if (s !== ult) { if (ult >= 0) sunet.ticRoata(); ult = s; } }
+      requestAnimationFrame(tic);
+    })();
+    an.onfinish = function () {
+      if (!disc.isConnected) return;
+      var p = disc.querySelectorAll('.roataSect')[k]; if (p) { p.classList.add('castig'); p.parentNode.appendChild(p); }
+      arataTitlu(z.cod + ' · ' + z.aa, z.ef, EVENIMENTE.roata.cul, 1500, false); A.shake = Math.max(A.shake, 1.4); vibreaza(25);
+      spanEv('codon ' + z.cod + ' · ' + z.ef);
+      evDupa(1750, function () {
+        box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }).onfinish = function () { box.remove(); };
+        numaratoare();
+      });
+    };
+  };
+  btn.onclick = invarte; disc.onclick = invarte;
+  evDupa(8000, invarte);
+};
+EV_PORNIRE.roata = function () { var z = EVS.roata && EVS.roata.z; if (z && z.sec) { G.sec = SECUNDE + z.sec; G.ultimTic = G.sec; } };
+EV_MULT.roata = function (t, ans, R) { var z = EVS.roata && EVS.roata.z; if (!z) return 1; R.stampila = 'codon ' + z.cod; return z.mult; };
+
+/* ---------- 19 · Hipocamp: joc de memorie cu cele cinci trepte; fiecare pereche = 3 secunde ---------- */
+EV_DUPA.hipocamp = function () {
+  G.faza = 'alegere';
+  var tr = ['C', 'X', 'R', 'D', 'L'], carti = amesteca(tr.concat(tr), rndEv('hipo')), box = document.createElement('div');
+  box.id = 'hipoBox'; box.className = 'evX col panou';
+  box.innerHTML = '<div class="hipoSus"><b>Memorează</b><span id="hipoNr">0 / 5 perechi · +0 s</span></div><div class="hipoGrila"></div><div class="hipoT"><i></i></div>';
+  document.body.appendChild(box);
+  var gr = box.querySelector('.hipoGrila'), h = EVS.hipo = { p: 0, deschise: [], blocat: true, gata: false, el: [] };
+  carti.forEach(function (t, j) {
+    var b = document.createElement('button'); b.className = 'hc arata'; b.dataset.t = t; b.setAttribute('aria-label', 'carte ' + (j + 1));
+    b.innerHTML = '<span class="fata"></span><span class="spate"></span>'; b.querySelector('.fata').appendChild(spriteCard(t, 34));
+    b.onclick = function () { cartePe(j); }; gr.appendChild(b); h.el.push(b);
+  });
+  box.animate([{ opacity: 0, transform: 'translate(-50%, -46%)' }, { opacity: 1, transform: 'translate(-50%, -50%)' }], { duration: 280, easing: 'ease-out' });
+  evDupa(1800, function () {                                     // 1,5 s cu fața în sus, apoi se întorc
+    h.el.forEach(function (b, j) { evDupa(j * 35, function () { b.classList.remove('arata'); }); });
+    sunet.carte();
+    evDupa(500, function () {
+      h.blocat = false; box.querySelector('.hipoSus b').textContent = 'Găsește perechile';
+      box.querySelector('.hipoT i').animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: 15000, fill: 'forwards' });
+      evDupa(15000, gataHipo);
+    });
+  });
+};
+function cartePe(j) {
+  var h = EVS.hipo; if (!h || h.blocat || h.gata) return;
+  var b = h.el[j]; if (b.classList.contains('arata')) return;
+  b.classList.add('arata'); sunet.carte(); h.deschise.push(j);
+  if (h.deschise.length < 2) return;
+  var a = h.el[h.deschise[0]];
+  if (a.dataset.t === b.dataset.t) {
+    a.classList.add('gasit'); b.classList.add('gasit'); h.p++; h.deschise = [];
+    sunet.os(a.dataset.t); vibreaza(15);
+    $('hipoNr').textContent = h.p + ' / 5 perechi · +' + 3 * h.p + ' s';
+    if (h.p === 5) { h.blocat = true; evDupa(400, gataHipo); }
+  } else {
+    h.blocat = true; sunet.deja();
+    evDupa(650, function () { a.classList.remove('arata'); b.classList.remove('arata'); h.deschise = []; h.blocat = false; });
+  }
+}
+function gataHipo() {
+  var h = EVS.hipo, box = $('hipoBox'); if (!h || h.gata) return; h.gata = true; h.blocat = true;
+  arataTitlu('+' + 3 * h.p + ' secunde', h.p === 5 ? 'toate perechile · ×1,5' : h.p + ' din 5 perechi', EVENIMENTE.hipocamp.cul, 1400, false);
+  if (h.p) sunet.umple();
+  spanEv('hipocamp · +' + 3 * h.p + ' s' + (h.p === 5 ? ' · ×1,5' : ''));
+  evDupa(900, function () { if (box) box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' }).onfinish = function () { box.remove(); }; });
+  evDupa(1650, numaratoare);
+}
+EV_PORNIRE.hipocamp = function () { var h = EVS.hipo; if (h && h.p) { G.sec = SECUNDE + 3 * h.p; G.ultimTic = G.sec; } };
+EV_MULT.hipocamp = function (t, ans, R) { if (EVS.hipo && EVS.hipo.p === 5) { R.stampila = 'hipocamp · 5 perechi'; return 1.5; } return 1; };
+
 function runda() {
+  evCurata();
+  G.ev = alegeEv(G.i);
+  if (G.ev === 'radiografie' && G.cats[G.i].id !== 'gen-os') {   // radiografia aduce „Numește un os”; dacă era mai încolo în probă, schimbă locurile
+    var jOs = G.cats.map(function (x) { return x.id; }).indexOf('gen-os');
+    if (jOs > G.i) G.cats[jOs] = G.cats[G.i];
+    G.cats[G.i] = D.categorii.filter(function (x) { return x.id === 'gen-os'; })[0];
+  }
+  if (G.ev === 'ecou' && G.i > 0) G.cats[G.i] = G.cats[G.i - 1];   // memoria imunitară: aceeași categorie încă o dată
   var c = G.cats[G.i];
   G.faza = 'numaratoare'; G.pend = null;
   G.rundaCur = { id: c.id, q: c.q, ans: null, t: null, pts: 0, nou: false, incercari: [] };
-  evCurata();
-  G.ev = alegeEv(G.i);
   var E = G.ev && EVENIMENTE[G.ev];
   $('iNr').innerHTML = 'Categoria ' + (G.i + 1) + ' din ' + G.n + (E ? ' · <span style="color:' + E.hartie + '">' + E.mic + '</span>' : '');
   $('iText').textContent = c.q;
@@ -1650,10 +2832,12 @@ function runda() {
   desenRunde();
   if (E) {
     G.nrEv++; G.rundaCur.ev = G.ev; G.faza = 'eveniment';
+    (G.evFolosite = G.evFolosite || []).push(G.ev);
+    S.evVazute = S.evVazute || {}; S.evVazute[G.ev] = (S.evVazute[G.ev] || 0) + 1; salveaza();
     arata('intrebare', false); arata('numar', false);
     EVS.id = G.ev; EVS.t0 = acum();
     titluEv(G.ev); INTRO[G.ev]();
-    evDupa(2500, numaratoare);
+    evDupa(2500, G.ev === 'secventiere' ? alegereSecv : EV_DUPA[G.ev] || numaratoare);
   } else numaratoare();
 }
 function numaratoare() {
@@ -1673,13 +2857,15 @@ function pornesteCeas() {
   arata('numar', false); arata('bara', true);
   $('mesaj').innerHTML = ''; var inp = $('rasp'); inp.value = ''; inp.disabled = false; inp.focus();
   if (G.ev === 'adrenalina') adrenalinaCeas();
+  if (EV_PORNIRE[G.ev]) EV_PORNIRE[G.ev]();
   bucla();
 }
 function bucla() {
   if (G.faza !== 'joc') return;
   var ramas = G.sec - (acum() - G.tStart) / 1000;
   var arc = document.querySelector('#ceas .arc'), Lc = 2 * Math.PI * 21;
-  if (!G.arcFix) { arc.style.strokeDasharray = Lc; arc.style.strokeDashoffset = Lc * (1 - Math.max(0, Math.min(ramas, SECUNDE)) / SECUNDE); }   // cercul întreg = 25 s
+  var baza = Math.max(SECUNDE, G.sec);   // cercul întreg = 25 s (90 s la secvențiere)
+  if (!G.arcFix) { arc.style.strokeDasharray = Lc; arc.style.strokeDashoffset = Lc * (1 - Math.max(0, Math.min(ramas, baza)) / baza); }
   var sec = Math.max(0, Math.ceil(ramas));
   if (!G.ceasFix) $('ceasN').textContent = sec;
   $('ceas').classList.toggle('putin', ramas <= 5);
@@ -1691,6 +2877,10 @@ function bucla() {
   if (ramas <= 0) {
     if (G.ev === 'criptobioza' && !G.evFolosit) return criptobioza();
     if (G.ev === 'cultura' && EVS.colonii && EVS.colonii.length) return finalCultura();
+    if (G.ev === 'radiografie' && EVS.oase && EVS.oase.length) return finalRadiografie();
+    if (EVS.secv && EVS.secv.activ) return pierdeSecv();
+    if (EV_EXPIRA[G.ev] && EV_EXPIRA[G.ev]()) return;
+    if (EVS.film) EVS.film.iese = acum();
     return expirat();
   }
   requestAnimationFrame(bucla);
@@ -1758,7 +2948,7 @@ function criptobioza() {
 }
 
 /* ---------- 3 · Cultură bacteriană: fiecare răspuns e o colonie; la final, macrofagul le mănâncă ---------- */
-function primeste(ans) { return G.ev === 'cultura' ? colonie(ans) : accepta(ans); }
+function primeste(ans) { if (EV_PRIMESTE[G.ev]) return EV_PRIMESTE[G.ev](ans); return G.ev === 'cultura' ? colonie(ans) : G.ev === 'radiografie' ? osNou(ans) : accepta(ans); }
 function colonie(ans) {
   var inp = $('rasp'), c = G.cats[G.i], t = M.treapta(ans), tr = TREPTE[t], runda_ = G.i;
   G.pend = null; inp.value = ''; inp.focus();
@@ -1809,7 +2999,9 @@ function finalCultura() {
   });
 }
 function htmlCultura(R) {
-  return '<div class="treapta" style="color:#5b3a9a">' + R.colonii.length + (R.colonii.length === 1 ? ' colonie' : ' colonii') + '</div><div class="lista">' + R.colonii.map(function (k) {
+  var n = R.colonii.length, oase = R.ev === 'radiografie', de = n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? ' de' : '';
+  return '<div class="treapta" style="color:' + (oase ? '#2d5c80' : R.ev === 'mitoza' ? '#9a3a5a' : '#5b3a9a') + '">' + n + de + (oase ? (n === 1 ? ' răspuns' : ' răspunsuri') : (R.ev === 'mitoza' ? (n === 1 ? ' celulă' : ' celule') : n === 1 ? ' colonie' : ' colonii')) + '</div>' +
+    (oase ? '<div class="nr206"><b>' + R.n206 + '</b> din 206 oase aprinse</div>' : '') + '<div class="lista">' + R.colonii.map(function (k) {
     var tr = TREPTE[k.t];
     return '<div><i style="background:' + tr.lum + ';border-color:' + tr.cul + '"></i><span>' + esc(k.nume) + ' <small style="color:' + tr.cul + '">' + tr.nume + '</small></span><em>+' + tr.pct + '</em></div>';
   }).join('') + '</div><div class="total"><span>Total</span><span class="tot">+' + R.pts + '</span></div>';
@@ -1822,6 +3014,7 @@ function trimite() {
   if (G.faza !== 'joc') return;
   var inp = $('rasp'), text = inp.value.trim(), c = G.cats[G.i];
   if (!text) return;
+  if (EVS.secv && EVS.secv.activ) return incercareSecv(text);
   if (G.pend && text === G.pend.nume) return primeste(G.pend);
   // surpriză: „alessia” la prima categorie, în orice mod, e mereu treapta de sus
   if (G.i === 0 && text.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '') === 'alessia') return primeste({ nume: 'Alessia', t: 'D', legendar: true, surpriza: true });
@@ -1844,6 +3037,7 @@ function trimite() {
     A.clatina = performance.now();
     var qi = $('intrebare'); qi.classList.remove('intra', 'zgaltaie'); void qi.offsetWidth; qi.classList.add('zgaltaie');
   }
+  if (EV_GRESIT[G.ev]) EV_GRESIT[G.ev](text);
 }
 
 function accepta(ans) {
@@ -1852,8 +3046,8 @@ function accepta(ans) {
   if (!S.atlas[c.id]) S.atlas[c.id] = {};
   var nou = !S.atlas[c.id][ans.nume];
   if (!ans.surpriza) { S.atlas[c.id][ans.nume] = (S.atlas[c.id][ans.nume] || 0) + 1; salveaza(); }
-  var R = G.rundaCur; R.ans = ans.nume; R.t = t; R.nou = nou; R.pts = Math.round(tr.pct * (G.ev === 'adrenalina' ? 1.5 : 1)); R.nota = ans.nota || '';
-  if (G.ev === 'adrenalina') R.stampila = 'adrenalină'; else if (G.ev === 'criptobioza' && G.evFolosit) R.stampila = 'criptobioză';
+  var R = G.rundaCur; R.ans = ans.nume; R.t = t; R.nou = nou; R.mult = G.ev === 'adrenalina' ? 1.5 : G.ev === 'secventiere' ? 2 : 1; if (EV_MULT[G.ev]) R.mult = EV_MULT[G.ev](t, ans, R); R.pts = Math.round(tr.pct * R.mult) + (R.adaos || 0); R.nota = ans.nota || '';
+  if (G.ev === 'adrenalina') R.stampila = 'adrenalină'; else if (G.ev === 'secventiere') R.stampila = 'secvențiere'; else if (G.ev === 'criptobioza' && G.evFolosit) R.stampila = 'criptobioză';
   $('rasp').disabled = true; arata('bara', false); mesaj('');
   sunet.urgenta(0); document.body.classList.remove('urgent'); evGata(true);
   A.liniiY = A.scafY; A.linii = 0; A.flash = {};
@@ -1912,17 +3106,18 @@ function cardRunda() {
     el.insertAdjacentHTML('beforeend',
       '<div class="treapta" style="color:' + tr.cul + '">' + tr.nume + '</div>' +
       '<div class="ras">„' + esc(R.ans) + '”</div>' +
-      '<div class="pct">' + (R.pts !== tr.pct ? tr.pct + ' × 1,5 = ' : '') + '<b>+' + R.pts + '</b> puncte</div>' +
+      '<div class="pct">' + (R.mult != null && R.mult !== 1 ? tr.pct + ' × ' + String(R.mult).replace('.', ',') + ' = ' : '') + '<b>+' + R.pts + '</b> puncte</div>' +
       (R.stampila ? '<div class="stampila">' + R.stampila + '</div>' : '') +
       (R.nota ? '<div class="nota">' + esc(R.nota) + '</div>' : ''));
   } else {
     var exemple = c.raspunsuri.filter(function (a) { return a.t === 'C'; }).slice(0, 3).map(function (a) { return a.nume; });
     el.insertAdjacentHTML('beforeend',
       '<div class="ekg"><svg viewBox="0 0 120 24"><polyline points="0,12 30,12 36,4 42,20 48,12 120,12"/></svg></div>' +
-      '<div class="treapta" style="color:var(--eozina)">Timp expirat</div>' +
+      '<div class="treapta" style="color:var(--eozina)">' + (R.titluGol || (R.ratat ? 'Nu l-ai ghicit' : 'Timp expirat')) + '</div>' +
       '<div class="pct">0 puncte</div>' +
-      '<div class="fraza">Mergea, de exemplu: ' + esc(exemple.join(', ')) + '</div>');
+      (R.frazaGol ? '<div class="fraza">' + R.frazaGol + '</div>' : R.ratat ? '<div class="fraza">Era „' + esc(R.ratat) + '”, răspunsul de un celulion.</div>' : '<div class="fraza">Mergea, de exemplu: ' + esc(exemple.join(', ')) + '</div>'));
   }
+  if (R.extra) el.insertAdjacentHTML('beforeend', '<div class="fraza">' + R.extra + '</div>');
   if (R.incercari.length) el.insertAdjacentHTML('beforeend', '<div class="incercari">' + R.incercari.map(textIncercare).join('<br>') + '</div>');
   var ultim = G.i === G.n - 1;
   el.insertAdjacentHTML('beforeend', '<button class="buton plin" id="mai">' + (ultim ? 'Vezi rezultatul' : 'Mai adânc') + '</button>');
@@ -2217,7 +3412,8 @@ sunet.laBataie(function () { if (G.faza !== 'joc') return; if (EVS.id === 'adren
 document.addEventListener('pointerdown', function () { if (G.faza === 'start') sunet.porneste(); }, { once: true });
 
 // unelte de depanare în consolă
-window.TG = { ramas: function (sec) { G.tStart = performance.now() - (G.sec - sec) * 1000; }, EVS: function () { return EVS; }, G: G, A: A, S: S, D: D, sunet: sunet, ecranFinal: ecranFinal, anuntZona: anuntZona, salt: function (y) { A.scafY = A.scafTinta = y; A.cam = y - H * .42; } };
+$('rasp').addEventListener('input', function () { if (EVS.secv && EVS.secv.activ) randLive(); });
+window.TG = { alegeFus: alegeFus, cartePe: cartePe, ROATA: ROATA, alegeEv: alegeEv, ramas: function (sec) { G.tStart = performance.now() - (G.sec - sec) * 1000; }, EVS: function () { return EVS; }, G: G, A: A, S: S, D: D, sunet: sunet, ecranFinal: ecranFinal, anuntZona: anuntZona, salt: function (y) { A.scafY = A.scafTinta = y; A.cam = y - H * .42; } };
 
 redim();
 ecranStart();

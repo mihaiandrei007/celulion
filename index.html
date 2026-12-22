@@ -359,6 +359,31 @@ body.noapteQ #iText { -webkit-mask-image: radial-gradient(ellipse 96px 48px at v
 .hc canvas { width: 34px; height: 34px; image-rendering: pixelated; }
 #hipoBox .hipoT { margin-top: 10px; height: 8px; border: 2px solid var(--cerneala); background: var(--hartie-2); }
 #hipoBox .hipoT i { display: block; height: 100%; background: #2d5c80; transform-origin: 0 50%; }
+/* ===== evenimentele 20–21 ===== */
+#pmTot { position: fixed; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+#pmTot.tu { cursor: pointer; }
+#evTitlu.evLoc { top: var(--sus, 57%); }
+.pmUnda { position: absolute; width: 58px; height: 58px; border: 3px solid #f4d36b; border-radius: 50%; pointer-events: none; }
+#hmTot { position: fixed; inset: 0; pointer-events: none; }
+#pmHint { position: absolute; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); padding: 7px 14px 9px; background: var(--hartie); border: 2px solid var(--cerneala); box-shadow: var(--umbra); text-align: center; white-space: nowrap; }
+#pmHint b { display: block; font-family: var(--px); font-weight: 600; font-size: 17px; line-height: 1.2; }
+#pmHint i { display: block; height: 7px; margin-top: 6px; border: 2px solid var(--cerneala); background: var(--hartie-2); }
+#pmHint u { display: block; height: 100%; background: #9e2533; transform-origin: 0 50%; }
+#pmTot #pmHint u { background: #2a7d50; }
+#hemBox { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: min(420px, calc(100% - 28px)); padding: 11px 14px 13px; text-align: center; }
+#hemBox label { display: block; font-family: var(--px); font-weight: 600; font-size: 18px; }
+#hemBox .hemRand { display: grid; grid-template-columns: 44px 1fr 44px; gap: 12px; align-items: center; margin: 8px 0 10px; }
+#hemBox .hemRand .buton { margin: 0; padding: 0; height: 42px; font-size: 22px; touch-action: none; user-select: none; -webkit-user-select: none; }
+#hemBox #hemOk { margin: 0; width: 100%; padding: 9px 0; }
+#hemBox #hemOk:disabled { opacity: .45; }
+#hemBox .hipoT { margin-top: 10px; height: 7px; border: 2px solid var(--cerneala); background: var(--hartie-2); }
+#hemBox .hipoT i { display: block; height: 100%; background: #9e2533; transform-origin: 0 50%; }
+#hemR { -webkit-appearance: none; appearance: none; width: 100%; height: 42px; margin: 0; background: none; cursor: pointer; --p: 0%; }
+#hemR::-webkit-slider-runnable-track { height: 14px; border: 2px solid var(--cerneala); background: linear-gradient(90deg, #d24c5b var(--p), var(--hartie-2) var(--p)); }
+#hemR::-moz-range-track { height: 10px; border: 2px solid var(--cerneala); background: linear-gradient(90deg, #d24c5b var(--p), var(--hartie-2) var(--p)); }
+#hemR::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 34px; margin-top: -12px; background: #9e2533; border: 2px solid var(--cerneala); box-shadow: 2px 2px 0 rgba(30,26,46,.45); }
+#hemR::-moz-range-thumb { width: 20px; height: 30px; border-radius: 0; background: #9e2533; border: 2px solid var(--cerneala); box-shadow: 2px 2px 0 rgba(30,26,46,.45); }
+#hemR:focus-visible { outline: 2px dashed var(--eozina); outline-offset: 2px; }
 #evMargine { position: fixed; inset: 0; pointer-events: none; }
 .evPlus { position: fixed; pointer-events: none; font-family: var(--px); font-weight: 700; font-size: 20px; transform: translate(-50%, -50%); white-space: nowrap;
   text-shadow: 2px 0 0 var(--cerneala), -2px 0 0 var(--cerneala), 0 2px 0 var(--cerneala), 0 -2px 0 var(--cerneala), 2px 2px 0 var(--cerneala); }
@@ -1209,6 +1234,20 @@ var sunet = (function () {
     lumina: function () { [523.3, 659.3, 784, 1046.5].forEach(function (f, i) { ton(f, 1.3, { tip: 'sine', vol: .026, cand: i * .13, atac: .08, wet: .75 }); }); },
     bula: function () { ton(900 + Math.random() * 500, .05, { tip: 'sine', glis: 1800, vol: .014, wet: .4 }); },
     noapte: function () { ton(110, 2.2, { tip: 'sine', vol: .055, atac: .6, wet: .8 }); ton(164.8, 2.2, { tip: 'sine', vol: .03, atac: .9, wet: .8 }); ton(1760, .08, { tip: 'sine', vol: .01, cand: 1.1, wet: .9 }); },
+    // evenimentele 20–21: monitorul, inima de sub degete, banda; picătura, obiectivul, diafragma, contorul
+    ventilator: function () { zgomot(1.1, { filtru: 'bandpass', f: 420, f2: 900, q: .9, vol: .035, atac: .45, wet: .3 }); zgomot(1, { filtru: 'bandpass', f: 800, f2: 320, q: .9, vol: .028, atac: .2, cand: 1.2, wet: .3 }); },
+    brat: function () { ton(74, .6, { tip: 'sawtooth', glis: 128, vol: .03, atac: .05, wet: .1 }); zgomot(.09, { f: 1300, vol: .12, cand: .56, wet: .2 }); ton(196, .12, { tip: 'square', glis: 120, vol: .035, cand: .56, wet: .2 }); },
+    bipMonitor: function (m) { ton(m > .8 ? 988 : 880, .095, { tip: 'sine', vol: .075 * m, tine: .06, wet: .12 }); },
+    inimaM: function (m) { ton(66, .16, { tip: 'sine', glis: 38, vol: .34 * m, wet: .08 }); zgomot(.06, { f: 160, vol: .12 * m, wet: .05 }); ton(84, .1, { tip: 'sine', glis: 52, vol: .19 * m, cand: .24, wet: .08 }); },
+    randulTau: function () { ton(659.3, .1, { tip: 'square', vol: .025, wet: .1 }); ton(988, .16, { tip: 'square', vol: .025, cand: .12, wet: .1 }); },
+    imprima: function () { for (var i = 0; i < 17; i++) { zgomot(.035, { filtru: 'bandpass', f: 1500 + (i % 3) * 300, q: 2, vol: .05, cand: i * .07, wet: .05 }); ton(210 + (i % 2) * 40, .03, { tip: 'square', vol: .012, cand: i * .07, wet: 0 }); } },
+    iesire: function () { zgomot(.42, { filtru: 'bandpass', f: 1800, f2: 420, q: .8, vol: .06, atac: .04, wet: .3 }); },
+    picSange: function () { ton(420, .09, { tip: 'sine', glis: 1250, vol: .09, wet: .35 }); ton(150, .14, { tip: 'sine', glis: 62, vol: .16, cand: .02, wet: .2 }); },
+    sticla: function () { ton(2900, .16, { tip: 'sine', vol: .03, wet: .5 }); ton(4350, .1, { tip: 'sine', vol: .016, cand: .01, wet: .5 }); },
+    zoom: function () { zgomot(.75, { filtru: 'bandpass', f: 260, f2: 2400, q: 1.1, vol: .075, atac: .25, wet: .35 }); ton(98, .75, { tip: 'sine', glis: 392, vol: .06, atac: .1, wet: .3 }); },
+    focus: function () { for (var i = 0; i < 9; i++) ton(1300 + (i % 2) * 220, .014, { tip: 'square', vol: .014, cand: i * .085, wet: .05 }); },
+    obturator: function () { zgomot(.05, { filtru: 'highpass', f: 2200, vol: .09, wet: .05 }); zgomot(.13, { filtru: 'bandpass', f: 1500, f2: 600, q: 1.2, vol: .08, cand: .07, wet: .1 }); ton(140, .07, { tip: 'square', vol: .035, cand: .19, wet: .05 }); },
+    numara: function (u) { ton(420 * Math.pow(2, u * 1.6), .035, { tip: 'square', vol: .02, wet: .08 }); },
     ticRoata: function () { ton(1900, .018, { tip: 'square', vol: .02, wet: .05 }); },
     roata: function () { ton(392, .4, { tip: 'triangle', vol: .05, wet: .4 }); ton(523.3, .5, { tip: 'triangle', vol: .04, cand: .1, wet: .5 }); },
     hipo: function () { [659.3, 784, 987.8].forEach(function (f, i) { ton(f, .25, { tip: 'sine', vol: .03, cand: i * .09, wet: .6 }); }); },
@@ -1363,7 +1402,7 @@ function evCurata() {
   if (EVS.inZbor) { G.total += EVS.inZbor; scorHud(); }   // punctele care încă zburau spre scor
   document.querySelectorAll('.evPlus, .evOs, #secvGrila, #secvAlege, .evDom, .evX').forEach(function (e) { e.remove(); });
   var inp_ = $('rasp'); if (inp_.dataset.ph) inp_.placeholder = inp_.dataset.ph; inp_.removeAttribute('maxlength');
-  var t = $('evTitlu'); t.hidden = true; t.classList.remove('evJos'); $('ceas').classList.remove('extra'); t.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
+  var t = $('evTitlu'); t.hidden = true; t.classList.remove('evJos', 'evLoc'); $('ceas').classList.remove('extra'); t.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
   cv.getAnimations().filter(faraCss).forEach(function (a) { a.cancel(); });
   document.body.classList.remove('noapteQ'); $('iText').style.removeProperty('--mx');
   A.vitezaTinta = 1; A.parTinta = 0; A.sc = 1;
@@ -1387,7 +1426,7 @@ function titluEv(id) { var E = EVENIMENTE[id]; arataTitlu(E.nume, E.regula, E.cu
 function arataTitlu(nume, regula, cul, ramane, jos) {
   var el = $('evTitlu');
   el.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
-  el.style.setProperty('--c', cul); el.classList.toggle('evJos', !!jos);
+  el.style.setProperty('--c', cul); el.classList.toggle('evJos', !!jos); el.classList.remove('evLoc');
   el.innerHTML = '<b>' + nume + '</b><i></i><span>' + regula + '</span>';
   el.hidden = false;
   el.querySelector('b').animate([{ transform: 'scale(1.9)', opacity: 0 }, { transform: 'scale(.93)', opacity: 1, offset: .75 }, { transform: 'none', opacity: 1 }],
@@ -2840,6 +2879,731 @@ function runda() {
     evDupa(2500, G.ev === 'secventiere' ? alegereSecv : EV_DUPA[G.ev] || numaratoare);
   } else numaratoare();
 }
+/* ================= evenimentele 20–21: Pacemaker și Hemogramă =================
+ * Amândouă se joacă înainte de întrebare și dau un multiplicator de la ×1 la ×3, după precizie.
+ * Scenele se compun pe o pânză la rezoluția lumii (SCN) și se pun peste lume printr-un cerc care se deschide.
+ * Test, doar pe localhost: ?ev=pacemaker | hemograma (în fiecare rundă), ?ev=demo6 (rundele 2–3).
+ */
+EVENIMENTE.pacemaker = { nume: 'Pacemaker', regula: 'ascultă ritmul · apoi ții tu inima', mic: 'pacemaker', cul: '#9fe3b8', hartie: '#2a7d50' };
+EVENIMENTE.hemograma = { nume: 'Hemogramă', regula: '5 secunde · câte globule roșii sunt?', mic: 'hemogramă', cul: '#f08a8f', hartie: '#9e2533' };
+EV_COD.pacemaker = 'c'; EV_COD.hemograma = 'g';
+EV_DEMO.demo6 = ['pacemaker', 'hemograma'];
+
+var SCN = null, sg = null, SCT = [];             // pânza scenei, contextul ei și textele clare de desenat peste
+function scena(fond) {
+  if (!SCN || SCN.width !== W || SCN.height !== H) { SCN = document.createElement('canvas'); SCN.width = W; SCN.height = H; sg = SCN.getContext('2d'); }
+  sg.setTransform(1, 0, 0, 1, 0, 0); sg.globalAlpha = 1; sg.imageSmoothingEnabled = false;
+  sg.fillStyle = fond; sg.fillRect(0, 0, W, H); SCT = [];
+}
+function scenaPune(r, xc, yc) {                  // r = raza cercului prin care se vede scena (null = tot ecranul)
+  if (r == null || r >= Math.hypot(W, H)) { cx.drawImage(SCN, -3, 0, W + 6, H); cx.drawImage(SCN, 0, 0); scenaText(); return; }
+  if (r < 1) return;
+  for (var y = 0; y < H; y++) {
+    var d = y + .5 - yc, h = r * r - d * d; if (h <= 0) continue;
+    var hw = Math.sqrt(h), x0 = Math.max(0, Math.round(xc - hw)), x1 = Math.min(W, Math.round(xc + hw));
+    if (x1 > x0) cx.drawImage(SCN, x0, y, x1 - x0, 1, x0, y, x1 - x0, 1);
+    var gr = Math.min(14, Math.max(2, Math.round(2 * r / Math.max(hw, 1))));
+    cx.fillStyle = '#1e1a2e'; cx.fillRect(Math.round(xc - hw) - 1, y, Math.min(gr, x1 - x0 + 2), 1); cx.fillRect(Math.round(xc + hw) + 1 - Math.min(gr, x1 - x0 + 2), y, Math.min(gr, x1 - x0 + 2), 1);
+  }
+}
+function scrieSc(t, x, y, font, cul, al) { SCT.push([t, x, y, font, cul, al || 'left']); }
+function scenaText() {
+  if (!SCT.length) return;
+  cx.save(); cx.setTransform(DPR, 0, 0, DPR, 0, 0); cx.textBaseline = 'middle';
+  SCT.forEach(function (q) { cx.font = q[3]; cx.textAlign = q[5]; cx.fillStyle = q[4]; cx.fillText(q[0], q[1] * SC, q[2] * SC); });
+  cx.restore();
+}
+function sR(x, y, w, h, cul) { sg.fillStyle = cul; sg.fillRect(Math.round(x), Math.round(y), w, h); }
+function sLin(x0, y0, x1, y1, cul, gros) {
+  var n = Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))); sg.fillStyle = cul; gros = gros || 1;
+  for (var k = 0; k <= n; k++) { var u = n ? k / n : 0; sg.fillRect(Math.round(x0 + (x1 - x0) * u), Math.round(y0 + (y1 - y0) * u), gros, gros); }
+}
+function sDisc(x, y, r, cul) {
+  sg.fillStyle = cul; x = Math.round(x); y = Math.round(y);
+  for (var dy = -Math.floor(r); dy <= r; dy++) { var hw = Math.floor(Math.sqrt(Math.max(0, r * r - dy * dy)) + .35); sg.fillRect(x - hw, y + dy, hw * 2 + 1, 1); }
+}
+function lim(v, a, b) { return v < a ? a : v > b ? b : v; }
+// din precizie (0..1) în multiplicator: 40% = ×1, 80% ≈ ×2, 100% = ×3
+function multDin(p) { return Math.round((1 + 2 * Math.pow(Math.max(0, (p - .4) / .6), 1.7)) * 10) / 10; }
+function multText(m) { return '×' + String(m).replace('.', ','); }
+
+/* ---------- culori cu dithering (Bayer 4×4), ca umbrele să rămână pixel art ---------- */
+var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+function hexR(l) { return l.map(function (h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }); }
+function tonD(ramp, v, x, y) { return ramp[lim(Math.round(v * (ramp.length - 1) + ((BAYER[(y & 3) * 4 + (x & 3)] + .5) / 16 - .5) * .85), 0, ramp.length - 1)]; }
+var RP = {
+  muschi: hexR(['#4e1730', '#7c2641', '#a93b55', '#cb5a6c', '#e58a8c', '#f4b9ae']),
+  rosu: hexR(['#4f0d1c', '#85172a', '#b3273a', '#d84b56', '#f08d86', '#fbc4b4']),
+  albastru: hexR(['#1b1f4a', '#2d3575', '#46529f', '#6b78c8', '#9aa6e6', '#ccd4fa']),
+  plaman: hexR(['#4a1f3c', '#6d3350', '#935068', '#b87582', '#d59d9f', '#ebc4bd']),
+  fond: hexR(['#1f1026', '#2b1530', '#3a1c3b', '#4a2646']),
+  diafr: hexR(['#3d1526', '#5e2234', '#803546', '#a3505a', '#c27474'])
+};
+
+/* ---------- 20 · Pacemaker: inima în secțiune, desenată din forme matematice ----------
+ * Coordonate în raze de inimă (R): x spre dreapta, y în jos, (0,0) în mijlocul ventriculilor. */
+function sdC(px, py, ax, ay, bx, by, ra, rb) {     // capsulă cu raza care variază de la un capăt la altul
+  var dx = bx - ax, dy = by - ay, h = lim(((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy), 0, 1);
+  return Math.hypot(px - ax - dx * h, py - ay - dy * h) - (ra + (rb - ra) * h);
+}
+function sdE(px, py, x, y, rx, ry) { return (Math.hypot((px - x) / rx, (py - y) / ry) - 1) * Math.min(rx, ry); }
+function smin(a, b, k) { var h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * .25; }
+var tubN = [0, 0];
+function sdT(px, py, p, r) {                       // tub printre puncte; lasă normala în tubN
+  var m = 1e9;
+  for (var i = 0; i + 3 < p.length; i += 2) {
+    var ax = p[i], ay = p[i + 1], dx = p[i + 2] - ax, dy = p[i + 3] - ay, h = lim(((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy), 0, 1);
+    var qx = px - ax - dx * h, qy = py - ay - dy * h, d = Math.sqrt(qx * qx + qy * qy);
+    if (d < m) { m = d; tubN[0] = qx / r; tubN[1] = qy / r; }
+  }
+  return m - r;
+}
+function curba(p, n) {                             // Catmull-Rom: tuburi rotunjite
+  var o = [], m = p.length / 2;
+  for (var i = 0; i < m - 1; i++) for (var k = 0; k < n; k++) {
+    var t = k / n, g = function (j, q) { return p[lim(j, 0, m - 1) * 2 + q]; };
+    for (var q = 0; q < 2; q++) { var a = g(i - 1, q), b = g(i, q), c = g(i + 1, q), d = g(i + 2, q); o.push(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t)); }
+  }
+  o.push(p[m * 2 - 2], p[m * 2 - 1]); return o;
+}
+var VASE = {
+  pulm: curba([-.27, .08, -.17, -.2, .03, -.48, .17, -.74], 4),
+  aorta: curba([.16, .0, .03, -.34, -.09, -.72, .02, -1.02, .29, -1.13, .53, -.98, .62, -.7, .63, -.3], 4)
+};
+var TUBURI = [                                      // din față în spate
+  { p: curba([-.03, -1.0, -.15, -1.5, -.21, -2.1, -.2, -3], 3), r: .058, c: 'rosu' }, { p: curba([.13, -1.08, .1, -1.5, .17, -2.1, .17, -3], 3), r: .05, c: 'rosu' }, { p: curba([.33, -1.1, .43, -1.5, .74, -1.84, 1.32, -1.96], 4), r: .05, c: 'rosu' },
+  { p: VASE.aorta, r: .145, c: 'rosu' }, { p: [-.57, -1.62, -.57, -.4], r: .13, c: 'albastru' }, { p: curba([-.57, -1.55, -.52, -2, -.5, -3], 3), r: .085, c: 'albastru' }, { p: curba([-.57, -1.55, -.78, -1.86, -1.32, -2.0], 4), r: .085, c: 'albastru' },
+  { p: curba([.17, -.74, .5, -.83, .8, -.8, 1.2, -.66], 3), r: .098, c: 'albastru' }, { p: [1.2, -.44, .85, -.5, .6, -.46], r: .068, c: 'rosu' }, { p: [1.2, -.18, .85, -.32, .6, -.4], r: .068, c: 'rosu' },
+  { p: curba([.17, -.74, -.3, -.76, -.8, -.76, -1.2, -.62], 3), r: .09, c: 'albastru' }, { p: [-.63, 1.7, -.63, .7, -.57, 0], r: .125, c: 'albastru' },
+  { p: [-1.2, -.4, -.7, -.36], r: .064, c: 'rosu' }, { p: [-1.2, -.14, -.7, -.22], r: .064, c: 'rosu' }
+];
+TUBURI.forEach(function (T) { var xs = T.p.filter(function (v, i) { return !(i & 1); }), ys = T.p.filter(function (v, i) { return i & 1; }); T.b = [Math.min.apply(null, xs) - T.r, Math.max.apply(null, xs) + T.r, Math.min.apply(null, ys) - T.r, Math.max.apply(null, ys) + T.r]; });
+function sdCorp(x, y, a, v) {
+  var ven = sdC(x, y, -.06, .13, .32 - .02 * v, .82 - .09 * v, .61 - .055 * v, .19);
+  var ad = sdE(x, y, -.53, -.27, .37 - .05 * a + .015 * v, .43 - .05 * a + .015 * v), as = sdE(x, y, .42, -.44, .39 - .05 * a, .29 - .05 * a);
+  return smin(smin(ven, ad, .17), as, .17);
+}
+function pmCadru(R, a, v) {                         // o poziție a inimii: a = cât s-au strâns atriile, v = cât s-au strâns ventriculii
+  var lat = Math.ceil(1.36 * R) * 2, sus = Math.ceil(2.75 * R), h = sus + Math.ceil(1.55 * R), c = document.createElement('canvas'); c.width = lat; c.height = h;
+  var g = c.getContext('2d'), img = g.createImageData(lat, h), D_ = img.data, px1 = 1 / R, INK = [30, 26, 46], k = 0;
+  var rAD = [.255 * (1 - .4 * a + .06 * v), .315 * (1 - .32 * a + .06 * v)], rAS = [.275 * (1 - .4 * a), .175 * (1 - .4 * a)];
+  var rVD = .225 * (1 - .52 * v), rVS = .175 * (1 - .6 * v);
+  for (var j = 0; j < h; j++) for (var i = 0; i < lat; i++, k += 4) {
+    var x = (i + .5 - lat / 2) / R, y = (j + .5 - sus) / R, col = null, d = y < -.95 || y > .3 || x < -.5 || x > .4 ? 1 : sdT(x, y, VASE.pulm, .13);
+    if (d < 0) col = d > -px1 * 1.15 ? INK : tonD(RP.albastru, .5 - .33 * (tubN[0] + tubN[1]), i, j);
+    else {
+      var b = y < -.95 || y > 1.2 || x < -1.02 || x > .92 ? 1 : sdCorp(x, y, a, v);
+      if (b < 0) {
+        if (b > -px1 * 1.2) col = INK;
+        else {
+          var ad = sdE(x, y, -.55, -.28, rAD[0], rAD[1]), vd = sdC(x, y, -.33, .21, .08, .68 - .08 * v, rVD, .075 * (1 - .4 * v)), ct = sdC(x, y, -.48, -.06, -.42, .12, .1, .1);
+          var as = sdE(x, y, .44, -.45, rAS[0], rAS[1]), vs = sdC(x, y, .21, .15, .32, .66 - .08 * v, rVS, .085 * (1 - .5 * v)), cm = sdC(x, y, .37, -.36, .25, .06, .088, .088), ao = sdC(x, y, .17, .05, .02, -.42, .08 * (1 - .2 * v), .1);
+          var dr = Math.min(ad, vd, ct), st = Math.min(as, vs, cm, ao);
+          if (dr < 0) col = dr > -px1 ? RP.albastru[0] : tonD(RP.albastru, .44 + (dr > -.05 ? -.16 : .06) + (y - (x < -.42 && y < .02 ? -.28 : .3)) * .35 + x * .1, i, j);
+          else if (st < 0) col = st > -px1 ? RP.rosu[0] : tonD(RP.rosu, .46 + (st > -.05 ? -.16 : .06) + (y - (y < -.2 ? -.45 : .3)) * .3 + (x - .3) * .25, i, j);
+          else {
+            var dc = Math.min(dr, st);
+            if (dc < px1 * 1.6) col = RP.muschi[5];                                                       // endocardul
+            else if (b > -px1 * 2.6) col = tonD(RP.muschi, .82 - (x + y) * .16, i, j);                   // epicardul prinde lumina
+            else col = tonD(RP.muschi, .47 + .15 * Math.sin(b * 58 + Math.sin(x * 11 + y * 7) * 1.5) - (x + y) * .13 - (dc < .035 ? .14 : 0), i, j);   // fibrele de mușchi
+          }
+        }
+      } else for (var t = 0; t < TUBURI.length; t++) {
+        var T = TUBURI[t], bb = T.b; if (x < bb[0] || x > bb[1] || y < bb[2] || y > bb[3]) continue;
+        d = sdT(x, y, T.p, T.r);
+        if (d < 0) { col = d > -px1 * 1.15 ? INK : tonD(RP[TUBURI[t].c], .5 - .33 * (tubN[0] + tubN[1]) - (t > 8 ? .12 : 0), i, j); break; }
+      }
+    }
+    if (col) { D_[k] = col[0]; D_[k + 1] = col[1]; D_[k + 2] = col[2]; D_[k + 3] = 255; }
+  }
+  g.putImageData(img, 0, 0); c.sus = sus; return c;
+}
+// toracele din spate: plămâni cu alveole și bronhii, diafragma; s = cât aer e în plămâni
+RP.coasta = hexR(['#4a2f45', '#6a4a5a', '#8d6c72', '#b3938e']);
+RP.trahee = hexR(['#6d4a58', '#a07a80', '#cfa9a4', '#ecd0c4', '#f8e8dc']);
+var TRAHEE = [[.02, -6, .02, -.95], curba([.02, -.99, .5, -.74, 1.2, -.5], 3), curba([.02, -.99, -.46, -.76, -1.2, -.48], 3)];
+function pmDia(x, s) { return 1.42 + .1 * s - .32 * Math.exp(-Math.pow((Math.abs(x) - 1.35) / .85, 2)); }   // cupolele diafragmei; s = cât aer e în plămâni
+function pmTorace(G_, s) {
+  var c = document.createElement('canvas'); c.width = W; c.height = H;
+  var g = c.getContext('2d'), img = g.createImageData(W, H), D_ = img.data, R = G_.R, k = 0;
+  function sdPl(x, y, sg_) {                       // sg_ = -1 stânga ecranului, 1 dreapta
+    var X = x * sg_, d = smin(sdE(X, y, 1.75, .1, .86 + .05 * s, 1.25 + .04 * s), sdE(X, y, 1.5, -.85, .62 + .04 * s, .85), .4);
+    return Math.max(d, -(sdE(X, y, .2, .25, 1.02, 1.15)));
+  }
+  for (var j = 0; j < H; j++) for (var i = 0; i < W; i++, k += 4) {
+    var x = (i + .5 - W / 2) / R, y = (j + .5 - G_.hy) / R, col, dia = pmDia(x, s), tr = 0;
+    if (y > dia) { var dd = y - dia; col = dd < 1.3 / R ? [30, 26, 46] : dd < .055 ? RP.diafr[4] : tonD(RP.diafr, .6 - dd * .55 + .12 * Math.sin(x * 26 + dd * 5), i, j); }
+    else if (y < -.3 && x > -1.3 && x < 1.3 && (tr = Math.min(sdT(x, y, TRAHEE[0], .125), sdT(x, y, TRAHEE[1], .085), sdT(x, y, TRAHEE[2], .085))) < 0) {   // traheea și bronhiile, cu inele de cartilaj
+      var l2 = Math.abs(x) > .2 || y > -.95 ? Math.abs(x) * 1.1 : y, inel = ((l2 * 9) % 1 + 1) % 1;
+      col = tr > -1.2 / R ? [30, 26, 46] : tonD(RP.trahee, (inel < .62 ? .74 : .34) - (y < -.95 ? (x - .02) * 2.6 : (tr > -.03 ? .15 : 0)), i, j);
+    } else {
+      var d = sdPl(x, y, x < 0 ? -1 : 1), ax = Math.abs(x), rib = 0, yr = 0;
+      for (var n = 0; n < 6 && !rib; n++) { yr = -2.9 + n * .52 + .16 * ax * ax - .1 * ax; var w_ = Math.abs(y - yr); if (ax > .16 && w_ < .085) rib = w_ > .06 ? 1 : 2; }
+      if (d < 0) {
+        if (d > -1.2 / R) col = [30, 26, 46];
+        else {
+          var gx = Math.floor((i + (Math.floor(j / 6) & 1) * 3) / 6), gy = Math.floor(j / 6), ux = i + (gy & 1) * 3 - gx * 6 - 2 - h2(gx, gy, 71) * 2, uy = j - gy * 6 - 2 - h2(gx, gy, 72) * 2;
+          col = tonD(RP.plaman, .42 + (d > -.09 ? .12 : 0) - x * .045 - y * .1 + (rib ? .07 : 0) + (ux * ux + uy * uy < 3.4 ? .15 : -.03), i, j);
+        }
+      } else if (rib) col = rib === 1 ? [43, 21, 48] : tonD(RP.coasta, .85 - ax * .22 - (y - yr) * 4, i, j);
+      else col = tonD(RP.fond, .42 - y * .16 + .16 * Math.sin(y * 21 + ax * 5) * Math.sin(ax * 13), i, j);
+    }
+    D_[k] = col[0]; D_[k + 1] = col[1]; D_[k + 2] = col[2]; D_[k + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  var rnd = mulberry(77);                            // arborele bronșic: ramuri tot mai subțiri
+  function ram(x, y, a, l, gros, n, um, c1, c2) {
+    var x1 = x + Math.cos(a) * l, y1 = y + Math.sin(a) * l, X = (x1 - W / 2) / R, Y = (y1 - G_.hy) / R, p = Math.ceil(l);
+    if (sdPl(X, Y, X < 0 ? -1 : 1) > -.06) return;
+    for (var q = 0; q <= p; q++) { var u = q / p; g.fillStyle = um; g.fillRect(Math.round(x + (x1 - x) * u), Math.round(y + (y1 - y) * u) + 1, gros, gros); }
+    for (q = 0; q <= p; q++) { u = q / p; g.fillStyle = gros > 1 ? c1 : c2; g.fillRect(Math.round(x + (x1 - x) * u), Math.round(y + (y1 - y) * u), gros, gros); }
+    if (n > 0) { ram(x1, y1, a - .35 - rnd() * .3, l * .78, n > 3 ? gros : 1, n - 1, um, c1, c2); ram(x1, y1, a + .3 + rnd() * .35, l * .8, n > 3 ? gros : 1, n - 1, um, c1, c2); }
+  }
+  [-1, 1].forEach(function (z) {
+    var hx = W / 2 + z * 1.2 * R, un = z < 0 ? Math.PI : 0;
+    ram(hx, G_.hy - .64 * R, un - z * .75, R * .25, 2, 4, '#1b1f4a', '#6b78c8', '#6b78c8'); ram(hx, G_.hy - .16 * R, un + z * .85, R * .26, 2, 4, '#5a1626', '#d84b56', '#c94a58');
+    ram(hx, G_.hy - .46 * R, un + z * .1, R * .25, 2, 5, '#6d3350', '#f0d4cc', '#dfb0ae');
+  });
+  return c;
+}
+function pmGeo() {
+  var R = Math.round(lim(Math.min(W * .3, (H - 150) * .35), 42, 64)), my = Math.ceil(74 / SC), mw = Math.min(W - 14, 204), mh = 72, jos = my + mh;
+  return { R: R, my: my, mw: mw, mh: mh, mx: Math.round((W - mw) / 2), hx: Math.round(W / 2), hy: Math.round(jos + Math.max(1.32 * R, (H - jos - 50 / SC * 1.4) / 2 + .16 * R)) };
+}
+/* ritmurile: intervalele dintre bătăi (în bătăi de bază) și cât de tare e fiecare bătaie */
+var RITMURI = [
+  { nume: 'ritm sinusal', p: [1], m: [1], b: [52, 138] },
+  { nume: 'ritm sinusal', p: [1], m: [1], b: [52, 138] },
+  { nume: 'bigeminism', p: [.6, 1.4], m: [1, .62], b: [66, 96] },                 // bătaie normală, extrasistolă slabă, pauză
+  { nume: 'trigeminism', p: [1, .6, 1.4], m: [1, .95, .6], b: [76, 104] },
+  { nume: 'bloc de gradul II', p: [1, 1, 2], m: [1, .95, .9], b: [100, 126] },    // a patra bătaie lipsește
+  { nume: 'aritmie sinusală', p: [.78, .92, 1.2, 1.1], m: [.85, .9, 1, 1], b: [96, 116] }
+];
+function pmRitm() {
+  var r = rndEv('pacemaker'); r(); var z = RITMURI[Math.floor(r() * RITMURI.length)], bpm = Math.round(z.b[0] * Math.pow(z.b[1] / z.b[0], r())), u = 60 / bpm;
+  return { nume: z.nume, bpm: bpm, per: z.p.map(function (v) { return v * u; }), m: z.m, ciclu: z.p.reduce(function (s, v) { return s + v; }, 0) * u };
+}
+// cât de bine se potrivesc intervalele jucătorului cu ritmul: alinierea cea mai bună, cu iertare pentru o bătaie sărită
+function pmPotrivire(tap, per) {
+  var n = tap.length - 1, L_ = per.length, best = per.map(function () { return 0; }), cale = [], i, k;
+  if (n < 1) return { er: [], medie: 1 };
+  for (i = 0; i < n; i++) {
+    var dt = tap[i + 1] - tap[i], nou = [], pas = [], minP = Math.min.apply(null, best);
+    for (k = 0; k < L_; k++) {
+      var p1 = per[k], e1 = Math.min(1, Math.abs(dt - p1) / p1), din = best[k], de = k, resync = minP + (i ? .5 : 0);
+      if (resync < din) { din = resync; de = best.indexOf(minP); }
+      var p2 = p1 + per[(k + 1) % L_], e2 = Math.min(1, Math.abs(dt - p2) / p2 + .5), dublu = e2 < e1;
+      var unde = (k + (dublu ? 2 : 1)) % L_, cost = din + Math.min(e1, e2);
+      if (nou[unde] == null || cost < nou[unde]) { nou[unde] = cost; pas[unde] = { de: de, e: Math.min(e1, e2) }; }
+    }
+    for (k = 0; k < L_; k++) if (nou[k] == null) { nou[k] = 1e6; pas[k] = { de: k, e: 1 }; }
+    best = nou; cale.push(pas);
+  }
+  var f = best.indexOf(Math.min.apply(null, best)), er = [];
+  for (i = n - 1; i >= 0; i--) { er[i] = cale[i][f].e; f = cale[i][f].de; }
+  return { er: er, medie: er.reduce(function (s, v) { return s + v; }, 0) / n, start: f };
+}
+var PM_DUR = 10, PM_ECR = 4;                         // cât ții tu ritmul (s) · câte secunde încap pe ecranul monitorului
+INTRO.pacemaker = function () {
+  var p = EVS.pm = { faza: 'intra', t0: acum(), bat: [], tap: [], ritm: pmRitm(), cadre: {}, tor: [], geo: pmGeo(), sange: [], tard: 0, monY: 0 };
+  p.coada = [[0, 0]]; for (var i = 1; i <= 4; i++) p.coada.push([i / 4, 0]); for (i = 1; i <= 7; i++) p.coada.push([0, i / 7]);   // cadrele se desenează pe rând, cât stă titlul
+  for (i = 0; i < 26; i++) p.sange.push({ s: i % 2, u: (i >> 1) / 13, j: (Math.random() - .5) * .12, w: Math.random() * 7 });
+  sunet.opreste(true); sunet.ventilator();
+  evDupa(1500, function () { p.monT = acum(); sunet.brat(); });
+};
+EV_DUPA.pacemaker = function () {
+  var p = EVS.pm; G.faza = 'alegere';
+  var el = document.createElement('div'); el.id = 'pmTot'; el.className = 'evX'; el.innerHTML = '<div id="pmHint"><b>Ascultă ritmul</b><i><u></u></i></div>'; document.body.appendChild(el);
+  var asc = Math.max(4, Math.min(5.6, p.ritm.ciclu * 2 + p.ritm.per[0] + .25)), t = acum() + 350, k = 0;
+  p.faza = 'asculta'; p.tEcr = acum(); p.pana = acum() + asc * 1000;
+  p.plan = []; while (t < p.pana - 60) { p.plan.push({ t: t, m: p.ritm.m[k % p.ritm.m.length] }); t += p.ritm.per[k % p.ritm.per.length] * 1000; k++; }
+  bara_('pmTot', asc * 1000);
+  evDupa(asc * 1000 + 250, function () {
+    p.faza = 'tu'; p.tEcr = acum(); p.bat = []; sunet.randulTau(); vibreaza(20);
+    el.querySelector('b').innerHTML = 'Acum tu: atinge la fiecare bătaie'; el.classList.add('tu');
+    var u = el.querySelector('u'); u.getAnimations().forEach(function (a) { a.cancel(); });
+    el.addEventListener('pointerdown', function (e) {
+      e.preventDefault(); pmAtinge(e.timeStamp);
+      var o = document.createElement('i'); o.className = 'pmUnda'; o.style.left = e.clientX + 'px'; o.style.top = e.clientY + 'px'; el.appendChild(o);
+      o.animate([{ transform: 'translate(-50%, -50%) scale(.3)', opacity: 1 }, { transform: 'translate(-50%, -50%) scale(1.5)', opacity: 0 }], { duration: 380, easing: 'ease-out' }).onfinish = function () { o.remove(); };
+    });
+    document.addEventListener('keydown', p.tasta = function (e) {
+      if (EVS.pm !== p) return document.removeEventListener('keydown', p.tasta);
+      if ((e.code === 'Space' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); pmAtinge(e.timeStamp); }
+    });
+    evDupa(5000, function () { if (!p.tap.length) pmGata(); });      // n-a atins deloc
+  });
+};
+function bara_(id, ms) { var u = document.querySelector('#' + id + ' u'); if (u) u.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: ms, fill: 'forwards' }); }
+function pmAtinge(ts) {
+  var p = EVS.pm, t = acum(); if (!p || p.faza !== 'tu') return;
+  if (ts > t - 250 && ts <= t) t = ts;                              // momentul atingerii, nu al cadrului
+  if (p.tap.length && t - p.tap[p.tap.length - 1] < 110) return;    // degetul care tremură nu e o bătaie
+  p.tap.push(t); pmBate(t, .92); vibreaza(16);
+  if (p.tap.length === 1) { bara_('pmTot', PM_DUR * 1000); evDupa(PM_DUR * 1000, pmGata); }
+  p.er = pmPotrivire(p.tap.map(function (v) { return v / 1000; }), p.ritm.per).er;
+}
+function pmBate(t, m) { var p = EVS.pm; p.bat.push({ t: t, m: m }); p.ult = { t: t, m: m }; sunet.bipMonitor(m); sunet.inimaM(m); A.shake = Math.max(A.shake, m > .8 ? .5 : 0); }
+function pmGata() {
+  var p = EVS.pm; if (!p || p.faza !== 'tu') return; p.faza = 'banda'; p.tB = acum();
+  document.removeEventListener('keydown', p.tasta); var el = $('pmTot'); if (el) el.remove();
+  var s = p.tap.map(function (v) { return v / 1000; }), q = pmPotrivire(s, p.ritm.per), astept = PM_DUR / (p.ritm.ciclu / p.ritm.per.length);
+  p.er = q.er; p.start = q.start || 0;
+  p.acc = s.length < 3 ? 0 : Math.max(0, 1 - 2.2 * q.medie) * Math.min(1, (s.length + .5) / (astept * .88));
+  p.mult = multDin(p.acc);
+  sunet.imprima();
+  evDupa(1500, function () { p.tP = acum(); if (p.acc > .02) for (var i = 0; i < 12; i++) evDupa(i * 45, function () { sunet.bifa(); }); });
+  evDupa(2150, function () {
+    var pr = Math.round(p.acc * 100);
+    arataTitlu(multText(p.mult), 'precizie ' + pr + '% · ' + p.ritm.nume + ', ' + p.ritm.bpm + '/min', EVENIMENTE.pacemaker.cul, 1900, true);
+    spanEv('pacemaker · ' + multText(p.mult));
+    if (p.mult >= 2) { sunet.treapta(p.mult >= 2.6 ? 'D' : 'R'); vibreaza([30, 50, 30]); }
+  });
+  evDupa(4350, function () { p.faza = 'iese'; p.tI = acum(); sunet.iesire(); });
+  evDupa(4850, function () { p.faza = 'gata'; sunet.opreste(false); numaratoare(); });
+}
+EV_MULT.pacemaker = function (t, ans, R) {
+  var p = EVS.pm; if (!p || !p.mult) return 1;
+  R.extra = p.ritm.nume.charAt(0).toUpperCase() + p.ritm.nume.slice(1) + ', ' + cuDe(p.ritm.bpm, 'bătăi pe minut') + ': ' + (p.tap.length > 2 ? 'l-ai ținut cu ' + Math.round(p.acc * 100) + '% precizie.' : 'nu l-ai preluat.');
+  if (p.mult > 1) R.stampila = 'pacemaker'; return p.mult;
+};
+
+function ecg(dt) {                                   // P, Q, R, S, T
+  if (dt < -.3 || dt > .5) return 0;
+  function g(c, s, h) { var q = (dt - c) / s; return h * Math.exp(-q * q / 2); }
+  return g(-.15, .024, .13) + g(-.03, .009, -.12) + g(0, .012, 1) + g(.032, .011, -.3) + g(.23, .045, .27);
+}
+// drumul sângelui; ventriculul e la mijloc (u = .5), valva atrio-ventriculară la .36
+var DRUM = [
+  curba([-.57, -1.42, -.57, -.8, -.56, -.3, -.46, .02, -.27, .3, -.24, .12, -.16, -.2, .03, -.48, .17, -.74, .5, -.83, .8, -.8, 1.12, -.7], 3),
+  curba([1.12, -.4, .8, -.42, .44, -.45, .33, -.14, .24, .3, .18, .08, .1, -.18, .0, -.5, -.08, -.75, .02, -1.02, .29, -1.13, .56, -.93], 3)
+];
+function peDrum(d, u) { var n = d.length / 2 - 1, f = lim(u, 0, .9999) * n, i = Math.floor(f), q = f - i; return [d[i * 2] + (d[i * 2 + 2] - d[i * 2]) * q, d[i * 2 + 1] + (d[i * 2 + 3] - d[i * 2 + 1]) * q]; }
+var CONDUCERE = [[-.6, -.52, -.42, -.3, -.2, -.05, -.07, .1, .02, .36], [.02, .36, .11, .72, -.02, .72, -.27, .42], [.02, .36, .15, .78, .34, .84, .385, .44]];
+
+function strans(q, ts) {                             // cât s-au strâns atriile și ventriculii la ts, după ultima bătaie
+  if (!q) return [0, 0]; var t = (ts - q.t) / 1000;
+  var a = t > 0 && t < .11 ? Math.sin(t / .11 * Math.PI) : 0, v = t < .085 ? 0 : t < .15 ? e6ease((t - .085) / .065) : t < .25 ? 1 : t < .45 ? 1 - e6ease((t - .25) / .2) : 0;
+  return [a * q.m, v * Math.min(1, q.m * 1.05)];
+}
+function desInima(p, ts, dt) {
+  var G_ = p.geo, R = G_.R, s = strans(p.ult, ts), a = s[0], v = s[1], kA = Math.round(a * 4), kV = Math.round(v * 7);
+  var cad = (kV ? p.cadre['0,' + kV] : p.cadre[kA + ',0']) || p.cadre['0,0']; if (!cad) return;
+  var jos = Math.round(v * 2), x0 = G_.hx - cad.width / 2, y0 = G_.hy - cad.sus + jos;
+  function P(x, y) { return [G_.hx + x * R, G_.hy + jos + y * R]; }
+  sg.globalAlpha = .3; sDisc(G_.hx + 5, G_.hy + .28 * R + 6, .74 * R, '#12081a'); sg.globalAlpha = 1;            // umbra pe plămâni
+  sg.drawImage(cad, Math.round(x0), y0);
+  for (var ic = Math.floor(-.8 * R); ic <= -.44 * R; ic++) { var yd = Math.floor(G_.hy + pmDia((ic + .5) / R, p.idT / 2) * R), xd = G_.hx + ic; if (yd < H) sg.drawImage(p.tor[p.idT], xd, yd, 1, H - yd, xd, yd, 1, H - yd); }   // vena cavă trece prin diafragmă
+  // globulele: în diastolă umplu ventriculii, în sistolă țâșnesc în artere
+  p.sange.forEach(function (c) {
+    var d = DRUM[c.s], viu = p.ult && ts - p.ult.t < 900, vit = c.u < .5 ? (v > .15 ? (c.u > .3 ? 0 : .08) : viu ? .34 : .03) : (v > .15 ? .85 : viu ? .12 : .02);
+    if (c.u < .5 && c.u + vit * dt >= .5) c.u = v > .15 ? .5 : .497; else c.u += vit * dt;
+    if (c.u >= .497 && c.u < .5 && v > .3) c.u = .501 + Math.random() * .04;
+    if (c.u >= 1) c.u -= 1;
+    var q = peDrum(d, c.u), z = c.j * (c.u > .42 && c.u < .56 ? 1.1 - v * .8 : .6), pp = P(q[0] + z + Math.sin(ts * .004 + c.w) * .012, q[1] + z * .6);
+    if (c.s && c.u > .56 && c.u < .8 && sdT(q[0], q[1], VASE.pulm, .15) < 0) return;                             // aorta trece pe sub trunchiul pulmonar
+    sR(pp[0] - 1, pp[1] - 1, 4, 3, c.s ? '#85172a' : '#1b1f4a'); sR(pp[0] - 1, pp[1] - 1, 3, 2, c.s ? '#fbc4b4' : '#ccd4fa');
+  });
+  // valvele: atrio-ventricularele se închid în sistolă, semilunarele se deschid
+  function valva(x, y, fx, fy, l, d) {
+    var nx = -fy, ny = fx; [-1, 1].forEach(function (z) {
+      var A0 = P(x + nx * l * z, y + ny * l * z), B0 = P(x + nx * l * z * (.08 + .72 * d) + fx * (.05 + .1 * d), y + ny * l * z * (.08 + .72 * d) + fy * (.05 + .1 * d));
+      sLin(A0[0], A0[1] + 1, B0[0], B0[1] + 1, '#4e1730'); sLin(A0[0], A0[1], B0[0], B0[1], '#fbe6d2');
+    });
+  }
+  var des = 1 - lim(v * 4, 0, 1); valva(-.45, .03, .3, .95, .1, des); valva(.3, -.13, -.28, .96, .088, des);
+  // sistemul de conducere: nod sinoatrial → nod atrioventricular → fascicul His → Purkinje
+  var tb = p.ult ? (ts - p.ult.t) / 1000 : 9;
+  CONDUCERE.forEach(function (L_, j) {
+    var de = j ? .1 : 0, la = j ? .19 : .1, n = L_.length / 2 - 1, pas = 9 * n;
+    for (var i = 0; i <= pas; i++) {
+      var f = i / pas, q = f * n, k = Math.min(n - 1, Math.floor(q)), w = q - k, X = P((L_[k * 2] + (L_[k * 2 + 2] - L_[k * 2]) * w - .12) * (1 - (j ? .2 : 0) * v) + .12, (L_[k * 2 + 1] + (L_[k * 2 + 3] - L_[k * 2 + 1]) * w) * (1 - (j ? .11 : 0) * v));
+      var ap = tb - (de + (la - de) * f), on = ap >= 0 && ap < .16;
+      if (on) { sR(X[0] - 1, X[1] - 1, 3, 3, '#8a6a0a'); sR(X[0], X[1], 2, 2, ap < .06 ? '#fffbe0' : '#f4d36b'); } else if (i % 3 === 0) sR(X[0], X[1], 1, 1, '#e9c65a');
+    }
+  });
+  var nod = P(-.6, -.52), rN = tb < .22 ? 5 - tb * 8 : 3;
+  sDisc(nod[0], nod[1], rN + 1, '#1e1a2e'); sDisc(nod[0], nod[1], rN, tb < .12 ? '#fffbe0' : '#f4d36b');
+  if (tb < .4) { var ri = 5 + tb * 46; sg.fillStyle = '#f4d36b'; for (var z = 0; z < 20; z++) { var an = z / 20 * 6.283; if (tb < .2 || z % 2) sg.fillRect(Math.round(nod[0] + Math.cos(an) * ri), Math.round(nod[1] + Math.sin(an) * ri), 1, 1); } }
+  // tardigradul sare pe nodul sinoatrial: la fiecare bătaie calcă, apoi e aruncat în sus
+  var sus = p.faza === 'tu' || p.faza === 'asculta' ? (tb < .05 ? 0 : tb < .3 ? Math.sin(Math.min(1, (tb - .05) / .25) * Math.PI / 2) * 9 : 9 + Math.sin(ts * .006) * 1.2) : 9 + Math.sin(ts * .004);
+  var tx = Math.round(nod[0]) - 24, ty = Math.round(nod[1] - 4 - sus), tur = tb < .07;
+  if (tur) sg.drawImage(SP.TH, tx - 1, ty - 11, 38, 12); else sg.drawImage(sus > 6 && tb < .4 ? SP.T1 : SP.T0, tx, ty - 17, 36, 18);
+}
+function desElectrozi(p, ts) {                       // trei electrozi: roșu, galben, verde, cu cablurile care se leagănă
+  if (!p.monT || ts - p.monT < 420) return;
+  var G_ = p.geo, k = e6ease((ts - p.monT - 420) / 420), tb = p.ult ? ts - p.ult.t : 999, sar = tb < 120;
+  [[4, -1.36, -.86, '#d24c5b'], [G_.mw - 5, 1.36, -.86, '#e9c65a'], [G_.mw - 9, 1.3, .86, '#3f9b67']].forEach(function (E, i) {
+    var x0 = G_.mx + E[0], y0 = G_.my + G_.mh - 2, x1 = lim(G_.hx + E[1] * G_.R, 9, W - 10), y1 = Math.max(y0 + 14, G_.hy + E[2] * G_.R), leg = Math.sin(ts * .0016 + i * 2) * 2.5, xm = (x0 + x1) / 2 + (i ? 16 : -16) + leg, ym = (y0 + y1) / 2 + 12, ux = x0, uy = y0;
+    for (var q = 1; q <= 22; q++) { var u = q / 22 * k, xx = (1 - u) * (1 - u) * x0 + 2 * u * (1 - u) * xm + u * u * x1, yy = (1 - u) * (1 - u) * y0 + 2 * u * (1 - u) * ym + u * u * y1; sLin(ux + 1, uy + 1, xx + 1, yy + 1, '#1e1a2e', 2); sLin(ux, uy, xx, yy, E[3]); ux = xx; uy = yy; }
+    if (k < 1) return; sDisc(x1, y1, 6, '#1e1a2e'); sDisc(x1, y1, 5, '#f3eee4'); sDisc(x1, y1, 3, sar ? '#ffffff' : '#c9c3d2'); sR(x1 - 1, y1 - 1, 3, 3, E[3]);
+  });
+}
+function desMonitor(p, ts) {
+  var G_ = p.geo, x = G_.mx, w = G_.mw, h = G_.mh, k = p.monT ? Math.min(1, (ts - p.monT) / 620) : 0; if (!k) return;
+  var e = k < 1 ? 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2) : 1, y = Math.round(G_.my + (1 - e) * -(G_.my + h + 12)), I = '#1e1a2e', q;
+  // brațul de care atârnă
+  [.22, .78].forEach(function (f) { var bx = Math.round(x + w * f); sR(bx - 2, 0, 5, Math.max(0, y), I); sR(bx - 1, 0, 3, Math.max(0, y), '#8b8499'); sR(bx - 1, 0, 1, Math.max(0, y), '#c9c3d2'); });
+  sg.globalAlpha = .4; sR(x + 3, y + 3, w, h, '#12081a'); sg.globalAlpha = 1;
+  sR(x, y + 1, w, h - 2, I); sR(x + 1, y, w - 2, h, I); sR(x + 1, y + 1, w - 2, h - 2, '#d8cfbe'); sR(x + 1, y + 1, w - 2, 2, '#f3eee4'); sR(x + 1, y + h - 4, w - 2, 3, '#b3a996'); sR(x + 1, y + 1, 2, h - 3, '#ece5d6');
+  [[4, 4], [w - 6, 4], [4, h - 7], [w - 6, h - 7]].forEach(function (s) { sR(x + s[0], y + s[1], 2, 2, '#8a8172'); });
+  var lp = 38, sx = x + 8, sy = y + 8, sw = w - 16 - lp, sh = h - 18, px = sx + sw + 4;
+  sR(sx - 2, sy - 2, sw + 4, sh + 4, I); sR(sx - 1, sy - 1, sw + 2, sh + 2, '#4b5a52'); sR(sx, sy, sw, sh, '#10201a');
+  for (q = 6; q < sw; q += 6) sR(sx + q, sy, 1, sh, q % 30 ? '#152b23' : '#1f3d32'); for (q = 6; q < sh; q += 6) sR(sx, sy + q, sw, 1, q % 30 ? '#152b23' : '#1f3d32');
+  p.scr = { x: sx, y: sy, w: sw, h: sh };
+  var baza = sy + Math.round(sh * .68), amp = sh * .52, cul = p.faza === 'tu' ? '#f4d36b' : '#8fe0b4', c2 = p.faza === 'tu' ? '#8a6a0a' : '#2f6b50';
+  if (p.faza === 'asculta' || p.faza === 'tu') {      // unda: baleiaj de la stânga la dreapta, cu urma veche ștearsă în față
+    var tE = (ts - p.tEcr) / 1000, cap = Math.floor((tE % PM_ECR) / PM_ECR * sw), ult = null, tur = Math.floor(tE / PM_ECR);
+    for (var i = 0; i < sw; i++) {
+      var intarz = i <= cap ? 0 : 1; if (intarz && (tur < 1 || i < cap + 9)) { ult = null; continue; }
+      var lo = 9, hi = -9;
+      for (var su = 0; su < 4; su++) {
+        var tt = p.tEcr / 1000 + ((tur - intarz) + (i + su / 4) / sw) * PM_ECR, val = .02 * Math.sin(tt * 31);
+        for (var b = p.bat.length - 1; b >= 0; b--) { var dt = tt - p.bat[b].t / 1000; if (dt > .5) break; val += ecg(dt) * p.bat[b].m; }
+        if (val < lo) lo = val; if (val > hi) hi = val;
+      }
+      var y1 = Math.round(baza - hi * amp), y2 = Math.round(baza - lo * amp);
+      if (ult !== null) { if (y1 > ult) y1 = ult; else if (y2 < ult) y2 = ult; }
+      var vechi = cap - i < 0 ? sw + cap - i : cap - i;
+      sR(sx + i, y1, 1, y2 - y1 + 2, vechi > sw * .6 ? c2 : cul); if (vechi < 5) sR(sx + i, y1, 1, 1, '#ffffff');
+      ult = Math.round(baza - (hi + lo) / 2 * amp);
+    }
+    if (p.faza === 'tu') p.tap.forEach(function (t, j) {                                       // sub fiecare bătaie: cât de bine a căzut
+      var tE2 = (t - p.tEcr) / 1000, xx = Math.floor((tE2 % PM_ECR) / PM_ECR * sw), er = j ? (p.er || [])[j - 1] : 0;
+      if (tE - tE2 > PM_ECR * .93 || er == null) return;
+      sR(sx + xx - 1, sy + sh - 6, 4, 4, '#10201a'); sR(sx + xx - 1, sy + sh - 5, 3, 3, !j ? '#cfe3d8' : er < .09 ? '#74dd9e' : er < .2 ? '#f0a040' : '#ee5a6f');
+    });
+    if (p.faza === 'tu' && !p.tap.length && Math.floor(ts / 350) % 2) { scrieSc('ATINGE', sx + sw / 2, sy + 11, '600 ' + Math.max(12, 6 * SC) + 'px "IBM Plex Mono", monospace', '#f4d36b', 'center'); }
+  } else if (p.faza === 'intra') { if (k >= 1) sR(sx, baza, Math.min(sw, Math.round((ts - p.monT - 620) * .3)), 2, '#8fe0b4'); }
+  else if (p.tP) {
+    var v = Math.round(p.acc * 100 * e6ease((ts - p.tP) / 550));
+    scrieSc(v + '%', sx + sw / 2, sy + sh * .42, '700 ' + 17 * SC + 'px "Pixelify Sans", monospace', '#f3eee4', 'center'); scrieSc('precizie', sx + sw / 2, sy + sh * .8, '600 ' + Math.max(11, 5.5 * SC) + 'px "IBM Plex Mono", monospace', '#8fe0b4', 'center');
+  } else for (q = 0; q < sw; q += 4) sR(sx + q, baza, 2, 2, '#2f6b50');
+  sg.globalAlpha = .06; sR(sx, sy, Math.round(sw * .45), 2, '#fff'); sg.globalAlpha = 1;
+  // panoul din dreapta: inimioara, cifra, butoanele
+  var tb = p.ult ? ts - p.ult.t : 999, hc = tb < 130 ? '#e8415c' : '#7c2641', hz = tb < 130 ? 1 : 0;
+  ['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...'].forEach(function (r, j) { for (var i = 0; i < 7; i++) if (r.charAt(i) === '#') sR(px + 13 + i * (1 + hz) - hz * 3, sy + j * (1 + hz) - hz, 1 + hz, 1 + hz, hc); });
+  sR(px + 2, sy + 11, 28, 17, I); sR(px + 3, sy + 12, 26, 15, '#10201a');
+  var nr = p.faza === 'asculta' ? (p.bat.length > 2 ? String(p.ritm.bpm) : '--') : p.faza === 'tu' ? (p.tap.length ? Math.max(0, Math.ceil(PM_DUR - (ts - p.tap[0]) / 1000)) + ' s' : PM_DUR + ' s') : p.tP ? multText(p.mult) : '--';
+  if (k >= 1) scrieSc(nr, px + 16, sy + 20, '700 ' + 8.5 * SC + 'px "Pixelify Sans", monospace', p.faza === 'tu' ? '#f4d36b' : '#8fe0b4', 'center');
+  [0, 1].forEach(function (z) { var kx = px + 7 + z * 17, ky = sy + 39; sDisc(kx, ky, 6, I); sDisc(kx, ky, 5, '#b3a996'); sDisc(kx - 1, ky - 1, 3, '#d8cfbe'); var an = z ? .8 : -1.9 + (p.bat.length * .13); sLin(kx, ky, kx + Math.cos(an) * 4, ky + Math.sin(an) * 4, I); });
+  sR(px + 2, sy + sh - 3, 4, 3, I); sR(px + 3, sy + sh - 2, 2, 1, Math.floor(ts / 500) % 2 ? '#74dd9e' : '#2f6b50'); sR(px + 8, sy + sh - 2, 20, 1, '#8a8172'); sR(px + 8, sy + sh, 20, 1, '#8a8172');
+  // fanta din care iese banda
+  sR(x + 10, y + h - 5, w - 20, 3, I);
+  if (p.tB) desBanda(p, ts, x + 13, y + h - 3, w - 26);
+}
+function desBanda(p, ts, x, y, w) {                  // hârtia ECG: sus ritmul inimii, jos ritmul tău
+  var hB = 54, k = lim((ts - p.tB) / 1250, 0, 1), h = Math.round(hB * (Math.floor(k * 18) / 18)); if (h < 2) return;
+  sg.save(); sg.beginPath(); sg.rect(0, y, W, h + 6); sg.clip();
+  var y0 = y + h - hB, q; sg.globalAlpha = .35; sR(x + 3, y0 + 3, w, hB, '#12081a'); sg.globalAlpha = 1;
+  sR(x - 1, y0, w + 2, hB, '#1e1a2e'); sR(x, y0, w, hB - 1, '#fbeee6');
+  for (q = 3; q < w; q += 3) sR(x + q, y0, 1, hB - 1, q % 15 ? '#f7dcd5' : '#eebcb8'); for (q = 3; q < hB - 1; q += 3) sR(x, y0 + q, w, 1, q % 15 ? '#f7dcd5' : '#eebcb8');
+  for (q = 0; q < w; q += 4) sR(x + q, y0 + hB - 1, 2, 1, '#fbeee6');                                      // marginea ruptă
+  var T = PM_DUR + .3, sc = (w - 4) / T, t0 = p.tap.length ? p.tap[0] / 1000 : 0, per = p.ritm.per, t, i;
+  function rand(bat, b0, am) {
+    var ult = null; for (var i = 0; i < w - 4; i++) {
+      var lo = 9, hi = -9; for (var su = 0; su < 5; su++) { var tt = (i + su / 5) / sc - .15, val = 0; for (var j = 0; j < bat.length; j++) { var d = tt - bat[j][0]; if (d > -.3 && d < .5) val += ecg(d) * bat[j][1]; } if (val < lo) lo = val; if (val > hi) hi = val; }
+      var a1 = Math.round(b0 - hi * am), a2 = Math.round(b0 - lo * am); if (ult !== null) { if (a1 > ult) a1 = ult; else if (a2 < ult) a2 = ult; }
+      sR(x + 2 + i, a1, 1, a2 - a1 + 1, '#1e1a2e'); ult = Math.round(b0 - (hi + lo) / 2 * am);
+    }
+  }
+  var model = []; for (t = 0, i = p.start || 0; t < PM_DUR; i++) { model.push([t, p.ritm.m[i % per.length]]); t += per[i % per.length]; }
+  rand(model, y0 + 19, 13); rand(p.tap.map(function (v) { return [v / 1000 - t0, .95]; }), y0 + 42, 13);
+  p.tap.forEach(function (v, j) { var er = j ? p.er[j - 1] : 0; sR(x + 2 + (v / 1000 - t0 + .15) * sc - 1, y0 + 47, 3, 3, !j ? '#5d5672' : er < .09 ? '#2a7d50' : er < .2 ? '#c9820f' : '#b8323f'); });
+  sg.restore();
+  if (k >= 1) { var f = '600 ' + Math.max(10, 4.6 * SC) + 'px "IBM Plex Mono", monospace'; sR(x + 2, y0 + 22, 19, 6, '#fbeee6'); scrieSc('inima', x + 3, y0 + 25, f, '#a3284a'); scrieSc('tu', x + w - 3, y0 + 25, f, '#3b3486', 'right'); }
+}
+EV_DESEN.pacemaker = function (ts, dt, vy) {
+  var p = EVS.pm; if (!p || p.faza === 'gata') return;
+  if (p.geo.w !== W || p.geo.h !== H) { p.geo = pmGeo(); p.geo.w = W; p.geo.h = H; if (p.R_ !== p.geo.R) { p.cadre = {}; p.coada = p.coada0 || p.coada; p.R_ = p.geo.R; } p.tor = []; }
+  if (!p.coada0) p.coada0 = p.coada.slice();
+  if (p.coada === p.coada0) p.coada = p.coada0.slice();
+  // câte un desen greu pe cadru, cât se vede titlul
+  if (!p.tor.length) p.tor.push(pmTorace(p.geo, 0)); else if (p.coada.length) { var c = p.coada.shift(), cheie = c[0] ? c[0] * 4 + ',0' : '0,' + Math.round(c[1] * 7); p.cadre[cheie] = pmCadru(p.geo.R, c[0], c[1]); } else if (p.tor.length < 3) p.tor.push(pmTorace(p.geo, p.tor.length / 2));
+  while (p.plan && p.plan.length && p.plan[0].t <= ts && p.faza === 'asculta') { var b = p.plan.shift(); pmBate(b.t, b.m); }
+  scena('#2b1530');
+  var re = .5 - .5 * Math.cos(ts * .0013); p.idT = Math.min(p.tor.length - 1, Math.round(re * 2)); sg.drawImage(p.tor[p.idT], 0, 0);
+  desInima(p, ts, dt); desElectrozi(p, ts); desMonitor(p, ts);
+  var xc = W / 2, yc = vy(A.scafY) - 3, rm = Math.hypot(W / 2, Math.max(yc, H - yc)) + 4;
+  if (p.faza === 'intra') { var k = lim((ts - p.t0 - 260) / 700, 0, 1); scenaPune(k >= 1 ? null : rm * k * k * (3 - 2 * k), xc, yc); }
+  else if (p.faza === 'iese') scenaPune(rm * Math.pow(1 - lim((ts - p.tI) / 480, 0, 1), 1.6), xc, yc);
+  else scenaPune(null);
+};
+
+/* ---------- 21 · Hemogramă: o picătură de sânge la microscop, cinci secunde, apoi estimezi câte globule roșii erau ---------- */
+RP.camp = hexR(['#8f6a6a', '#b98f86', '#d8b6a4', '#ecd5bf', '#f7e8d5', '#fdf6e8']);
+RP.g0 = hexR(['#6b1222', '#98203a', '#c23a49', '#dc5f62', '#ee938a', '#f8c3b4']);
+RP.g1 = hexR(['#6b1a1c', '#a02c2c', '#c94a40', '#e2715a', '#f0a288', '#f9cdb4']);
+RP.g2 = hexR(['#560c22', '#841a36', '#ab2d48', '#cc4f60', '#e48388', '#f3b4ae']);
+RP.g3 = hexR(['#221d5a', '#3b3486', '#514aa6', '#7770c8', '#a9a3e4', '#d8d4f8']);   // numărate: colorate în hematoxilină
+RP.lila = hexR(['#7a6a96', '#a797c0', '#cbbfdd', '#e4dcee', '#f4f0f8']);
+RP.nucl = hexR(['#24184e', '#3a2a74', '#54409a', '#7460b8']);
+RP.eoz = hexR(['#8f6a50', '#c79a78', '#ecc9a4', '#f8e4c8', '#fdf3e2']);
+
+function cuDe(n, ce) { var u = n % 100; return n + (n >= 20 && (u === 0 || u >= 20) ? ' de ' : ' ') + ce; }   // 87 de globule, dar 104 globule
+var CIF = ['.###.#...##..###.#.###..##...#.###.', '..#...##....#....#....#....#...###.', '.###.#...#....#...#...#...#...#####', '####.....#....#.###.....#....#####.', '...#...##..#.#.#..#.#####...#....#.',
+  '######....####.....#....##...#.###.', '.###.#....#....####.#...##...#.###.', '#####....#...#...#...#....#....#...', '.###.#...##...#.###.#...##...#.###.', '.###.#...##...#.####....#....#.###.'];
+function cifra(d, x, y, z, cul) { sg.fillStyle = cul; for (var j = 0; j < 7; j++) for (var i = 0; i < 5; i++) if (CIF[d].charAt(j * 5 + i) === '#') sg.fillRect(x + i * z, y + j * z, z, z); }
+// contorul mecanic de laborator: trei tamburi care se rostogolesc
+function contor(val, xc, y, z, cul) {
+  var lw = 5 * z + 6, h = 7 * z + 8, w = lw * 3 + 4, x = Math.round(xc - w / 2); y = Math.round(y);
+  sg.globalAlpha = .4; sR(x + 3, y + 3, w, h + 4, '#12081a'); sg.globalAlpha = 1;
+  sR(x - 1, y - 1, w + 2, h + 4, '#1e1a2e'); sR(x, y, w, h + 2, '#8b8499'); sR(x, y, w, 1, '#d5d0dd'); sR(x, y + h + 1, w, 1, '#5d5672');
+  for (var k = 0; k < 3; k++) {
+    var p10 = Math.pow(10, 2 - k), v = val / p10, d = Math.floor(v + 1e-6), f = v - d;
+    if (k < 2) f = Math.max(0, (f - (1 - 1 / p10)) * p10);                       // zecile se mișcă doar când unitățile trec prin 9
+    if (f < .002) f = 0; var lx = x + 2 + k * lw + (k ? k : 0) - (k ? k : 0), gol = d === 0 && k < 2 && val < p10 && f === 0;
+    sg.save(); sg.beginPath(); sg.rect(lx + 1, y + 2, lw - 2, h - 2); sg.clip();
+    sR(lx + 1, y + 2, lw - 2, h - 2, '#f3eee4');
+    var of = Math.round(f * (7 * z + 4));
+    cifra(d % 10, lx + 3, y + 5 - of, z, gol ? '#d3cabb' : cul); if (f) cifra((d + 1) % 10, lx + 3, y + 5 - of + 7 * z + 4, z, cul);
+    sg.globalAlpha = .28; sR(lx + 1, y + 2, lw - 2, 2, '#1e1a2e'); sR(lx + 1, y + h - 2, lw - 2, 2, '#1e1a2e'); sg.globalAlpha = 1;
+    sg.restore();
+  }
+}
+/* globula roșie: disc biconcav văzut sub orice înclinare (k = 1 din față … 0,3 din muchie) */
+var HSP = {};
+function globula(rc, k, rot, tin) {
+  var ch = rc + ',' + k + ',' + rot + ',' + tin; if (HSP[ch]) return HSP[ch];
+  var tl = [1, .9, .74, .56, .4, .3][k], th = rot / 8 * Math.PI, co = Math.cos(th), si = Math.sin(th), n = 2 * Math.ceil(rc) + 3, m = n / 2, c = document.createElement('canvas'); c.width = c.height = n;
+  var g = c.getContext('2d'), ramp = RP['g' + tin];
+  for (var j = 0; j < n; j++) for (var i = 0; i < n; i++) {
+    var x = i + .5 - m, y = j + .5 - m, u = (x * co + y * si) / rc, v = (-x * si + y * co) / rc, uu = u * u; if (uu >= 1) continue;
+    var gr = Math.sqrt(1 - uu) * (tl > .5 ? tl : Math.max(tl, .28 + .42 * uu)), q = Math.abs(v) / Math.max(gr, .001); if (q > 1) continue;   // din muchie arată ca o halteră
+    var rr = Math.sqrt(uu + (v / Math.max(tl, .3)) * (v / Math.max(tl, .3))), mrg = Math.min((1 - q) * gr, 1 - Math.sqrt(uu)) * rc, col;
+    if (mrg < .8) col = ramp[0];
+    else { var val = .4 - (x + y) / rc * .13 + (tl > .5 ? .58 * Math.exp(-Math.pow(rr / .5, 4)) - .1 * Math.exp(-Math.pow((rr - .66) / .12, 2)) : 0); col = tonD(ramp, val, i, j); }
+    g.fillStyle = 'rgb(' + col + ')'; g.fillRect(i, j, 1, 1);
+  }
+  return (HSP[ch] = c);
+}
+/* leucocitele: 0 neutrofil (nucleu în lobi), 1 limfocit (nucleu mare), 2 eozinofil (granule portocalii) */
+function leucocit(fel, r, f, dir) {
+  var ch = 'L' + [fel, r, f, dir].join(','); if (HSP[ch]) return HSP[ch];
+  var n = 2 * Math.ceil(r * 1.35) + 3, m = n / 2, c = document.createElement('canvas'), fi = f / 8 * 6.2832, di = dir / 8 * 6.2832; c.width = c.height = n;
+  var g = c.getContext('2d'), cx0 = Math.cos(di), sy0 = Math.sin(di);
+  var lobi = fel === 0 ? [[-.32, -.2, .3], [.02, .26, .29], [.36, -.08, .28], [-.4, .24, .2]] : fel === 2 ? [[-.3, -.1, .33], [.3, .06, .33]] : [[.05 * Math.cos(fi), .05 * Math.sin(fi), .7]];
+  for (var j = 0; j < n; j++) for (var i = 0; i < n; i++) {
+    var x = i + .5 - m, y = j + .5 - m, a = Math.atan2(y, x), d = Math.hypot(x, y) / r, amp = fel === 1 ? .3 : 1;
+    var R = 1 + amp * (.07 * Math.sin(3 * a + fi) + .05 * Math.sin(5 * a - 2 * fi) + .17 * Math.pow(Math.max(0, Math.cos(a - di)), 3) - .06 * Math.max(0, -Math.cos(a - di))); if (d > R) continue;
+    var col, u = x / r, v = y / r, nm = 9, pu = u * cx0 + v * sy0, pv = -u * sy0 + v * cx0;
+    for (var q = 0; q < lobi.length; q++) nm = Math.min(nm, Math.hypot(pu - lobi[q][0], pv - lobi[q][1]) - lobi[q][2]);
+    if (lobi.length > 1) for (q = 0; q + 1 < lobi.length; q++) nm = Math.min(nm, sdC(pu, pv, lobi[q][0], lobi[q][1], lobi[q + 1][0], lobi[q + 1][1], .09, .09));
+    if ((R - d) * r < 1) col = [74, 58, 104];
+    else if (nm < 0) col = nm > -1.1 / r ? RP.nucl[0] : tonD(RP.nucl, .55 - (u + v) * .3 + (h2(i, j, 81 + fel) - .5) * .4, i, j);
+    else if (h2(i, j, 91) > (fel === 2 ? .52 : .84) && fel !== 1) col = fel === 2 ? (h2(i, j, 92) > .5 ? [226, 112, 58] : [196, 78, 44]) : [178, 130, 178];
+    else col = tonD(fel === 2 ? RP.eoz : RP.lila, .72 - (u + v) * .22 - d * .16, i, j);
+    g.fillStyle = 'rgb(' + col + ')'; g.fillRect(i, j, 1, 1);
+  }
+  return (HSP[ch] = c);
+}
+function hmGeo() {
+  var sus = Math.ceil(76 / SC), jos = H - Math.ceil(172 / SC), R = Math.floor(Math.min(W / 2 - 6, (jos - sus) / 2 - 5, 138));
+  return { R: R, x: Math.round(W / 2), y: Math.round(Math.min(sus + (jos - sus) / 2, sus + 6 + R * 1.35)), w: W, h: H };
+}
+// câmpul: plasmă luminată de jos și rețeaua camerei de numărat (Neubauer); tubul: negrul ocularului, cu inelul lui
+function hmFix(p) {
+  var Q = p.geo, R = Q.R, D2 = 2 * R + 1, c = document.createElement('canvas'), g, img, d, k = 0, i, j, col; c.width = c.height = D2; g = c.getContext('2d');
+  img = g.createImageData(D2, D2); d = img.data;
+  var pas = Math.round(R / 4.4), rn = [31, 21, 44];
+  for (j = 0; j < D2; j++) for (i = 0; i < D2; i++, k += 4) {
+    var x = i - R, y = j - R, q = Math.hypot(x, y) / R, gx = ((x + 400 * pas) % pas), gy = ((y + 400 * pas) % pas), nx = Math.round(x / pas), ny = Math.round(y / pas);
+    var v = 1 - .62 * Math.pow(q, 3) - .05 * (h2(i >> 1, j >> 1, 61) > .8 ? 1 : 0), lin = gx === 0 || gy === 0 || (nx % 4 === 0 && (gx === 2 || gx === pas - 2)) || (ny % 4 === 0 && (gy === 2 || gy === pas - 2));
+    col = tonD(RP.camp, v - (lin ? .3 : 0), i, j); d[k] = col[0]; d[k + 1] = col[1]; d[k + 2] = col[2]; d[k + 3] = 255;
+  }
+  g.putImageData(img, 0, 0); p.fond = c;
+  p.camp = document.createElement('canvas'); p.camp.width = p.camp.height = D2; p.cg = p.camp.getContext('2d'); p.mic = document.createElement('canvas'); p.mg = p.mic.getContext('2d');
+  c = document.createElement('canvas'); c.width = W; c.height = H; g = c.getContext('2d'); img = g.createImageData(W, H); d = img.data; k = 0;
+  for (j = 0; j < H; j++) for (i = 0; i < W; i++, k += 4) {
+    x = i - Q.x; y = j - Q.y; var r = Math.hypot(x, y) - R; if (r < 0) continue;
+    var a = Math.atan2(y, x), lum = -(x + y) / Math.hypot(x, y) / 1.42;
+    if (r < 1) col = rn; else if (r < 2.4) col = lum > .2 ? [150, 142, 168] : [84, 76, 104]; else if (r < 5) col = (Math.floor(a / 6.2832 * 150) & 1) ? [58, 50, 78] : lum > 0 ? [104, 96, 124] : [72, 64, 92]; else if (r < 6) col = rn;
+    else { var inel = Math.floor((r - 6) / 9), vv = .5 - inel * .055 + ((r - 6) % 9 < 1 ? .22 : 0) + lum * .1; col = tonD([[18, 10, 26], [27, 18, 38], [38, 27, 52], [52, 40, 70]], vv, i, j); }
+    d[k] = col[0]; d[k + 1] = col[1]; d[k + 2] = col[2]; d[k + 3] = 255;
+  }
+  g.putImageData(img, 0, 0); p.tub = c;
+}
+function hmCelule(p) {
+  var R = p.geo.R, i, a, q; p.rc = lim(R * .062, 5.2, 8.4); p.cel = []; p.rl = Math.round(p.rc * 1.95);
+  for (i = 0; i < p.n; i++) {
+    a = Math.random() * 6.2832; q = Math.sqrt(Math.random()) * (R - p.rc - 2);
+    p.cel.push({ x: Math.cos(a) * q, y: Math.sin(a) * q, vx: 0, vy: 0, r: Math.random() * 8, vr: (Math.random() - .5) * 3, t: Math.random() * 6.28, vt: .5 + Math.random() * 1.7, tin: Math.floor(Math.random() * 3), s: Math.random() < .3 ? p.rc - .7 : p.rc, f: Math.random() * 6.28 });
+  }
+  p.leu = [{ fel: 0, x: -R * .5, y: R * .3, dir: 0 }, { fel: 1, x: R * .45, y: -R * .42, dir: 2 }]; if (p.n < 115) p.leu.push({ fel: 2, x: R * .1, y: R * .62, dir: 4 });
+  p.leu.forEach(function (l) { l.vx = l.vy = 0; l.f = Math.random() * 8; });
+  p.tro = []; for (i = 0; i < 13; i++) { a = Math.random() * 6.28; q = Math.sqrt(Math.random()) * (R - 5); p.tro.push({ x: Math.cos(a) * q, y: Math.sin(a) * q, f: Math.random() * 6 }); }
+  p.bac = { u: Math.random() * 6 }; for (i = 0; i < 50; i++) hmMisca(p, .04, i * 40, 0);
+}
+function hmMisca(p, dt, ts, v) {                    // curentul plasmei, agitația browniană, ciocnirile; nicio celulă nu iese din câmp
+  var R = p.geo.R, C = p.cel, n = C.length, i, j, a, b, dx, dy, d, dmin = p.rc * 1.62, t = ts / 1000;
+  var B = p.bac; B.u += dt * v * .62; B.x = Math.cos(B.u) * R * .66 + Math.sin(B.u * 2.3) * R * .16; B.y = Math.sin(B.u * 1.4 + .6) * R * .6;
+  p.leu.forEach(function (l, k) {                    // neutrofilul fugărește bacteria, celelalte se târăsc
+    var tx = k ? Math.cos(t * .3 + k * 2) * R * .55 : B.x, ty = k ? Math.sin(t * .37 + k * 3) * R * .55 : B.y; dx = tx - l.x; dy = ty - l.y; d = Math.hypot(dx, dy) || 1; var vm = (k ? 5 : 19) * v;
+    l.x += dx / d * Math.min(vm * dt, d); l.y += dy / d * Math.min(vm * dt, d); if (v) l.dir = Math.round(Math.atan2(dy, dx) / 6.2832 * 8 + 8) % 8; l.f += dt * v * (k ? 3 : 7);
+    d = Math.hypot(l.x, l.y); if (d > R - p.rl - 1) { l.x *= (R - p.rl - 1) / d; l.y *= (R - p.rl - 1) / d; }
+    for (i = 0; i < k; i++) { b = p.leu[i]; dx = l.x - b.x; dy = l.y - b.y; d = Math.hypot(dx, dy) || 1; if (d < p.rl * 2.1) { l.x += dx / d * (p.rl * 2.1 - d); l.y += dy / d * (p.rl * 2.1 - d); } }
+  });
+  for (i = 0; i < n; i++) {
+    a = C[i]; var fx = -a.y * .16 + Math.sin(a.y * .045 + t * .9) * 9, fy = a.x * .16 + Math.cos(a.x * .05 - t * .7) * 9;
+    a.vx += ((fx + (Math.random() - .5) * 46) * v - a.vx) * Math.min(1, dt * 4); a.vy += ((fy + (Math.random() - .5) * 46) * v - a.vy) * Math.min(1, dt * 4);
+    a.x += a.vx * dt; a.y += a.vy * dt; a.r += a.vr * dt * v; a.t += a.vt * dt * v;
+    for (j = i + 1; j < n; j++) { b = C[j]; dx = b.x - a.x; if (dx > dmin || dx < -dmin) continue; dy = b.y - a.y; if (dy > dmin || dy < -dmin) continue; d = dx * dx + dy * dy; if (d < dmin * dmin && d > 0) { d = Math.sqrt(d); var im = (dmin - d) * .24 / d; a.x -= dx * im; a.y -= dy * im; b.x += dx * im; b.y += dy * im; } }
+    for (j = 0; j < p.leu.length; j++) { b = p.leu[j]; dx = a.x - b.x; dy = a.y - b.y; d = Math.hypot(dx, dy) || 1; var dl = p.rl + p.rc * .75; if (d < dl) { a.x += dx / d * (dl - d) * .5; a.y += dy / d * (dl - d) * .5; } }
+    d = Math.hypot(a.x, a.y); if (d > R - p.rc - 1) { a.x *= (R - p.rc - 1) / d; a.y *= (R - p.rc - 1) / d; }
+  }
+}
+function hmCamp(p, ts) {
+  var g = p.cg, R = p.geo.R, tine = p.tS ? 1 : 0; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(p.fond, 0, 0);
+  function pune(s, x, y) { g.drawImage(s, Math.round(R + x - s.width / 2), Math.round(R + y - s.height / 2)); }
+  g.fillStyle = 'rgba(96,48,60,.2)'; p.cel.forEach(function (c) { g.fillRect(Math.round(R + c.x - c.s * .7) + 2, Math.round(R + c.y - c.s * .5) + 3, Math.round(c.s * 1.5), Math.round(c.s * 1.1)); });   // umbra pe lamă
+  p.tro.forEach(function (t, i) { var x = Math.round(R + t.x + Math.sin(ts * .001 + t.f) * 3), y = Math.round(R + t.y + Math.cos(ts * .0013 + t.f) * 3); g.fillStyle = '#6d4a8c'; g.fillRect(x - 1, y - 1, 3, 3); g.fillStyle = '#a98ac8'; g.fillRect(x, y - 1, 1, 2); g.fillStyle = '#6d4a8c'; g.fillRect(x + (i & 1 ? 2 : -2), y, 1, 1); g.fillRect(x, y + (i & 2 ? 2 : -2), 1, 1); });
+  var B = p.bac; if (!B.gata) { var bx = Math.round(R + B.x), by = Math.round(R + B.y), z = Math.floor(ts / 90) & 1; g.fillStyle = '#1f6e57'; g.fillRect(bx - 2, by - z, 3, 3); g.fillRect(bx + 1, by - 1 + z, 3, 3); g.fillStyle = '#79d2b5'; g.fillRect(bx - 1, by - z, 1, 1); g.fillRect(bx + 2, by - 1 + z, 1, 1); }
+  p.cel.forEach(function (c) {
+    var k = Math.min(5, Math.floor((1 - Math.abs(Math.cos(c.t))) * 1.15 * 6)), sus = c.m ? Math.round(Math.sin(lim((ts - c.m) / 170, 0, 1) * Math.PI) * 3) : 0;
+    pune(globula(c.s, k, ((Math.floor(c.r) % 8) + 8) % 8, c.m ? 3 : c.tin), c.x, c.y - sus);
+  });
+  p.leu.forEach(function (l) { pune(leucocit(l.fel, p.rl, Math.floor(l.f) % 8, l.dir), l.x, l.y); });
+  if (tine && p.scan != null && p.scan < R + 4) { var sx = Math.round(R + p.scan); g.fillStyle = 'rgba(81,74,166,.22)'; g.fillRect(sx - 9, 0, 9, 2 * R + 1); g.fillStyle = '#fffbe0'; g.fillRect(sx - 1, 0, 1, 2 * R + 1); g.fillStyle = '#3b3486'; g.fillRect(sx, 0, 2, 2 * R + 1); }
+}
+function diafragma(Q, u, rot) {                      // șapte lamele care se strâng: u = 0 deschis, 1 închis
+  var R = Q.R, a = (1 - u) * R * 1.02, cul = ['#4a4460', '#403a55', '#4a4460', '#3a344e', '#474060', '#3d3752', '#443e5a'];
+  for (var k = 0; k < 7; k++) {
+    var th = rot + k / 7 * 6.2832, co = Math.cos(th), si = Math.sin(th), co2 = Math.cos(th + 1.5), si2 = Math.sin(th + 1.5);
+    for (var y = -R; y <= R; y++) {
+      var hw = Math.floor(Math.sqrt(R * R - y * y)), x0 = -hw, x1 = hw;   // x·cos + y·sin > a, tăiat și de lama următoare
+      var l1 = (a - y * si) / (co || 1e-6); if (co > 0) x0 = Math.max(x0, Math.ceil(l1)); else x1 = Math.min(x1, Math.floor(l1));
+      var l2 = (-R * .12 - y * si2) / (co2 || 1e-6); if (co2 > 0) x0 = Math.max(x0, Math.ceil(l2)); else x1 = Math.min(x1, Math.floor(l2));
+      if (x1 < x0) continue;
+      sR(Q.x + x0, Q.y + y, x1 - x0 + 1, 1, cul[k]);
+      if (Math.abs(co) > .05) { if (co > 0 && x0 > -hw) sR(Q.x + x0, Q.y + y, 2, 1, '#8b8499'); else if (co < 0 && x1 < hw) sR(Q.x + x1 - 1, Q.y + y, 2, 1, '#8b8499'); }
+      if (co2 > 0 ? x0 > -hw && x0 === Math.ceil(l2) : x1 < hw && x1 === Math.floor(l2)) sR(Q.x + (co2 > 0 ? x0 : x1), Q.y + y, 1, 1, '#1e1a2e');
+    }
+  }
+}
+// masa de laborator: tardigradul pune o picătură de sânge pe lamă, lamela o turtește, apoi intrăm în ea
+function desLab(p, ts) {
+  var t = ts - p.t0, xc = Math.round(W / 2), y = Math.round(H * .57), w = Math.min(W - 14, 190), x = Math.round(xc - w / 2), i, j;
+  scena('#1b1226');
+  for (j = y + 24; j < H; j++) { var hw = 15 + (j - y) * .34; sR(xc - hw, j, hw * 2, 1, '#2b1d34'); sR(xc - hw * .66, j, hw * 1.32, 1, '#453040'); sR(xc - hw * .34, j, hw * .68, 1, '#745a50'); }   // lumina condensatorului
+  for (i = 0; i < 14; i++) { var pf = (ts * .012 + i * 37) % (H - y - 26); sR(xc + Math.sin(i * 2.4 + ts * .0006) * (8 + pf * .12), H - pf, 1, 1, '#f7e8d5'); }
+  sR(xc - 24, y + 24, 48, 9, '#1e1a2e'); sR(xc - 22, y + 24, 44, 8, '#8b8499'); sR(xc - 22, y + 24, 44, 2, '#fdf6e8'); sR(xc - 22, y + 26, 10, 6, '#c9c3d2');
+  sR(0, y + 9, W, 15, '#1e1a2e'); sR(0, y + 10, W, 13, '#3a3350'); sR(0, y + 10, W, 1, '#6a6286'); sR(0, y + 20, W, 3, '#2b2540'); for (i = 6; i < W; i += 12) sR(i, y + 15, 1, 3, '#2b2540');
+  sR(xc - 19, y + 9, 38, 2, '#fdf6e8');
+  // lama de sticlă, în perspectivă
+  for (j = 0; j < 9; j++) { var dx = Math.round((8 - j) * .9), a = Math.abs(j - 4) < 5 ? .0 : 0; sR(x + dx, y + j, w - 12, 1, j < 1 ? '#f4fbfb' : '#bcd6dc'); sR(xc - 22 + dx * .4, y + j, 44, 1, j < 1 ? '#ffffff' : '#e6f0ea'); sR(x + dx + 3, y + j, 26, 1, '#f3eee4'); }
+  sR(x, y + 9, w - 12, 2, '#7fa3ad'); sR(x, y + 11, w - 12, 1, '#1e1a2e'); sR(x + 10, y + 3, 14, 1, '#5d5672'); sR(x + 9, y + 5, 10, 1, '#5d5672');
+  // picătura de pe lamă
+  var cad = lim((t - 830) / 150, 0, 1), lat = t < 980 ? 0 : t < 1560 ? 5 + 17 * e6ease((t - 980) / 420) + Math.sin((t - 980) * .03) * 2 * Math.exp(-(t - 980) / 160) : 24 + 5 * e6ease((t - 1560) / 200), inn = t < 1560 ? 4.2 - 1.2 * lim((t - 980) / 400, 0, 1) : 3;
+  if (lat) for (j = -5; j <= 4; j++) { var q = 1 - (j / 4.6) * (j / 4.6); if (q <= 0 || (j < -inn)) continue; var lw = Math.round(lat * Math.sqrt(q)); sR(xc - lw, y + 4 + j, lw * 2, 1, j > 2 ? '#6b1222' : j > 0 ? '#98203a' : '#c23a49'); if (j < 0) sR(xc - lw * .55, y + 4 + j, lw * .5, 1, '#ee938a'); }
+  // pipeta
+  var pi = e6ease((t - 150) / 330) * (1 - Math.pow(lim((t - 1120) / 330, 0, 1), 2)), px = xc - (1 - pi) * 90, vf = y - 29 - (1 - pi) * 26, st = t > 480 && t < 840 ? 1 : 0;
+  if (pi > .01) {
+    sR(px - 1, vf - 7, 3, 7, '#1e1a2e'); sR(px, vf - 7, 1, 7, '#e8536b'); sR(px - 3, vf - 48, 7, 42, '#1e1a2e'); sR(px - 2, vf - 47, 5, 40, '#dceaec'); var niv = 26 - 8 * lim((t - 500) / 340, 0, 1);
+    sR(px - 2, vf - 8 - niv, 5, niv, '#b3273a'); sR(px - 2, vf - 8 - niv, 5, 1, '#f08d86'); sR(px - 1, vf - 46, 1, 38, '#ffffff'); for (i = 0; i < 5; i++) sR(px + 1, vf - 15 - i * 7, 2, 1, '#5d5672');
+    sR(px - 5 + st, vf - 64, 11 - 2 * st, 17, '#1e1a2e'); sR(px - 4 + st, vf - 63, 9 - 2 * st, 15, '#c8466b'); sR(px - 3 + st, vf - 62, 2, 12, '#f08d86'); sR(px - 5, vf - 49, 11, 2, '#1e1a2e');
+    if (t > 480 && t < 830) sDisc(px, vf + 1 + (t - 480) / 130, 1 + (t - 480) / 130, '#b3273a'), sR(px - 1, vf + (t - 480) / 130, 1, 1, '#fbc4b4');
+  }
+  if (cad > 0 && cad < 1) { var yc2 = vf + 4 + (y - vf) * cad * cad; sDisc(xc, yc2, 3.6, '#b3273a'); sR(xc - 1, yc2 - 6, 3, 4, '#b3273a'); sR(xc - 2, yc2 - 1, 1, 2, '#fbc4b4'); }
+  if (t > 980 && !p.strop) { p.strop = []; for (i = 0; i < 12; i++) p.strop.push({ a: -.35 - Math.random() * 2.4, v: 34 + Math.random() * 46 }); sunet.picSange(); A.shake = Math.max(A.shake, .9); }
+  if (p.strop && t < 1500) p.strop.forEach(function (s, k) { var u = (t - 980) / 1000, xx = xc + Math.cos(s.a) * s.v * u, yy = y + 2 + Math.sin(s.a) * s.v * u + 170 * u * u; if (yy < y + 8) sR(xx, yy, k % 3 ? 2 : 1, k % 3 ? 2 : 1, k % 2 ? '#b3273a' : '#d84b56'); });
+  // lamela
+  if (t > 1230) { var l = lim((t - 1230) / 340, 0, 1), ly = Math.round(y - 3 - (1 - l * l) * 46), inc = (1 - l) * 9; if (l >= 1 && !p.lam) { p.lam = 1; sunet.sticla(); } sg.globalAlpha = .42; for (j = 0; j < 8; j++) sR(xc - 31 + (7 - j) * .8, ly + j - (l < 1 ? inc * .5 : 0), 62, 1, '#e8f6f6'); sg.globalAlpha = 1; sR(xc - 25, ly - inc * .5, 62, 1, '#ffffff'); sR(xc - 31, ly + 8 - inc * .5, 62, 1, '#7fa3ad'); }
+  // tardigradul stă pe lamă și apasă pe pipetă; tresare la picătură
+  var sal = t > 980 && t < 1300 ? Math.sin((t - 980) / 320 * Math.PI) * 6 : 0, tx = xc + Math.min(46, w * .26), ty = y - 13 - sal;
+  sg.drawImage(st ? SP.TH : SP.T0, Math.round(tx), Math.round(ty - (st ? -4 : 0)), 36, st ? 14 : 18);
+  // intrarea în picătură
+  if (t > 1700) { var z = 1 + 15 * Math.pow(lim((t - 1700) / 520, 0, 1), 2.4), sw = W / z, sh = H / z; if (!p.tmp) { p.tmp = document.createElement('canvas'); p.tmp.width = W; p.tmp.height = H; } var g2 = p.tmp.getContext('2d'); g2.drawImage(SCN, 0, 0); sg.drawImage(p.tmp, xc - 8 / z - sw / 2, y + 3 - sh / 2 - (H / 2 - p.geo.y) / z, sw, sh, 0, 0, W, H); if (!p.zum) { p.zum = 1; sunet.zoom(); } }
+}
+INTRO.hemograma = function () {
+  var r = rndEv('hemograma'); r();
+  var p = EVS.hm = { faza: 'lab', t0: acum(), geo: hmGeo(), n: Math.round(60 * Math.pow(165 / 60, r())), v: 1, rot: 0, af: 0, tinta: 0 };
+  evDupa(260, function () { hmFix(p); hmCelule(p); });
+};
+EV_DUPA.hemograma = function () {
+  var p = EVS.hm; G.faza = 'alegere'; if (!p.cel) { hmFix(p); hmCelule(p); }
+  p.faza = 'focus'; p.tF = acum(); sunet.focus();
+  evDupa(900, function () {
+    p.faza = 'vezi'; p.tV = acum();
+    var el = document.createElement('div'); el.id = 'hmTot'; el.className = 'evX'; el.innerHTML = '<div id="pmHint"><b>Doar globulele roșii</b><i><u></u></i></div>'; document.body.appendChild(el); bara_('hmTot', 5000);
+    for (var i = 1; i < 5; i++) evDupa(i * 1000, function () { sunet.tic(false); });
+    evDupa(5000, function () { el.remove(); p.faza = 'inchide'; p.tI = acum(); sunet.obturator(); vibreaza(20); evDupa(520, hmAlege); });
+  });
+};
+function hmAlege() {
+  var p = EVS.hm; if (!p) return; p.faza = 'alege';
+  var el = document.createElement('div'); el.id = 'hemBox'; el.className = 'panou col evX';
+  el.innerHTML = '<label for="hemR">Câte globule roșii erau?</label><div class="hemRand"><button class="buton" id="hemM" aria-label="una mai puțin">−</button><input type="range" id="hemR" min="0" max="200" step="1" value="0"><button class="buton" id="hemP" aria-label="una mai mult">+</button></div>' +
+    '<button class="buton plin" id="hemOk" disabled>Numără-le</button><div class="hipoT"><i></i></div>';
+  document.body.appendChild(el); el.animate([{ transform: 'translate(-50%, 30px)', opacity: 0 }, { transform: 'translateX(-50%)', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  var r = $('hemR'), ok = $('hemOk'), ult = 0;
+  function pune() { p.tinta = +r.value; ok.disabled = p.tinta < 1; r.style.setProperty('--p', p.tinta / 2 + '%'); if (acum() - ult > 38) { ult = acum(); sunet.ticRoata(); } }
+  r.oninput = pune;
+  [['hemM', -1], ['hemP', 1]].forEach(function (b) {          // ținut apăsat, merge repede
+    var B = $(b[0]), tm = 0; function pas() { r.value = +r.value + b[1]; pune(); }
+    function stop() { clearTimeout(tm); }
+    B.addEventListener('pointerdown', function (e) { e.preventDefault(); pas(); var d = 330; (function rep() { tm = setTimeout(function () { if (!B.isConnected) return; pas(); d = 55; rep(); }, d); })(); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (n) { B.addEventListener(n, stop); });
+    B.addEventListener('click', function (e) { if (e.detail === 0) pas(); });          // de la tastatură
+  });
+  function gata() { if (p.faza !== 'alege') return; p.gh = +r.value || null; el.animate([{ transform: 'translateX(-50%)', opacity: 1 }, { transform: 'translate(-50%, 30px)', opacity: 0 }], { duration: 200, fill: 'forwards' }).onfinish = function () { el.remove(); }; hmNumara(); }
+  ok.onclick = gata; r.onkeydown = function (e) { if (e.key === 'Enter' && !ok.disabled) { e.preventDefault(); gata(); } };
+  if (matchMedia('(pointer: fine)').matches) r.focus({ preventScroll: true });
+  el.querySelector('.hipoT i').animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: 14000, fill: 'forwards' }); evDupa(14000, gata);
+}
+function hmNumara() {
+  var p = EVS.hm; p.faza = 'numara'; p.tN = acum(); p.tinta = 0; p.gasite = 0; sunet.obturator();
+  p.err = p.gh ? Math.abs(p.gh - p.n) / p.n : 1; p.mult = p.gh ? multDin(1 - 1.5 * p.err) : 1;
+  evDupa(620, function () { p.tS = acum(); });
+  evDupa(620 + 2500, function () {
+    p.faza = 'rezultat'; var Q = p.geo, jos = Q.y + Q.R + 81;
+    arataTitlu(multText(p.mult), p.gh ? (p.gh === p.n ? 'exact ' + p.n : 'ai zis ' + p.gh + ' · erau ' + p.n) : 'erau ' + p.n, EVENIMENTE.hemograma.cul, 1900, true);
+    $('evTitlu').style.setProperty('--sus', (jos + 48 < H ? jos : Q.y - 24) * SC + 'px'); $('evTitlu').classList.add('evLoc'); spanEv('hemogramă · ' + multText(p.mult));
+    if (p.mult >= 2) { sunet.treapta(p.mult >= 2.6 ? 'D' : 'R'); vibreaza([30, 50, 30]); }
+  });
+  evDupa(5350, function () { p.faza = 'iese'; p.tX = acum(); sunet.iesire(); });
+  evDupa(5850, function () { p.faza = 'gata'; numaratoare(); });
+}
+EV_MULT.hemograma = function (t, ans, R) {
+  var p = EVS.hm; if (!p || !p.mult) return 1;
+  R.extra = 'În câmp erau ' + cuDe(p.n, 'globule roșii') + (p.gh ? (p.gh === p.n ? ', exact cât ai zis.' : '; ai zis ' + p.gh + '.') : '.');
+  if (p.mult > 1) R.stampila = 'hemogramă'; return p.mult;
+};
+function desOcular(p, ts, dt) {
+  var Q = p.geo, R = Q.R, F = p.faza, t = ts - p.t0; scena('#120a1a');
+  p.v += ((F === 'lab' || F === 'focus' || F === 'vezi' ? 1 : 0) - p.v) * Math.min(1, dt * 9);
+  if (F !== 'alege' && F !== 'rezultat' && p.v > .01) hmMisca(p, dt, ts, p.v);
+  if (p.tS) {                                        // linia de numărare trece peste câmp
+    var u = lim((ts - p.tS) / 2300, 0, 1); u = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; p.scan = -R + (2 * R + 6) * u; var noi = 0;
+    p.cel.forEach(function (c) { if (!c.m && c.x < p.scan) { c.m = ts; noi++; } }); if (noi) { p.gasite += noi; p.tinta = p.gasite; if (ts - (p.ultS || 0) > 42) { p.ultS = ts; sunet.numara(p.gasite / p.n); } }
+  }
+  p.af += (p.tinta - p.af) * Math.min(1, dt * 16); if (Math.abs(p.af - p.tinta) < .03) p.af = p.tinta;
+  var ib = F === 'inchide' ? e6ease((ts - p.tI) / 420) : F === 'alege' ? 1 : F === 'numara' ? 1 - e6ease((ts - p.tN - 80) / 460) : 0;
+  if (ib < .999) {
+    hmCamp(p, ts); var foc = F === 'lab' ? 16 : 1; if (F === 'focus') { var w = lim((ts - p.tF) / 860, 0, 1); foc = Math.max(1, Math.round(15 * Math.pow(1 - w, 2) + 6 * Math.abs(Math.sin(w * 6.6)) * (1 - w))); p.knob = Math.sin(w * 6.6) * 1.6 * (1 - w); }
+    if (foc > 1) { var n = Math.ceil((2 * R + 1) / foc); p.mic.width = p.mic.height = n; p.mg.imageSmoothingEnabled = true; p.mg.drawImage(p.camp, 0, 0, n, n); sg.drawImage(p.mic, Q.x - R, Q.y - R, n * foc, n * foc); } else sg.drawImage(p.camp, Q.x - R, Q.y - R);
+  }
+  if (F === 'lab') ib = 1 - e6ease((t - 2200) / 380);
+  if (ib > .001) diafragma(Q, ib, ib * 1.9 + .3);
+  sg.drawImage(p.tub, 0, 0);
+  // scara și obiectivul, gravate lângă inel
+  var um = Math.round(p.rc * 2 / 7.5 * 20), yb = Q.y + R + 11, stg = H - (Q.y + R) < 84, sbx = stg ? Q.x - R - 26 : Q.x - R + 4, f = '600 ' + Math.max(10, 4.7 * SC) + 'px "IBM Plex Mono", monospace';
+  if (F !== 'lab') { sR(sbx, yb, um, 2, '#cbbfdd'); sR(sbx, yb - 2, 1, 5, '#cbbfdd'); sR(sbx - 1 + um, yb - 2, 1, 5, '#cbbfdd'); scrieSc('20 µm', sbx, yb + 9, f, '#cbbfdd'); }
+  // viza micrometrică și tardigradul care o învârte
+  var kx = Q.x + Math.round(R * .3), ky = Math.min(H - 14, Q.y + R + 27), an = p.knob || 0;
+  if (F !== 'alege') { sR(kx - 16, ky + 11, 66, 3, '#1e1a2e'); sR(kx - 16, ky + 11, 66, 1, '#6a6286'); sDisc(kx, ky, 12, '#1e1a2e'); for (var i = 0; i < 22; i++) { var a2 = i / 22 * 6.2832 + an; sR(kx + Math.cos(a2) * 10.6 - .5, ky + Math.sin(a2) * 10.6 - .5, 2, 2, i & 1 ? '#8b8499' : '#5d5672'); } sDisc(kx, ky, 8, '#6a6286'); sDisc(kx - 1, ky - 1, 6, '#8b8499'); sLin(kx, ky, kx + Math.cos(an - 1.57) * 6, ky + Math.sin(an - 1.57) * 6, '#f3eee4');
+    sg.drawImage(F === 'focus' && Math.floor(ts / 110) & 1 ? SP.T1 : SP.T0, kx + 11, ky - 7 - (F === 'rezultat' && p.mult >= 2 ? Math.abs(Math.sin(ts * .009)) * 7 : 0), 36, 18); }
+  if (F === 'alege') contor(p.af, Q.x, Q.y - 20, 4, '#1e1a2e');
+  else if (F === 'numara' || F === 'rezultat' || F === 'iese') { var m = e6ease((ts - p.tN) / 420), cy = Q.y - 20 + (Math.min(H - 34, Q.y + R + 47) - Q.y + 20) * m; if (stg) cy = Q.y - 20 + (R + 32) * m; contor(p.af, Q.x - (stg ? R * .38 * m : 0), cy, m < .5 ? 4 : 3, F === 'numara' ? '#3b3486' : '#1e1a2e'); }
+}
+EV_DESEN.hemograma = function (ts, dt, vy) {
+  var p = EVS.hm; if (!p || p.faza === 'gata') return;
+  if (p.cel && (p.geo.w !== W || p.geo.h !== H)) { var R0 = p.geo.R; p.geo = hmGeo(); hmFix(p); p.tmp = null; var kk = p.geo.R / R0; p.rc = lim(p.geo.R * .062, 5.2, 8.4); p.rl = Math.round(p.rc * 1.95); p.cel.concat(p.leu).forEach(function (c) { c.x *= kk; c.y *= kk; if (c.s) c.s = p.rc; }); }
+  if (p.faza === 'lab' && (ts - p.t0 < 2200 || !p.cel)) desLab(p, ts); else desOcular(p, ts, dt);
+  var xc = W / 2, yc = vy(A.scafY) - 3, rm = Math.hypot(W / 2, Math.max(yc, H - yc)) + 4;
+  if (p.faza === 'lab') { var k = lim((ts - p.t0 - 200) / 620, 0, 1); scenaPune(k >= 1 ? null : rm * k * k * (3 - 2 * k), xc, yc); }
+  else if (p.faza === 'iese') scenaPune(rm * Math.pow(1 - lim((ts - p.tX) / 480, 0, 1), 1.6), xc, yc);
+  else scenaPune(null);
+};
 function numaratoare() {
   G.faza = 'numaratoare';
   arata('intrebare', true); arata('numar', true);
@@ -3413,7 +4177,7 @@ document.addEventListener('pointerdown', function () { if (G.faza === 'start') s
 
 // unelte de depanare în consolă
 $('rasp').addEventListener('input', function () { if (EVS.secv && EVS.secv.activ) randLive(); });
-window.TG = { alegeFus: alegeFus, cartePe: cartePe, ROATA: ROATA, alegeEv: alegeEv, ramas: function (sec) { G.tStart = performance.now() - (G.sec - sec) * 1000; }, EVS: function () { return EVS; }, G: G, A: A, S: S, D: D, sunet: sunet, ecranFinal: ecranFinal, anuntZona: anuntZona, salt: function (y) { A.scafY = A.scafTinta = y; A.cam = y - H * .42; } };
+window.TG = { pmAtinge: pmAtinge, pmPotrivire: pmPotrivire, multDin: multDin, RITMURI: RITMURI, W: function () { return [W, H, SC]; }, alegeFus: alegeFus, cartePe: cartePe, ROATA: ROATA, alegeEv: alegeEv, ramas: function (sec) { G.tStart = performance.now() - (G.sec - sec) * 1000; }, EVS: function () { return EVS; }, G: G, A: A, S: S, D: D, sunet: sunet, ecranFinal: ecranFinal, anuntZona: anuntZona, salt: function (y) { A.scafY = A.scafTinta = y; A.cam = y - H * .42; } };
 
 redim();
 ecranStart();

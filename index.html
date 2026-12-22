@@ -1143,6 +1143,11 @@ var sunet = (function () {
       o.frequency.setValueAtTime(b[1], t0 + b[0]); o.frequency.exponentialRampToValueAtTime(b[2], t0 + b[0] + b[3]);
       g.gain.setValueAtTime(0, t0 + b[0]); g.gain.linearRampToValueAtTime(v * b[4], t0 + b[0] + .008); g.gain.exponentialRampToValueAtTime(.0001, t0 + b[0] + b[3] + .08);
       o.connect(g); o.start(t0 + b[0]); o.stop(t0 + b[0] + b[3] + .12);
+      if (v > 0) {   // lovitura valvelor: partea din bătaie pe care o poate reda un telefon
+        var c = Math.max(0, t0 + b[0] - ac.currentTime);
+        ton(b[1] * 8, .08, { tip: 'triangle', glis: b[1] * 5.5, vol: v * b[4] * .13, cand: c, wet: .05 });
+        zgomot(.05, { filtru: 'bandpass', f: 720, q: 1, vol: v * b[4] * .3, cand: c, wet: .05 });
+      }
     });
     L.pomp.gain.setValueAtTime(.35, t0); L.pomp.gain.linearRampToValueAtTime(1, t0 + .05); L.pomp.gain.setTargetAtTime(.35, t0 + .08, .18);
     if (laBataie) setTimeout(laBataie, Math.max(0, (t0 - ac.currentTime) * 1000));
@@ -1173,7 +1178,7 @@ var sunet = (function () {
     adancime: function (y) { adanc = y; },
     urgenta: function (u) { urg = Math.max(0, Math.min(1, u)); },
     laBataie: function (fn) { laBataie = fn; },
-    click: function () { ton(1400, .03, { tip: 'square', vol: .02, wet: 0 }); },
+    click: function () { ton(1400, .03, { tip: 'square', vol: .036, wet: 0 }); },
     tic: function (urgent) { ton(urgent ? 1180 : 880, .06, { tip: 'square', vol: urgent ? .04 : .03, wet: .1 }); },
     start: function () { ton(330, .12, { vol: .06 }); ton(494, .12, { vol: .06, cand: .1 }); ton(659, .3, { vol: .07, cand: .2 }); },
     nu: function () { ton(150, .18, { tip: 'sawtooth', vol: .05, glis: 95, wet: .1 }); zgomot(.08, { f: 400, vol: .05 }); },
@@ -1191,11 +1196,11 @@ var sunet = (function () {
       if (t === 'L') for (var k = 0; k < 10; k++) ton(1568 * (1 + (k % 3) * .25), .25, { tip: 'sine', vol: .03, cand: .5 + k * .07, wet: .9 });
     },
     descoperire: function () { [1046.5, 1318.5, 1568, 2093].forEach(function (f, i) { ton(f, .35, { tip: 'sine', vol: .045, cand: i * .06, wet: .7 }); }); },
-    expirat: function () { ton(988, 1.2, { tip: 'sine', vol: .08, tine: .9, wet: .2 }); },   // monitor cardiac: linie dreaptă
-    zona: function () { zgomot(1.4, { filtru: 'bandpass', f: 300, f2: 1800, q: 1.5, vol: .05, atac: .6, wet: .8 }); ton(110, 1.6, { tip: 'sine', vol: .07, atac: .4, wet: .6 }); },
+    expirat: function () { ton(988, 1.2, { tip: 'sine', vol: .024, tine: .9, wet: .2 }); },   // monitor cardiac: linie dreaptă
+    zona: function () { ton(440, 1.5, { tip: 'sine', vol: .034, atac: .4, wet: .6 }); ton(659.3, 1.3, { tip: 'sine', vol: .016, atac: .55, wet: .7 }); zgomot(1.4, { filtru: 'bandpass', f: 300, f2: 1800, q: 1.5, vol: .05, atac: .6, wet: .8 }); ton(110, 1.6, { tip: 'sine', vol: .07, atac: .4, wet: .6 }); },
     stropi: function () { zgomot(.35, { f: 2600, vol: .09 }); ton(700, .15, { tip: 'sine', glis: 260, vol: .05 }); },
     // evenimente
-    stampila: function () { ton(96, .24, { tip: 'sine', glis: 46, vol: .22, wet: .15 }); zgomot(.1, { f: 700, vol: .12, wet: .1 }); ton(190, .05, { tip: 'square', vol: .03, wet: 0 }); },
+    stampila: function () { ton(560, .08, { tip: 'triangle', glis: 230, vol: .075, wet: .1 }); zgomot(.05, { filtru: 'bandpass', f: 1500, q: .9, vol: .1, wet: .1 }); ton(96, .24, { tip: 'sine', glis: 46, vol: .22, wet: .15 }); zgomot(.1, { f: 700, vol: .12, wet: .1 }); ton(190, .05, { tip: 'square', vol: .03, wet: 0 }); },
     inimaTare: function () { var a = ctx(); if (a && L.pomp) bataie(a.currentTime + .01, S.sunet ? .8 : 0); },
     par: function () { ton(150, .28, { tip: 'triangle', glis: 560, vol: .06, wet: .2 }); zgomot(.12, { filtru: 'highpass', f: 3000, vol: .03 }); },
     vant: function () { zgomot(1.6, { filtru: 'bandpass', f: 450, f2: 2600, q: 1.1, vol: .1, atac: .5, wet: .5 }); zgomot(1.2, { filtru: 'bandpass', f: 1900, f2: 650, q: 2, vol: .045, atac: .3, cand: .35, wet: .5 }); },
@@ -1208,13 +1213,13 @@ var sunet = (function () {
     inot: function () { for (var i = 0; i < 7; i++) ton(480 + Math.random() * 520, .09, { tip: 'sine', glis: 1000 + Math.random() * 700, vol: .025, cand: i * .1, wet: .6 }); },
     diviziune: function () { ton(700, .07, { tip: 'sine', glis: 1250, vol: .045, wet: .4 }); ton(1250, .06, { tip: 'sine', vol: .025, cand: .05, wet: .5 }); },
     colonie: function (t) { var f = { C: 784, X: 880, R: 988, D: 1175, L: 1318.5 }[t]; ton(f, .12, { tip: 'sine', glis: f * 1.5, vol: .05, wet: .4 }); ton(f * 1.5, .18, { tip: 'triangle', vol: .03, cand: .08, wet: .5 }); },
-    inghite: function () { ton(250, .2, { tip: 'sine', glis: 80, vol: .12, wet: .2 }); zgomot(.14, { f: 500, vol: .06 }); },
-    deja: function () { ton(330, .12, { vol: .04 }); },
-    bifa: function () { ton(1046, .05, { tip: 'square', vol: .018, wet: .1 }); },
+    inghite: function () { ton(760, .17, { tip: 'sine', glis: 330, vol: .06, wet: .2 }); ton(250, .2, { tip: 'sine', glis: 80, vol: .12, wet: .2 }); zgomot(.14, { f: 500, vol: .06 }); },
+    deja: function () { ton(330, .12, { vol: .05 }); ton(660, .1, { vol: .035 }); },
+    bifa: function () { ton(1046, .05, { tip: 'square', vol: .03, wet: .1 }); },
     raze: function (v) { v = v || 1; zgomot(1.4 * v, { filtru: 'lowpass', f: 240, f2: 900, vol: .07, atac: .15, wet: .3 }); ton(118, 1.3 * v, { tip: 'sawtooth', vol: .022, wet: .2 }); ton(2400, .05, { tip: 'square', vol: .02, cand: 1.3 * v }); },
     os: function (t) { var f = { C: 392, X: 440, R: 523.3, D: 659.3, L: 784 }[t] || 440; ton(f, .1, { tip: 'triangle', vol: .09, wet: .25 }); ton(f * 2.76, .06, { tip: 'sine', vol: .035, cand: .005, wet: .3 }); },
-    ridica: function () { ton(300, .22, { tip: 'sine', glis: 700, vol: .04, wet: .4 }); },
-    placa: function (k, r) { var f = r === 'v' ? 880 : r === 'g' ? 660 : 330; ton(f, .05, { tip: 'square', vol: .022, wet: .1 }); },
+    ridica: function () { ton(300, .22, { tip: 'sine', glis: 700, vol: .05, wet: .4 }); ton(600, .22, { tip: 'triangle', glis: 1400, vol: .022, wet: .4 }); },
+    placa: function (k, r) { var f = r === 'v' ? 880 : r === 'g' ? 660 : 330; ton(f, .05, { tip: 'square', vol: .05, wet: .1 }); },
     citire: function () { for (var i = 0; i < 16; i++) ton(600 + Math.random() * 900, .035, { tip: 'square', vol: .014, cand: .12 + i * .12, wet: .2 }); },
     impuls: function () { ton(92, .3, { tip: 'sine', glis: 48, vol: .09, wet: .3 }); zgomot(.07, { filtru: 'highpass', f: 3000, vol: .03, cand: .02 }); },
     nod: function (k) { ton(820 + k * 45, .05, { tip: 'square', vol: .02, wet: .15 }); ton(1640 + k * 90, .03, { tip: 'sine', vol: .012, cand: .01, wet: .2 }); },
@@ -1222,23 +1227,23 @@ var sunet = (function () {
     macro: function (g) { ton(74 + (g || 0) * 14, .55, { tip: 'sawtooth', glis: 52, vol: .028, atac: .05, wet: .25 }); zgomot(.45, { filtru: 'lowpass', f: 320, f2: 160, vol: .05, wet: .2 }); },
     sonda: function () { for (var i = 0; i < 6; i++) ton(480 + i * 120, .07, { tip: 'triangle', vol: .03, cand: i * .07, wet: .35 }); },
     ecou: function () { [0, .22, .44].forEach(function (c, i) { ton(523.3, .55, { tip: 'sine', vol: .05 / (i + 1), cand: c, wet: .6 + i * .15 }); ton(784, .4, { tip: 'sine', vol: .02 / (i + 1), cand: c + .03, wet: .8 }); }); },
-    febra: function () { ton(220, 1.5, { tip: 'sine', glis: 330, vol: .045, atac: .35, wet: .4 }); zgomot(1.3, { filtru: 'bandpass', f: 500, f2: 1300, q: 1.2, vol: .035, atac: .45, wet: .3 }); },
+    febra: function () { ton(440, 1.5, { tip: 'sine', glis: 660, vol: .026, atac: .35, wet: .4 }); ton(220, 1.5, { tip: 'sine', glis: 330, vol: .045, atac: .35, wet: .4 }); zgomot(1.3, { filtru: 'bandpass', f: 500, f2: 1300, q: 1.2, vol: .035, atac: .45, wet: .3 }); },
     virus: function () { for (var i = 0; i < 7; i++) ton(300 + Math.random() * 260, .09, { tip: 'square', vol: .014, cand: i * .1, wet: .25 }); },
     pop: function (k) { ton(620 + (k || 0) * 55, .07, { tip: 'square', glis: 1300 + (k || 0) * 80, vol: .028, wet: .2 }); },
     fus: function () { ton(330, .9, { tip: 'triangle', glis: 440, vol: .04, wet: .4 }); ton(495, .9, { tip: 'triangle', glis: 660, vol: .028, cand: .06, wet: .5 }); },
     trage: function () { ton(640, .38, { tip: 'sine', glis: 150, vol: .055, wet: .3 }); zgomot(.3, { filtru: 'bandpass', f: 1200, f2: 300, vol: .03 }); },
-    apoptoza: function () { ton(180, .9, { tip: 'sine', glis: 120, vol: .05, wet: .5 }); ton(186, .9, { tip: 'sine', glis: 123, vol: .035, wet: .5 }); },
+    apoptoza: function () { ton(540, .9, { tip: 'sine', glis: 430, vol: .034, wet: .5 }); ton(549, .9, { tip: 'sine', glis: 437, vol: .026, wet: .5 }); ton(180, .9, { tip: 'sine', glis: 120, vol: .05, wet: .5 }); ton(186, .9, { tip: 'sine', glis: 123, vol: .035, wet: .5 }); },
     bleb: function () { ton(380, .14, { tip: 'sine', glis: 900, vol: .05, wet: .3 }); ton(760, .1, { tip: 'sine', glis: 1500, vol: .02, cand: .05, wet: .4 }); },
-    enzima: function () { ton(260, .5, { tip: 'triangle', glis: 390, vol: .04, wet: .4 }); },
-    taie: function () { ton(1500 + Math.random() * 200, .025, { tip: 'square', vol: .012, wet: .1 }); },
+    enzima: function () { ton(520, .5, { tip: 'triangle', glis: 780, vol: .026, wet: .4 }); ton(260, .5, { tip: 'triangle', glis: 390, vol: .04, wet: .4 }); },
+    taie: function () { ton(1500 + Math.random() * 200, .025, { tip: 'square', vol: .034, wet: .1 }); },
     lumina: function () { [523.3, 659.3, 784, 1046.5].forEach(function (f, i) { ton(f, 1.3, { tip: 'sine', vol: .026, cand: i * .13, atac: .08, wet: .75 }); }); },
-    bula: function () { ton(900 + Math.random() * 500, .05, { tip: 'sine', glis: 1800, vol: .014, wet: .4 }); },
-    noapte: function () { ton(110, 2.2, { tip: 'sine', vol: .055, atac: .6, wet: .8 }); ton(164.8, 2.2, { tip: 'sine', vol: .03, atac: .9, wet: .8 }); ton(1760, .08, { tip: 'sine', vol: .01, cand: 1.1, wet: .9 }); },
+    bula: function () { ton(900 + Math.random() * 500, .05, { tip: 'sine', glis: 1800, vol: .032, wet: .4 }); },
+    noapte: function () { ton(440, 2.2, { tip: 'sine', vol: .026, atac: .7, wet: .8 }); ton(659.3, 2, { tip: 'sine', vol: .012, atac: 1, wet: .8 }); ton(110, 2.2, { tip: 'sine', vol: .055, atac: .6, wet: .8 }); ton(164.8, 2.2, { tip: 'sine', vol: .03, atac: .9, wet: .8 }); ton(1760, .08, { tip: 'sine', vol: .01, cand: 1.1, wet: .9 }); },
     // evenimentele 20–21: monitorul, inima de sub degete, banda; picătura, obiectivul, diafragma, contorul
     ventilator: function () { zgomot(1.1, { filtru: 'bandpass', f: 420, f2: 900, q: .9, vol: .035, atac: .45, wet: .3 }); zgomot(1, { filtru: 'bandpass', f: 800, f2: 320, q: .9, vol: .028, atac: .2, cand: 1.2, wet: .3 }); },
     brat: function () { ton(74, .6, { tip: 'sawtooth', glis: 128, vol: .03, atac: .05, wet: .1 }); zgomot(.09, { f: 1300, vol: .12, cand: .56, wet: .2 }); ton(196, .12, { tip: 'square', glis: 120, vol: .035, cand: .56, wet: .2 }); },
     bipMonitor: function (m) { ton(m > .8 ? 988 : 880, .095, { tip: 'sine', vol: .075 * m, tine: .06, wet: .12 }); },
-    inimaM: function (m) { ton(66, .16, { tip: 'sine', glis: 38, vol: .34 * m, wet: .08 }); zgomot(.06, { f: 160, vol: .12 * m, wet: .05 }); ton(84, .1, { tip: 'sine', glis: 52, vol: .19 * m, cand: .24, wet: .08 }); },
+    inimaM: function (m) { [[0, 1], [.24, .6]].forEach(function (b) { ton(530, .08, { tip: 'triangle', glis: 360, vol: .075 * m * b[1], cand: b[0], wet: .05 }); zgomot(.05, { filtru: 'bandpass', f: 720, q: 1, vol: .16 * m * b[1], cand: b[0], wet: .05 }); }); ton(66, .16, { tip: 'sine', glis: 38, vol: .34 * m, wet: .08 }); zgomot(.06, { f: 160, vol: .12 * m, wet: .05 }); ton(84, .1, { tip: 'sine', glis: 52, vol: .19 * m, cand: .24, wet: .08 }); },
     randulTau: function () { ton(659.3, .1, { tip: 'square', vol: .025, wet: .1 }); ton(988, .16, { tip: 'square', vol: .025, cand: .12, wet: .1 }); },
     imprima: function () { for (var i = 0; i < 17; i++) { zgomot(.035, { filtru: 'bandpass', f: 1500 + (i % 3) * 300, q: 2, vol: .05, cand: i * .07, wet: .05 }); ton(210 + (i % 2) * 40, .03, { tip: 'square', vol: .012, cand: i * .07, wet: 0 }); } },
     iesire: function () { zgomot(.42, { filtru: 'bandpass', f: 1800, f2: 420, q: .8, vol: .06, atac: .04, wet: .3 }); },
@@ -1247,11 +1252,21 @@ var sunet = (function () {
     zoom: function () { zgomot(.75, { filtru: 'bandpass', f: 260, f2: 2400, q: 1.1, vol: .075, atac: .25, wet: .35 }); ton(98, .75, { tip: 'sine', glis: 392, vol: .06, atac: .1, wet: .3 }); },
     focus: function () { for (var i = 0; i < 9; i++) ton(1300 + (i % 2) * 220, .014, { tip: 'square', vol: .014, cand: i * .085, wet: .05 }); },
     obturator: function () { zgomot(.05, { filtru: 'highpass', f: 2200, vol: .09, wet: .05 }); zgomot(.13, { filtru: 'bandpass', f: 1500, f2: 600, q: 1.2, vol: .08, cand: .07, wet: .1 }); ton(140, .07, { tip: 'square', vol: .035, cand: .19, wet: .05 }); },
-    numara: function (u) { ton(420 * Math.pow(2, u * 1.6), .035, { tip: 'square', vol: .02, wet: .08 }); },
-    ticRoata: function () { ton(1900, .018, { tip: 'square', vol: .02, wet: .05 }); },
+    numara: function (u) { ton(420 * Math.pow(2, u * 1.6), .035, { tip: 'square', vol: .036, wet: .08 }); },
+    ticRoata: function () { ton(1900, .018, { tip: 'square', vol: .044, wet: .05 }); },
     roata: function () { ton(392, .4, { tip: 'triangle', vol: .05, wet: .4 }); ton(523.3, .5, { tip: 'triangle', vol: .04, cand: .1, wet: .5 }); },
     hipo: function () { [659.3, 784, 987.8].forEach(function (f, i) { ton(f, .25, { tip: 'sine', vol: .03, cand: i * .09, wet: .6 }); }); },
-    carte: function () { zgomot(.05, { filtru: 'bandpass', f: 2400, q: 1.4, vol: .045, wet: .1 }); },
+    carte: function () { zgomot(.05, { filtru: 'bandpass', f: 2400, q: 1.4, vol: .12, wet: .1 }); },
+    // momentele care erau mute: scrisul, pornirea ceasului, cartonașul rundei, multiplicatorul
+    tasta: function (sterge) { ton(sterge ? 640 : 930 + Math.random() * 190, .03, { tip: 'triangle', vol: .034, wet: .04 }); zgomot(.018, { filtru: 'highpass', f: 2600, vol: .035, wet: .02 }); },
+    pornit: function () { ton(1174.7, .08, { tip: 'square', vol: .026, wet: .1 }); ton(1760, .24, { tip: 'triangle', vol: .045, cand: .07, wet: .3 }); },
+    card: function () { zgomot(.16, { filtru: 'bandpass', f: 800, f2: 2600, q: .9, vol: .08, atac: .05, wet: .15 }); ton(494, .08, { tip: 'triangle', glis: 392, vol: .05, cand: .13, wet: .15 }); },
+    inmultire: function (m) {   // urcă tot atâtea trepte cât e multiplicatorul de mare; sub ×1 coboară
+      var c0 = .2, n = [659.3, 784, 880, 1046.5, 1174.7, 1318.5, 1568], k = Math.min(n.length, 2 + Math.round((m - 1) * 2.4));
+      if (m < 1) { ton(523.3, .16, { vol: .05, cand: c0, wet: .3 }); ton(392, .34, { vol: .05, cand: c0 + .13, wet: .3 }); return; }
+      for (var i = 0; i < k; i++) ton(n[i], i === k - 1 ? .5 : .13, { tip: 'triangle', vol: .045, cand: c0 + i * .07, wet: .35 });
+      ton(n[k - 1] * 2, .4, { tip: 'sine', vol: .018, cand: c0 + (k - 1) * .07, wet: .6 });
+    },
     ritm: function (extra) { bpmExtra = extra || 0; },
     opreste: function (da) { oprita = !!da; },
     final: function (z) {
@@ -3618,7 +3633,7 @@ function numaratoare() {
 
 function pornesteCeas() {
   G.faza = 'joc'; G.sec = SECUNDE; G.tStart = acum(); G.ultimTic = SECUNDE; G.ceasFix = false; G.arcFix = false;
-  arata('numar', false); arata('bara', true);
+  arata('numar', false); arata('bara', true); sunet.pornit();
   $('mesaj').innerHTML = ''; var inp = $('rasp'); inp.value = ''; inp.disabled = false; inp.focus();
   if (G.ev === 'adrenalina') adrenalinaCeas();
   if (EV_PORNIRE[G.ev]) EV_PORNIRE[G.ev]();
@@ -3860,6 +3875,7 @@ function textIncercare(i) {
 function cardRunda() {
   var R = G.rundaCur, c = G.cats[G.i], el = $('card');
   G.runde.push(R); G.faza = 'card';
+  sunet.card(); if (R.t && !R.colonii && R.mult && R.mult !== 1) sunet.inmultire(R.mult);
   arata('intrebare', false);
   el.innerHTML = ''; el.className = 'col panou';
   if (R.colonii) { el.appendChild(spriteCard(R.t)); el.insertAdjacentHTML('beforeend', htmlCultura(R)); }
@@ -4164,6 +4180,7 @@ $('cumBtn').onclick = function () { sunet.porneste(); sunet.click(); arata('cum'
 document.querySelectorAll('[data-inchide]').forEach(function (b) { b.onclick = function () { sunet.click(); b.closest('.modal').hidden = true; }; });
 document.querySelectorAll('.modal').forEach(function (m) { m.onclick = function (e) { if (e.target === m) m.hidden = true; }; });
 $('rasp').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); trimite(); } });
+$('rasp').addEventListener('input', function (e) { if (G.faza === 'joc') sunet.tasta(/^delete/.test(e.inputType || '')); });
 $('rasp').addEventListener('input', function () { if (G.pend && this.value.trim() !== G.pend.nume) { G.pend = null; mesaj(''); } });
 $('trimite').onclick = function () { trimite(); $('rasp').focus(); };
 // ceasul pulsează odată cu inima
